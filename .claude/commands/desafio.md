@@ -12,8 +12,8 @@ Base: seção 5 do `docs/BRIEFING.md`. **Meta de tempo: entregar as 3 finalistas
 
 - O enunciado vem em `$ARGUMENTS`. Se vier vazio, leia `notas/enunciado.md` (o papel 3 cola ali o texto ou a
   transcrição da foto do slide). Se nenhum dos dois existir, **pare e peça o enunciado**.
-- Pergunte, numa linha só, o que o time já souber: nome do patrocinador, nomes dos jurados, régua de avaliação, formato
-  da entrega. Se não responderem em 1 minuto, siga com o que tiver e marque "não informado".
+- Pergunte, numa linha só, o que o time já souber: **o desafio é único para todos ou por trilha?**, nome do
+  patrocinador, nomes dos jurados, régua de avaliação, formato da entrega. Se não responderem em 1 minuto, siga com o que tiver e marque "não informado".
 - Se a régua de avaliação vier junto, **recalibre o bloco PESOS abaixo antes da etapa 5** e diga como ficou.
 
 Salve tudo o que produzir em `notas/desafio.md` (crie a pasta `notas/` se precisar; ela está no `.gitignore`). O
@@ -23,6 +23,15 @@ Salve tudo o que produzir em `notas/desafio.md` (crie a pasta `notas/` se precis
 
 Responda em tópicos curtos:
 
+- **Escopo: único ou por trilha?** A organização fala em "até 10 projetos elegíveis por trilha", e nossa trilha na
+  fase 1 foi **Pagamentos & finanças**. Decida um dos três casos e diga qual vale:
+  - *Desafio por trilha* (ou um enunciado por trilha): use o de Pagamentos & finanças e **priorize ideias de
+    pagamentos e finanças** em todas as etapas.
+  - *Desafio único, mas avaliação ou vagas por trilha*: competimos dentro da trilha. Ideias com um ângulo de
+    pagamentos e finanças ganham no encaixe (etapa 5), **sem forçar**: a porta "responde ao enunciado" vence.
+  - *Desafio único e avaliação geral*: siga o enunciado; finanças é só um bloco que o time domina.
+  - Não está claro no enunciado? Diga isso e peça ao papel 3 para perguntar a um organizador; enquanto isso, trate
+    como "único, com vagas por trilha".
 - **Quem sofre:** a pessoa concreta (idade, situação, o momento em que a dor aparece).
 - **O que o patrocinador ganha** se o problema for resolvido (dinheiro, dado, reputação, clientes, cumprir uma lei).
 - **Palavras-chave do enunciado:** as que o júri vai procurar no pitch. Copie as palavras exatas.
@@ -37,6 +46,11 @@ Responda em tópicos curtos:
   - *Política pública:* o usuário pode ser o gestor ou o cidadão; a demo mostra uma decisão mudando com o dado
     (dados abertos ou fictícios realistas, nunca dado pessoal). O "negócio depois do evento" vira "quem adota e quem
     paga a operação".
+  - *Tecnologia obrigatória* (blockchain, um hardware, uma plataforma do patrocinador): veja se dá para usar de
+    verdade em 4 h com a nossa stack (sem trocar de stack). Se não der, simule a tecnologia **no núcleo**, com as
+    propriedades que o júri vai cobrar como regras testadas (ex.: num token, travar e destravar por regra, impedir
+    que a mesma fração seja usada duas vezes, histórico só de acréscimo), deixe a tecnologia real atrás de uma porta
+    trocável e diga no pitch que é simulada. Prefira ideias em que a tecnologia é o produto, não um enfeite.
   - *Outro tipo:* diga qual é e qual etapa abaixo muda.
 
 ## 2. Jurados e patrocinador (em paralelo com a etapa 3)
@@ -57,6 +71,10 @@ pesquisar pelo papel 3" e siga. **Use só informação pública e profissional.*
 - **Cruze as listas e gere 40 ideias**, numeradas, uma linha cada: `n. [momento] × [mecânica]: ideia em uma frase`.
   Evite a ideia óbvia (a primeira que qualquer equipe teria): marque com `(óbvia)` as que provavelmente outras
   equipes vão fazer.
+- **Se o caso for por trilha (ou com vagas por trilha):** pelo menos metade dos momentos vem do dinheiro do dia a dia
+  do usuário do enunciado: pagar, receber, cobrar, dividir uma conta, Pix, boleto, maquininha, parcelamento, juros,
+  fatura, dívida, imposto, nota fiscal, renda variável, reserva de emergência, golpe e fraude, orçamento do mês, preço
+  e margem de quem vende. Pelo menos metade das 40 ideias tem que ser de pagamentos e finanças.
 
 ## 4. Portas de eliminação (reprovou em uma, sai)
 
@@ -67,7 +85,7 @@ passaram.
 |---|---|
 | Teste da avó | A dor se entende em uma frase, sem jargão? |
 | Demo de 30 s | Em 30 s algo muda na tela por causa de uma ação do usuário? |
-| Cabe em 2 h | O fluxo principal cabe em 2 h de código (o resto do dia é visual, demo e pitch)? |
+| Cabe em 2 h | O fluxo principal cabe em 2 h de código, **com a regra testada**, e funciona ponta a ponta (o resto do dia é visual, demo e execução visível)? |
 | Independência | Não depende de dado real de pessoas, parceria, nem de API que não controlamos? |
 | Responde ao enunciado | Resolve o problema pedido, e não um vizinho dele? |
 
@@ -80,10 +98,10 @@ Se sobrarem menos de 8, volte à etapa 3 e gere mais 15 no espaço que mais pass
 | Critério | Peso | O que vale 5 |
 |---|---|---|
 | Dor | 25% | Dor frequente, cara e sentida por muita gente; o júri já viveu |
-| Encaixe no desafio e no patrocinador | 20% | Usa as palavras-chave; o patrocinador ganha algo claro |
+| Encaixe no desafio e no patrocinador | 20% | Usa as palavras-chave; o patrocinador ganha algo claro; se a avaliação for por trilha, é de pagamentos e finanças |
 | Familiar + criativo | 20% | Algo que todo mundo vive + um jeito que ninguém viu, e o jeito **resolve** a dor |
 | Originalidade | 15% | Poucas das ~65 equipes vão fazer igual |
-| Viabilidade em 4 h | 10% | Fluxo principal com blocos que dominamos; risco técnico baixo |
+| Viabilidade em 4 h | 10% | Fluxo ponta a ponta com regra testável e blocos que dominamos; risco técnico baixo (a primeira peneira olha o que foi construído) |
 | Negócio depois do evento | 10% | Quem paga, e por que continua existindo na segunda-feira |
 
 <!-- fim dos PESOS -->
@@ -97,7 +115,11 @@ criativa, a dor continua resolvida igual?". Se sim, a criatividade é enfeite: n
 Chame o subagente **`jurado-cetico`** em **modo ideias** com as **5 melhores**, em ordem **aleatória**, sem as notas
 e **sem dizer qual é a preferida**. Passe só: o enunciado, o que se sabe do patrocinador e dos jurados, e cada ideia
 em 2 frases. Traga a resposta dele resumida (nota, ataque principal, o que mudar) e ajuste as notas se ele achar um
-problema real. Diga o que mudou e por quê.
+problema real. Diga o que mudou e por quê. Junte as duplicatas que ele apontar (a ideia que sai pode emprestar a
+melhor parte para a que fica).
+
+**Se, depois do ajuste, uma ideia que ele não viu entrar entre as 3 primeiras**, mande só essas numa segunda rodada
+curta, do mesmo jeito (sem notas, sem preferida). Nenhuma finalista chega ao time sem ter passado pelo jurado.
 
 ## 7. Teste da manchete (para as 3 melhores depois do jurado)
 

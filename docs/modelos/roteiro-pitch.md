@@ -6,19 +6,24 @@ Os tempos vêm do bloco PESOS de .claude/commands/pitch.md: se mudar lá, mude a
 # Pitch: <Nome do projeto>
 
 **Manchete:** <uma frase com a dor e a solução>
-**Quem apresenta:** <nome>. **Quem clica na demo:** <nome, se for outra pessoa>.
-**Antes de subir:** demonstração recomeçada, zoom 125–150%, notificações desligadas, vídeo de reserva aberto numa aba.
+**Quem fala:** <nome>. **Quem clica na demo:** <o mesmo nome, ou a segunda pessoa, se o regulamento deixar duas>.
+**Versão usada:** <com slides | só o app> (as duas ficam prontas até saber a regra).
+**Antes de subir:** demonstração recomeçada, zoom 125–150%, notificações desligadas, vídeo de reserva aberto numa aba,
+PDF dos slides no notebook e no celular.
 
 ## Roteiro (alvo: 4:45)
 
-| Tempo | Parte | Fala | Tela |
-|---|---|---|---|
-| 0:00–0:40 | **Dor** | "<Nome fictício>, <idade>, <situação>. Toda <frequência>, <o momento da dor>. <O custo: dinheiro, tempo, medo.>" | Foto ou frase grande, ou o app ainda fechado |
-| 0:40–0:55 | **Solução** | "<Manchete.>" | Nome e manchete |
-| 0:55–2:45 | **Demo ao vivo** | "<Passo 1: o que a pessoa faz.> <Passo 2.> E agora... <momento de impacto>." (pausa de 2 s) | O app: passos do roteiro de 30 s, devagar |
-| 2:45–3:15 | **Como funciona** | "A IA só propõe; o código decide. <A prova: validação, testes, fallback.>" | Rastro da IA, ou uma imagem simples |
-| 3:15–4:15 | **Negócio e próximo passo** | "<Quem paga, quanto, por quê.> <Tamanho do problema, com fonte.> <Próximo passo concreto.>" | Um número grande |
-| 4:15–4:45 | **Fechamento** | "<Nome fictício>, agora: <o que mudou no dia a dia>. <Manchete de novo.>" | Nome, manchete e link |
+A fala é a mesma nas duas versões; só muda a tela. `→ <nome>` marca onde a palavra ou o clique passa, se forem duas
+pessoas.
+
+| Tempo | Parte | Fala | Tela com slides | Tela só com o app |
+|---|---|---|---|---|
+| 0:00–0:40 | **Dor** | "<Nome fictício>, <idade>, <situação>. Toda <frequência>, <o momento da dor>. <O custo: dinheiro, tempo, medo.>" | Slide 1 | Tela inicial do app, parada |
+| 0:40–0:55 | **Solução** | "<Manchete.>" `→ <quem clica>` | Slide 2 | A mesma tela; a manchete é só falada |
+| 0:55–2:45 | **Demo ao vivo** | "<Passo 1: o que a pessoa faz.> <Passo 2.> E agora... <momento de impacto>." (pausa de 2 s) | Slide 3: trocar para o navegador | O app: passos do roteiro de 30 s, devagar |
+| 2:45–3:15 | **Como funciona** | "A IA só propõe; o código decide. <A prova: validação, testes, fallback.>" `→ <quem fala>` | Slide 4 | Rastro da IA no app, ou o momento de impacto parado |
+| 3:15–4:15 | **Negócio e próximo passo** | "<Quem paga, quanto, por quê.> <Tamanho do problema, com fonte.> <Próximo passo concreto.>" | Slide 5 | O momento de impacto parado |
+| 4:15–4:45 | **Fechamento** | "<Nome fictício>, agora: <o que mudou no dia a dia>. <Manchete de novo.>" | Slide 6 | O momento de impacto, com o link do app visível |
 
 ## Respostas curtas (até 20 s cada)
 
@@ -34,10 +39,13 @@ Os tempos vêm do bloco PESOS de .claude/commands/pitch.md: se mudar lá, mude a
 | <Pergunta provável do jurado X> | |
 | <Pergunta provável do jurado Y> | |
 
+Quem responde: produto e negócio → <quem fala>; técnica → <papel 1>. **Sem tempo de perguntas?** A resposta mais
+forte vira uma frase do "Como funciona".
+
 **Limitações (só se perguntarem):** <limitação> → "Escolhemos <o que fizemos> impecável em 4 horas; <limitação> é o
 próximo passo."
 
-## Telão (no máximo 6 slides, no máximo 6 palavras cada, fonte ≥ 40 pt)
+## Slides, se permitidos (no máximo 6, no máximo 6 palavras cada, fonte ≥ 40 pt)
 
 1. <Nome fictício e a dor em 6 palavras>
 2. <Manchete curta>
@@ -54,7 +62,7 @@ próximo passo."
 
 ## Ensaios
 
-| Ensaio | Dor | Solução | Demo | Como funciona | Negócio | Fechamento | Total | O que mudar |
-|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | |
-| 2 | | | | | | | | |
+| Ensaio | Versão | Dor | Solução | Demo | Como funciona | Negócio | Fechamento | Total | O que mudar |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | com slides | | | | | | | | |
+| 2 | só o app | | | | | | | | |

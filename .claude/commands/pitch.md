@@ -1,8 +1,12 @@
 ---
-description: Às 13h30, no projeto do dia. Roteiro de 5 min, respostas curtas para o júri, versão para telão e plano se a demo ao vivo falhar.
+description: Às 13h30, no projeto do dia. Roteiro de 5 min (com e sem slides, para uma ou duas pessoas), respostas curtas para o júri e plano se a demo ao vivo falhar. Ensaios das 14h às 15h.
 ---
 
 # /pitch: 5 minutos que decidem
+
+Os times que mais se destacarem no desafio de programação são convidados a apresentar no palco às 15h. **Quando
+rodar:** o roteiro às 13h30, junto com o vídeo de reserva (o código já está congelado); os **ensaios das 14h às 15h**,
+depois da entrega, sem mexer no código. O pitch não rouba tempo da execução técnica, que é o que leva ao palco.
 
 Leia `docs/DECISAO.md` (manchete, demo de 30 s, momento de impacto, negócio, pesquisa dos jurados),
 `docs/PLANO.md` (o que ficou pronto e o que foi cortado), o `README.md` e o código só o necessário para a frase
@@ -14,6 +18,11 @@ Regras de conteúdo:
   fonte ou com "estimativa nossa". As porcentagens das simulações do kit **não** entram no pitch.
 - Fale como quem apresenta: frases curtas, palavras do enunciado (as palavras-chave do `/desafio`), nenhum jargão sem
   explicação.
+- **Tecnologia Google (o Google apoia o evento):** se o Gemini (ou outra tecnologia Google) é usado **de verdade**
+  no que foi entregue, cite pelo nome na parte "Como funciona" ("o Gemini lê a nota; o nosso código decide"). Confira
+  antes no rastro da IA ou no `MODEL_CHAIN` da Vercel: se a demo roda com resposta gravada ou caiu para outro
+  provedor, diga o que é verdade ("usamos o Gemini; para a demo não depender da rede, gravamos as respostas"). Nunca
+  cite tecnologia que não foi usada.
 - **Limitações não abrem o pitch.** Se perguntarem, admita com honestidade e apresente como escolha consciente de
   escopo ("escolhemos fazer X impecável em 4 horas; Y é o próximo passo").
 
@@ -34,7 +43,8 @@ valer muito, aumente "Negócio e próximo passo"). A soma tem que dar 5:00, com 
 <!-- fim dos PESOS -->
 
 Escreva a fala completa de cada parte (o que se diz, palavra por palavra, no tom de quem apresenta) e, ao lado, o
-que aparece na tela. Marque onde quem apresenta passa a palavra ou o clique, se forem duas pessoas.
+que aparece na tela **nas duas versões** (com slides e só com o app; ver a seção 3). Marque onde a palavra ou o
+clique passa, para o caso de serem duas pessoas.
 
 ## 2. Respostas curtas para o júri (até 20 s cada)
 
@@ -52,13 +62,29 @@ Prepare uma resposta de 2 ou 3 frases, específica do projeto, para:
 - Mais 2 perguntas prováveis dos jurados pesquisados (se houver pesquisa no `docs/DECISAO.md`).
 - **Limitações:** a lista honesta do que não está pronto, cada uma com a frase de escolha de escopo.
 
-## 3. Versão para telão
+## 3. Com e sem slides, uma ou duas pessoas
 
-- No máximo **6 slides** (se o regulamento permitir slides), uma ideia cada, **no máximo 6 palavras**, fonte grande
-  (40 pt ou mais), alto contraste, o nome e o link no último. A demo é o próprio app, não um print.
-- O app no telão: zoom do navegador em 125–150%, tema que contrasta melhor na sala (confirmar na sala, se puder),
+Ainda não sabemos se a final permite slides, quantas pessoas podem falar nem se há perguntas (ver
+`docs/BRIEFING.md`, seção 11). Por isso o `docs/PITCH.md` sai com **as duas versões prontas**; o time ensaia as duas e
+usa a que o regulamento (ou o organizador no palco) permitir.
+
+- **A fala é a mesma** nas duas versões. Só muda o que aparece na tela; assim ninguém decora dois textos.
+- **Com slides:** no máximo **6 slides**, uma ideia cada, **no máximo 6 palavras**, fonte grande (40 pt ou mais), alto
+  contraste, o nome e o link no último. A demo é o próprio app, não um print: o slide 3 é "trocar para o navegador".
+  Monte no Google Slides (ou no que o time tiver) e deixe também um **PDF** no notebook e no celular, para o caso de o
+  notebook do palco não ser o nosso.
+- **Sem slides (só o app):** a tela mostra o app o tempo todo. A dor e a manchete são ditas com o app numa tela
+  "limpa" (a inicial, com dados fictícios); o "Como funciona" usa o rastro da IA, se o app mostra, ou só a fala; o
+  fechamento termina no momento de impacto, parado na tela, com o link no rodapé ou no README aberto em outra aba.
+  Escreva, para cada parte, **qual tela do app** fica no telão.
+- **Uma pessoa:** quem apresenta fala e clica. Ensaie os cliques: nada de procurar botão no palco.
+- **Duas pessoas:** uma fala, a outra clica a demo (e assume o vídeo de reserva se a demo falhar). Marque no roteiro
+  a frase exata em que a palavra passa e combine um sinal (um aceno) para "pode clicar". As respostas ao júri ficam
+  com quem melhor conhece cada assunto: produto e negócio com quem apresenta; técnica com o papel 1.
+- **Se houver perguntas:** as respostas curtas da seção 2. **Se não houver:** a resposta mais forte ("E se a IA
+  errar?" ou "Por que não uma planilha?") vira uma frase dentro do "Como funciona".
+- **O app no telão:** zoom do navegador em 125–150%, tema que contrasta melhor na sala (confirmar na sala, se puder),
   abas e notificações fechadas, dados fictícios, a demonstração recomeçada antes de subir.
-- Monte no Google Slides ou no que o time tiver; se o regulamento pedir só a demo, pule os slides.
 
 ## 4. Se a demo ao vivo falhar
 
@@ -71,6 +97,8 @@ Prepare uma resposta de 2 ou 3 frases, específica do projeto, para:
 
 - Chame o subagente **`jurado-cetico`** em **modo pitch** com o `docs/PITCH.md` (sem dizer o que o time acha). Traga a
   nota, as 3 perguntas mais difíceis que ele faria e o que cortar.
-- Proponha **dois ensaios cronometrados** antes das 14h. Depois de cada um, o time diz o tempo real de cada parte;
+- Proponha **dois ensaios cronometrados** entre 14h e 15h (de preferência um antes do anúncio das 14h40 e outro
+  depois, já sabendo se vamos ao palco). Se a regra dos slides ainda não estiver clara, o primeiro ensaio é com
+  slides e o segundo só com o app. Depois de cada um, o time diz o tempo real de cada parte;
   ajuste o roteiro para caber em 4:45.
 - Termine com o roteiro final em `docs/PITCH.md` e a frase: **"Ensaiem de novo, com o cronômetro."**

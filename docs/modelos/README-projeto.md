@@ -48,7 +48,7 @@ Stack: Next.js 16, Tailwind CSS v4, <Supabase, se usado>, Vercel. Testes: `npm r
 
 ## Rodar localmente
 
-```bash
+```powershell
 git clone <url-do-repositório>
 cd <nome>
 npm install

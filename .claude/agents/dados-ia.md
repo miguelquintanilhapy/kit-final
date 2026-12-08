@@ -23,8 +23,10 @@ determinística; o usuário confere; a decisão (número, classificação, risco
    que reprovou, em texto que a tela pode mostrar.
 3. **Porta** (`provider.ts`): `id`, `capabilities` (tipos de arquivo e tamanho) e `run(entrada, signal)`.
 4. **Adaptadores** (`providers/`): Gemini (`generateContent`, `responseJsonSchema`, chave no cabeçalho
-   `x-goog-api-key`) e OpenRouter (`chat/completions`, `response_format: json_schema`). A **chave paga de reserva**
-   é o adaptador do OpenRouter com `OPENROUTER_PAID_API_KEY`, último da cadeia. Erros HTTP viram tipos que o roteador
+   `x-goog-api-key`) e OpenRouter (`chat/completions`, `response_format: json_schema`). **O Gemini é sempre o
+   primeiro da cadeia** (o Google apoia o evento); depois os `:free` do OpenRouter. A **chave paga de reserva**
+   (se o time tiver uma) usa o mesmo adaptador com a variável `PAID_API_KEY` (`pago-gemini:` ou `pago-openrouter:`
+   na `MODEL_CHAIN`), sempre a última, e só com limite de gasto rígido na conta (ver MONTAGEM, etapa 8). Erros HTTP viram tipos que o roteador
    entende (429 → limite; 5xx e timeout → indisponível; 401/402/403 → chave ruim, cooldown longo).
 5. **Roteador** (`router.ts`): ordem da `MODEL_CHAIN`; timeout por tentativa (~20 s) e orçamento total (~35 s);
    falha técnica ou schema inválido → próximo provedor; cooldown em memória; registra cada tentativa (provedor,
@@ -35,7 +37,8 @@ determinística; o usuário confere; a decisão (número, classificação, risco
 7. **Modo demo** (`src/server/demo/`): respostas gravadas por hash do arquivo de exemplo. Em `DEMO_MODE=1`, sem
    chave, ou quando a cadeia inteira falha, devolve a gravação (com o rastro marcado "gravada"). Se não houver
    gravação para aquele arquivo, a tela abre o preenchimento manual com texto que diz o que fazer.
-8. **`npm run check:ai`** (`scripts/check-ai.mts`, rodado com `tsx --env-file=.env.local`): uma chamada por modelo da
+8. **`npm run check:ai`** (`scripts/check-ai.mts`, rodado com `tsx --env-file=.env.local`; funciona igual no
+   Windows): uma chamada por modelo da
    cadeia, mostra quem respondeu e em quanto tempo, **nunca imprime chave**. Gasta cota: rode poucas vezes.
 9. **Dados fictícios realistas** (`src/server/demo/dados.ts`): ver abaixo.
 

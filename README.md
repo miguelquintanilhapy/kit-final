@@ -1,8 +1,8 @@
 # Kit da final: Hack Brasil 2026
 
-Kit de preparação da nossa equipe para a **final do Hack Brasil 2026** (sábado, 12/12/2026, FMUSP). Ele é o que o
-Claude Code segue no dia: instruções, comandos, subagentes, a receita de montagem e os checklists, com o porquê de
-cada decisão em [docs/BRIEFING.md](docs/BRIEFING.md).
+Kit de preparação da equipe **Claude's Plan** (Miguel, Guilherme e Mateus) para a **final do Hack Brasil 2026**
+(sábado, 12/12/2026, FMUSP). Ele é o que o Claude Code segue no dia: instruções, comandos, subagentes, a receita de
+montagem e os checklists, com o porquê de cada decisão em [docs/BRIEFING.md](docs/BRIEFING.md).
 
 **O que o kit NÃO é:** não contém app nem código de app. O projeto da final é criado **do zero**, num repositório
 novo, durante a competição. O kit só diz **como** decidir, montar, apresentar e não quebrar.
@@ -18,17 +18,17 @@ CLAUDE.md                 o cérebro: cenário, princípios, regras, proibiçõe
   commands/
     desafio.md            /desafio      9h20: do enunciado às 3 finalistas (para e espera o time)
     montar.md             /montar       10h: repositório novo e base no ar na Vercel em ~15 min
-    plano.md              /plano        tarefas por papel, worktrees, ordem de merge, gatilhos de plano B
-    triagem.md            /triagem      ~13h: README de triagem, app abrindo no impacto, roteiro do vídeo
+    plano.md              /plano        tarefas pelos 3 papéis, worktrees, ordem de merge, gatilhos de plano B
+    triagem.md            /triagem      ~13h: execução técnica visível, README, app abrindo no impacto, vídeo
     checar-demo.md        /checar-demo  ~13h: a demo em 375/1440 px, claro/escuro e com a IA fora do ar
-    pitch.md              /pitch        13h30: roteiro de 5 min, perguntas do júri, telão, plano se a demo falhar
+    pitch.md              /pitch        13h30: roteiro de 5 min (com e sem slides), perguntas, plano se a demo falhar
   agents/
     jurado-cetico.md      avaliador independente (ideias, triagem e pitch)
     interface.md          telas no padrão do ../teto
     dados-ia.md           cadeia de IA com fallback, modo demo e dados fictícios
 docs/
   BRIEFING.md             pesquisa, simulações e decisões (a fonte da verdade)
-  MONTAGEM.md             receita: Next.js + Tailwind v4 + (Supabase) + Vercel, com critério de pronto por etapa
+  MONTAGEM.md             receita em PowerShell: Next.js + Tailwind v4 + (Supabase) + Vercel, pronto por etapa
   CHECKLIST-DIA.md        antes de sábado, véspera e o dia
   SIMULADO.md             o ensaio de quinta e como ajustar o kit depois
   modelos/
@@ -39,44 +39,107 @@ docs/
 O `../teto` (projeto da fase 1) fica ao lado, **só para leitura**: é a referência de arquitetura e de interface.
 Não altere nada nele.
 
-## Instalação num notebook novo
+## Instalação num notebook novo (Windows)
 
-Tudo com caminhos relativos: nada depende de um computador específico. Faça na véspera, com calma.
+O notebook do dia é **Windows**. Os comandos abaixo são do **PowerShell 7**. Tudo com caminhos relativos: nada
+depende de um computador específico. Faça na véspera, com calma.
 
-1. **Git:** <https://git-scm.com/downloads>. Configure com o seu nome e o e-mail da sua conta do GitHub:
+1. **PowerShell 7** (o Windows vem com o 5.1, que se comporta diferente). No PowerShell que já existe:
 
-   ```bash
+   ```powershell
+   winget install --id Microsoft.PowerShell -e
+   ```
+
+   Depois abra o **PowerShell 7** (no Windows Terminal, deixe-o como perfil padrão). Confira com
+   `$PSVersionTable.PSVersion` (tem que começar com 7). Daqui em diante, tudo nele.
+
+2. **Git for Windows** (o Claude Code também precisa dele):
+
+   ```powershell
+   winget install --id Git.Git -e
+   ```
+
+   Feche e abra o terminal. Configure com o **seu** nome e o e-mail da **sua** conta do GitHub, e libere caminhos
+   longos (o `node_modules` passa de 260 caracteres):
+
+   ```powershell
    git config --global user.name "Seu Nome"
    ```
 
-   ```bash
+   ```powershell
    git config --global user.email "email-da-sua-conta-do-github@exemplo.com"
    ```
 
-2. **Node.js LTS** (24 ou mais nova): <https://nodejs.org>. Confira com `node -v`.
-3. **Claude Code** (terminal) ou o **app desktop do Claude** (que inclui o Claude Code):
-   <https://claude.ai/download>. Entre com a conta de quem vai ficar com o notebook. Confira abrindo uma sessão na
-   pasta do kit e digitando `/` : os comandos `/desafio`, `/montar` etc. aparecem na lista.
-4. **GitHub CLI** (opcional, acelera o `/montar`): <https://cli.github.com>, depois `gh auth login`.
-5. **Vercel:** a linha de comando roda por `npx vercel` (sem instalar). Faça o login uma vez:
+   ```powershell
+   git config --global core.longpaths true
+   ```
 
-   ```bash
+3. **Node.js LTS** (24 ou mais nova):
+
+   ```powershell
+   winget install --id OpenJS.NodeJS.LTS -e
+   ```
+
+   Feche e abra o terminal e confira com `node -v`.
+
+4. **Permitir os scripts do npm** (`npm` e `npx` são scripts `.ps1`; sem isto o PowerShell recusa com "a execução
+   de scripts foi desabilitada"):
+
+   ```powershell
+   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+   ```
+
+5. **Claude Code** (terminal) ou o **app desktop do Claude** (que inclui o Claude Code): siga a instalação para
+   Windows em <https://claude.ai/download>. Entre com a conta de quem vai ficar com o notebook. Confira abrindo uma
+   sessão na pasta do kit e digitando `/`: os comandos `/desafio`, `/montar` etc. aparecem na lista.
+
+6. **GitHub CLI** (acelera o `/montar`):
+
+   ```powershell
+   winget install --id GitHub.cli -e
+   ```
+
+   ```powershell
+   gh auth login
+   ```
+
+7. **Vercel:** a linha de comando roda por `npx vercel` (sem instalar). Faça o login uma vez:
+
+   ```powershell
    npx vercel login
    ```
 
-6. **Clonar o kit e o Teto lado a lado**, numa pasta só (o projeto do dia nasce ao lado deles):
+8. **Clonar o kit e o Teto lado a lado**, numa pasta só (o projeto do dia nasce ao lado deles):
 
-   ```bash
-   mkdir hackbrasil
-   cd hackbrasil
+   ```powershell
+   New-Item -ItemType Directory hackbrasil
+   ```
+
+   ```powershell
+   Set-Location hackbrasil
+   ```
+
+   ```powershell
    git clone https://github.com/miguelquintanilhapy/kit-final.git
+   ```
+
+   ```powershell
    git clone https://github.com/miguelquintanilhapy/teto.git
    ```
 
-   Resultado: `hackbrasil/kit-final`, `hackbrasil/teto` e, no sábado, `hackbrasil/<projeto-do-dia>`.
-7. **Navegador para o `/checar-demo`:** `npx playwright install chromium` (baixa ~150 MB; faça em casa).
-8. **Logins no navegador:** GitHub, Vercel, Supabase (se for usar banco), Google AI Studio (chave do Gemini, com um
-   Gmail pessoal) e OpenRouter. Ative a verificação em duas etapas no GitHub, na Vercel e no Supabase.
+   Resultado: `hackbrasil\kit-final`, `hackbrasil\teto` e, no sábado, `hackbrasil\<projeto-do-dia>`.
+
+9. **Navegador para o `/checar-demo`** (baixa ~150 MB; faça em casa):
+
+   ```powershell
+   npx playwright install chromium
+   ```
+
+10. **Logins no navegador:** GitHub, Vercel, Supabase (se for usar banco), Google AI Studio (chave do Gemini, com um
+    Gmail pessoal) e OpenRouter. Ative a verificação em duas etapas no GitHub, na Vercel e no Supabase.
+
+O que muda entre bash e PowerShell (cópia de arquivos, variáveis de ambiente, fim de linha, `&&`, `curl`): tabela no
+fim de [docs/MONTAGEM.md](docs/MONTAGEM.md).
 
 ### Onde guardar as chaves
 
@@ -84,8 +147,11 @@ Tudo com caminhos relativos: nada depende de um computador específico. Faça na
   repositório, em arquivo solto, em chat, issue, print ou README.
 - No dia, a chave vai direto para o `.env.local` do projeto (ignorado pelo git) e para as variáveis da Vercel, colada
   por quem a tem.
-- Chave do OpenRouter: expiração curta e limite de crédito baixo. A chave **paga de reserva** com limite baixo
-  (alguns dólares), só para o caso de as cotas gratuitas acabarem.
+- Chave do OpenRouter: expiração curta e limite de crédito baixo (os modelos `:free` têm cota diária por conta, que
+  acaba no meio do dia).
+- **Chave paga de reserva** (o time ainda decide): só com **limite de gasto rígido** (crédito pré-pago de alguns
+  dólares no OpenRouter, ou um teto que bloqueie no Google; alerta de orçamento não é limite). Detalhes na etapa 8
+  da [MONTAGEM](docs/MONTAGEM.md).
 - Vazou? Gere outra no painel do provedor na hora e apague a antiga.
 
 ## Como usar no dia
@@ -94,27 +160,32 @@ Abra o Claude Code **na pasta `kit-final`** (ele lê o `CLAUDE.md` sozinho).
 
 | Horário | Onde | O quê |
 |---|---|---|
-| Antes das 8h30 | FMUSP | Chegar, tomada, internet, 4G testado. `git pull` no kit e no teto |
-| 9h20 | `kit-final` | Colar o enunciado em `notas/enunciado.md` e rodar **`/desafio`** |
+| 8h (chegar antes das 8h30) | FMUSP | Atividades começam. Tomada, internet, 4G testado. `git pull` no kit e no teto |
+| 9h20 | `kit-final` | Colar o enunciado em `notas\enunciado.md` e rodar **`/desafio`** |
 | ~9h50 | — | **O time escolhe** uma das 3 finalistas (o comando para e espera) |
-| 10h | `kit-final` | **`/montar <nome-do-projeto>`**: cria `../<nome>` e sobe a base na Vercel (~15 min) |
-| ~10h15 | `../<nome>` (sessão nova do Claude Code) | **`/plano`**: tarefas por papel, worktrees, gatilhos de plano B |
-| 10h30–12h | cada um no seu worktree | Fluxo principal, tela do momento de impacto, README e pitch em rascunho |
-| **12h** | `../<nome>` | **Checagem do plano B** (tabela do `docs/PLANO.md`) |
-| ~13h | `../<nome>` | **`/triagem`** e **`/checar-demo`** |
-| **13h30** | — | **Código congelado.** Gravar o vídeo de reserva |
-| 13h30–14h | `../<nome>` | **`/pitch`** e dois ensaios cronometrados |
-| 14h | — | Entrega conferida (link, repositório, vídeo) |
+| 10h | `kit-final` | **`/montar <nome-do-projeto>`**: cria `..\<nome>` e sobe a base na Vercel (~15 min) |
+| ~10h15 | `..\<nome>` (sessão nova do Claude Code) | **`/plano`**: tarefas por papel, worktrees, gatilhos de plano B |
+| 10h30–12h | cada um no seu worktree | Fluxo principal com testes, tela do momento de impacto, README em rascunho |
+| **12h** | `..\<nome>` | **Checagem do plano B** (tabela do `docs\PLANO.md`) |
+| ~13h | `..\<nome>` | **`/triagem`** (execução técnica visível, README) e **`/checar-demo`** |
+| **13h30** | `..\<nome>` | **Código congelado.** Gravar o vídeo de reserva. **`/pitch`** (roteiro) |
+| 14h | — | Fim da competição: entrega conferida (link, repositório, vídeo) |
+| 14h–15h | — | Dois ensaios cronometrados do pitch (sem mexer no código) |
+| 14h40 | — | Anúncio do Top 10 |
+| 15h–16h30 | palco | Pitches de 5 min (se convidados) |
+| 17h30 | — | Premiação |
 
 Detalhe de cada horário e de quem faz o quê: [docs/CHECKLIST-DIA.md](docs/CHECKLIST-DIA.md). Papéis: `CLAUDE.md`.
 
 ## Antes de sábado
 
-1. Ler o regulamento e preencher o "Antes de sábado" do [checklist](docs/CHECKLIST-DIA.md) (IA permitida? material
-   preparado? formato da entrega?). **Credenciamento dos três até 10/12 às 23h59.**
-2. Preencher os nomes dos papéis no `CLAUDE.md`.
-3. Fazer o [simulado de quinta](docs/SIMULADO.md) e ajustar o kit com o que ele mostrar.
-4. Se a organização publicar a régua de avaliação: recalibrar os pesos (o `CLAUDE.md` diz onde ficam e como mudar).
+1. **Credenciamento dos três (Miguel, Guilherme e Mateus) até 10/12 às 23h59.**
+2. Registrar as respostas da organização (IA, material preparado, desafio único ou por trilha, formato da entrega,
+   critérios) na seção 11 do [briefing](docs/BRIEFING.md) e no [checklist](docs/CHECKLIST-DIA.md). Se a régua de
+   avaliação vier, recalibrar os pesos (o `CLAUDE.md` diz onde ficam e como mudar).
+3. Preencher quem fica com cada papel no `CLAUDE.md`.
+4. Fazer o [simulado de quinta](docs/SIMULADO.md), **no notebook Windows do dia**, e ajustar o kit com o que ele
+   mostrar.
 
 ## Regras do repositório
 

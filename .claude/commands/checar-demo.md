@@ -16,8 +16,9 @@ público** (`$ARGUMENTS` ou o anotado em `docs/DECISAO.md`); se ele ainda não t
 Use a ferramenta de navegador que esta sessão tiver (extensão do Chrome, Playwright MCP ou similar). Se não houver
 nenhuma, escreva um script temporário com Playwright em `scripts/checar-demo.mjs` (fora do app; pode ser apagado
 depois) que abre o link, executa os passos do roteiro e tira capturas em `tmp/checagem/` (adicione `tmp/` ao
-`.gitignore`). Se o Chromium do Playwright não estiver instalado: `npx playwright install chromium` (leva alguns
-minutos; melhor ter feito na véspera).
+`.gitignore`: `Add-Content .gitignore 'tmp/'`). Instale o pacote sem mexer no `package.json`
+(`npm i --no-save playwright`) e rode com `node scripts/checar-demo.mjs`. Se o Chromium do Playwright não estiver
+instalado: `npx playwright install chromium` (leva alguns minutos; melhor ter feito na véspera).
 
 ## A matriz
 
@@ -33,7 +34,8 @@ Percorra o roteiro **inteiro** em cada combinação, tirando uma captura do mome
 | 6 | 1280 × 720, zoom 150% | o do telão | normal |
 
 - Tema: emule `prefers-color-scheme` (Playwright: `colorScheme: "dark"`), ou use o seletor de tema do app se houver.
-- **IA fora do ar:** rode local com as chaves de IA vazias ou inválidas (ou `DEMO_MODE=1`) e confirme que a demo
+- **IA fora do ar:** rode local em modo demo (PowerShell 7: `$env:DEMO_MODE = "1"`, depois
+  `npm run build && npm start`, e no fim `Remove-Item Env:DEMO_MODE`) e confirme que a demo
   segue com as respostas gravadas ou cai no formulário manual com texto que diz o que fazer. Se o app tiver um jeito
   de forçar isso no link público (variável na Vercel), **não mude a produção sem o papel 1 autorizar**.
 - A linha 6 simula o telão: texto legível de longe, nada cortado.

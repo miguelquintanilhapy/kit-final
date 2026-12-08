@@ -5,7 +5,8 @@ lê isto primeiro. Ele explica o **porquê** de cada regra.
 
 ## 1. A final
 
-- **Quando e onde:** sábado, 12/12/2026, na FMUSP (Av. Dr. Arnaldo, 455, metrô Clínicas). Chegar antes das 8h30.
+- **Quando e onde:** sábado, 12/12/2026, na FMUSP (Av. Dr. Arnaldo, 455, metrô Clínicas). Atividades a partir das 8h;
+  chegar antes das 8h30.
 - **Programação:**
 
   | Horário | O quê |
@@ -23,7 +24,7 @@ lê isto primeiro. Ele explica o **porquê** de cada regra.
 - **Projeto da fase 1:** o Teto, um app que mostra ao MEI quanto falta para o limite anual de faturamento.
   O repositório fica bloqueado até a final: **não altere o `../teto`**, só leia.
 
-## 2. Ainda não confirmado (ler o regulamento antes de sábado)
+## 2. Ainda não confirmado (ler o regulamento antes de sábado; estado atual na seção 11)
 
 - Se a fase presencial permite usar IA. A fase 1 incentivava o uso.
 - Se é permitido levar material preparado, como este kit, com instruções e receita, mas sem código de app.
@@ -167,3 +168,39 @@ São ~65 projetos olhados em poucos minutos cada. Em 30 segundos quem abrir prec
 - **Quinta (10/12):** simulado completo, das 10h às 14h, com um desafio antigo, cronômetro e pitch. Ajustar o kit.
 - **Sexta:** só ajustes e descanso.
 - **Sábado:** seguir a programação da seção 1, com o código congelado às 13h30.
+
+## 11. Atualizações de 08/12 (e-mail oficial e página da final)
+
+**O que se sabe**
+
+- Equipe **Claude's Plan**: Miguel, Guilherme e Mateus (3 pessoas; não haverá 4ª). Os papéis são preenchidos depois.
+- A final é um **"desafio de programação"**. Os times que mais se destacarem apresentam o pitch no palco: a primeira
+  peneira (até 14h) provavelmente avalia **o que foi construído**. Consequência no kit: até as 14h pesa mais a
+  **execução técnica visível** (funciona ponta a ponta, código organizado, testes, README técnico claro), sem gastar a
+  manhã em arquitetura; o pitch decide depois. A régua do jurado no modo triagem dá 35% à execução técnica, e os
+  ensaios do pitch passaram para 14h–15h, depois da entrega.
+- **"Até 10 projetos elegíveis por trilha"** (~60–70 times). Não está claro se o desafio é único ou por trilha. O
+  `/desafio` trata os dois casos; se for por trilha, prioriza **Pagamentos & finanças** (a nossa).
+- O **Google apoia o evento**: Gemini primeiro na cadeia; no pitch, citar tecnologia Google só quando for verdade.
+- Jurados e patrocinadores ainda não foram divulgados. Não conhecemos enunciados de finais anteriores.
+- A fase 1 incentivava o uso de IA. O projeto da fase 1 continua bloqueado para edições até a final.
+- **Notebook do dia: Windows.** Os comandos do kit estão em PowerShell 7.
+- **Contas:** Vercel no plano Hobby (o rollback rápido volta só para o deploy anterior), Supabase, IA Gemini →
+  OpenRouter com modelos `:free` (a cota acaba no meio do dia; o Gemini às vezes responde 503). Chave paga de reserva
+  ainda em decisão: a receita está pronta para recebê-la, com limite de gasto. Chaves nunca passam por chat.
+- **Pitch:** 5 minutos; ainda não se sabe se pode usar slides, se podem ser dois apresentadores, nem o tempo de
+  perguntas. O `/pitch` prepara versões com e sem slides.
+
+**Feedback da fase 1:** não recebemos nota nem comentários. Hipótese do time: pesaram o **recorte claro** do problema
+(o limite do MEI), o **vídeo** de apresentação e o **app funcionando no ar**. O kit reforça os três: recorte no
+`/desafio`, vídeo de reserva às 13h30 e link público desde as 10h15.
+
+**Perguntas enviadas à organização (aguardando resposta)**
+
+| Pergunta | Resposta | Onde muda o kit |
+|---|---|---|
+| Pode usar IA na final? | | Tudo; se não puder, o kit vira só checklist e receita |
+| Pode levar material preparado (este kit)? | | Tudo |
+| O desafio é único ou por trilha? | | `/desafio`, etapa 1 |
+| Formato da entrega (repositório público? vídeo? duração? slides?) | | `/triagem`, `/montar` (visibilidade), checklist |
+| Critérios de avaliação | | Pesos (ver `CLAUDE.md`, "Onde ficam os pesos") |

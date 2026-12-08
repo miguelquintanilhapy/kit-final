@@ -48,6 +48,7 @@ leitura dinâmica dentro de `<Suspense>`, `params` e `searchParams` são Promise
 ## Pronto quando
 
 - `npm run check` verde (lint, tipos e os testes de `src/lib`).
-- `grep -rnE "#[0-9a-fA-F]{3,8}\b|rgb\(" src --include=*.tsx` não acha nada.
+- `git grep -nE '#[0-9a-fA-F]{3,8}[^0-9a-zA-Z]|rgba?\(' -- 'src/*.tsx'` não acha nada (cor solta, inclusive
+  `bg-[#...]` do Tailwind).
 - Você abriu a tela no navegador (ou pediu a captura) em **375 px e 1440 px, temas claro e escuro**, e descreveu o
   que viu em cada um. Sem isso, diga "não verificado no navegador" em vez de "pronto".

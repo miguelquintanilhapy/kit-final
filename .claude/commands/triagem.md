@@ -1,33 +1,68 @@
 ---
-description: Às ~13h, no projeto do dia. Prepara o projeto para a triagem do Top 10: README, app abrindo no momento de impacto e roteiro do vídeo de 1 min.
+description: Às ~13h, no projeto do dia. Prepara o que foi construído para a primeira peneira: execução técnica visível, README de triagem e técnico, app abrindo no momento de impacto e roteiro do vídeo de 1 min.
 ---
 
-# /triagem: passar na peneira dos 30 segundos
+# /triagem: passar na primeira peneira
 
-Base: seção 6 do briefing (`../kit-final/docs/BRIEFING.md`). São ~65 projetos olhados em poucos minutos cada. Em
-**30 segundos** quem abrir o projeto precisa entender **a dor, a solução e ver o app funcionando**. Leia
-`docs/DECISAO.md` e `docs/PLANO.md` antes.
+A final é um **desafio de programação**: até as 14h, o que provavelmente se avalia é **o que foi construído**. Pesa
+mais a **execução técnica visível**: funciona ponta a ponta no link público, código organizado, testes passando, CI
+verde, README técnico claro. E continua valendo a regra dos 30 segundos da seção 6 do briefing
+(`../kit-final/docs/BRIEFING.md`): quem abrir o projeto entende a dor, a solução e vê o app funcionando.
 
-## 1. README de entrega
+Leia `docs/DECISAO.md` e `docs/PLANO.md` antes. **Nada aqui é funcionalidade nova:** é deixar visível e sólido o que
+já existe. Nenhuma mudança que arrisque quebrar o fluxo da demo.
+
+## 1. Execução técnica visível (primeiro, porque pesa mais)
+
+Rode e mostre a saída de cada item; o que falhar vira tarefa curta, com dono (código: papel 1; telas: papel 2).
+Os comandos funcionam no PowerShell 7 e no Git Bash. O `git grep` devolve nada (código 1) quando está tudo certo:
+
+- [ ] `npm run check` verde (lint, tipos, testes), sem aviso de lint.
+- [ ] `npm run build` verde, e a CI do último commit da `main` verde (`gh run list --limit 1`).
+- [ ] **Fluxo ponta a ponta no link público**, numa janela anônima: do estado inicial ao momento de impacto, sem erro
+      no console.
+- [ ] **Testes que contam:** a regra de negócio do núcleo tem testes com os casos de borda (zero, limite exato,
+      acima do limite) e a validação da IA tem testes com provedores falsos. Conte os testes (o número vai no README;
+      o Vitest mostra o total no fim do `npm test`).
+- [ ] **Código organizado:** regra de negócio só em `src/core` (nenhuma conta de negócio em tela ou rota); núcleo sem
+      `import` de fora (`git grep -nE 'from .(@/(server|lib|app|components)|next|react|node:)' -- src/core` vazio);
+      sem cor solta (`git grep -nE '#[0-9a-fA-F]{3,8}[^0-9a-zA-Z]|rgba?\(' -- 'src/*.tsx'` vazio).
+- [ ] **Sem lixo:** nada de `console.log` nem `TODO` (`git grep -nE 'console\.log|TODO' -- src` vazio), código
+      comentado, arquivos de exemplo do create-next-app (`git ls-files public` não lista `next.svg`, `vercel.svg`,
+      `file.svg`, `globe.svg`, `window.svg`, a não ser que sejam usados), pastas vazias, scripts temporários
+      (`scripts/checar-demo.mjs`, `tmp/`).
+- [ ] **Sem segredo:** `git log --oneline -E -G 'AIza|sk-or-|sb_secret_|eyJhbGci'` não mostra nenhum commit (são os
+      começos das chaves do Google, do OpenRouter e do Supabase); o `.env.example` só tem nomes; a CI do gitleaks
+      está verde.
+- [ ] **Histórico:** `git shortlog -sne` mostra commits de **todos os integrantes**, cada um com o próprio nome;
+      mensagens `feat:`/`fix:`/`docs:` claras.
+
+## 2. README de entrega (de triagem e técnico)
 
 Reescreva o `README.md` a partir do modelo `../kit-final/docs/modelos/README-projeto.md` (se o kit não estiver ao
-lado, use a estrutura abaixo). Regras:
+lado, use a estrutura abaixo). Ordem e regras:
 
-- **1ª linha (o título e a frase logo abaixo): a manchete** com a dor e a solução, a mesma do pitch.
-- Logo depois: **link do app no ar** (domínio de produção, testado numa janela anônima agora) e **um print ou GIF**
-  do momento de impacto, em `public/prints/` (o papel 3 tira; dados fictícios).
-- **"Teste em 30 segundos":** 3 passos numerados, do link ao momento de impacto, com o que o avaliador vai ver.
-- **Como funciona, em 3 linhas:** a arquitetura em linguagem simples ("A IA só lê o documento; quem decide é código
-  testado; se a IA cai, o app segue com respostas gravadas").
-- Depois disso (quem quiser se aprofundar): o que faz, como rodar localmente, estrutura, testes, limitações
-  declaradas como escolha de escopo, equipe.
-- Nada de chave, nada de dado real, nada de "TODO". Links relativos funcionando.
-- Se a entrega pedir outro formato (formulário, slides), adapte o mesmo conteúdo, na mesma ordem.
+1. **Título e a frase logo abaixo: a manchete** com a dor e a solução, a mesma do pitch.
+2. **Link do app no ar** (domínio de produção, testado numa janela anônima agora), **selo da CI** e **um print ou
+   GIF** do momento de impacto, em `public/prints/` (dados fictícios).
+3. **"Teste em 30 segundos":** 3 passos numerados, do link ao momento de impacto, com o que o avaliador vai ver.
+4. **"Execução técnica"**, logo em seguida, curta e verificável:
+   - arquitetura em 3 a 5 linhas (as camadas e a regra "a IA só propõe; o código decide"), de preferência com um
+     diagrama pequeno (Mermaid);
+   - **qualidade:** número de testes, o que testam, `npm run check`, CI;
+   - **decisões técnicas** (3 a 5 linhas, cada uma com o porquê: centavos inteiros, núcleo puro, cadeia de IA com
+     fallback, modo demo);
+   - como rodar localmente e como rodar os testes (comandos que funcionam num clone novo, sem chave: modo demo).
+5. Depois: o que faz, estrutura de pastas, escolhas de escopo (limitações como escolha consciente, com o próximo
+   passo), tecnologias usadas (cite o Gemini se ele é usado de verdade), equipe.
 
-**Pronto quando:** alguém do time que não escreveu o README o lê por 30 s, fecha e consegue dizer a dor, a solução e
-onde clicar.
+Regras: nada de chave, nada de dado real, nada de "TODO". Links relativos funcionando. Se a entrega pedir outro
+formato (formulário, slides), adapte o mesmo conteúdo, na mesma ordem.
 
-## 2. O app abre direto no momento de impacto
+**Pronto quando:** (a) alguém do time que não escreveu o README o lê por 30 s, fecha e consegue dizer a dor, a solução
+e onde clicar; (b) os comandos de "como rodar" e "como testar", copiados do README num clone novo, funcionam.
+
+## 3. O app abre direto no momento de impacto
 
 - A rota `/` mostra, **sem nenhum clique**, a tela do momento de impacto (ou a um toque dele), com dados fictícios
   realistas já carregados. Sem login, sem tela de boas-vindas que bloqueia, sem tela vazia.
@@ -41,24 +76,25 @@ onde clicar.
 **Pronto quando:** numa janela anônima, em 375 px e em 1440 px, o link abre no impacto em menos de 3 s, sem erro no
 console.
 
-## 3. Roteiro do vídeo de ~1 min
+## 4. Roteiro do vídeo de ~1 min
 
 Escreva `docs/VIDEO.md` com o roteiro para gravar a tela (o papel 3 grava às 13h30; ele é também o vídeo de reserva
-do pitch):
+do pitch). Se a entrega pedir vídeo com outra duração, siga o regulamento.
 
 | Tempo | Tela | Fala (curta) |
 |---|---|---|
 | 0–10 s | A dor (uma frase na tela ou a pessoa no momento da dor) | A manchete |
 | 10–40 s | O fluxo da demo, até o momento de impacto | O que o usuário faz e o que o app responde |
-| 40–50 s | Como funciona, em uma imagem (rastro da IA, teste, regra) | "A IA só propõe; o código decide" |
-| 50–60 s | O link e o nome | Fechamento |
+| 40–55 s | Como funciona: o rastro da IA, os testes passando, a regra no núcleo | "A IA só propõe; o código decide" e a prova |
+| 55–60 s | O link e o nome | Fechamento |
 
 Instruções de gravação: resolução 1920×1080 ou 1280×720, zoom do navegador em 125–150% para leitura no telão,
 cursor visível, nenhuma aba, notificação ou favorito com dado pessoal na tela, dados fictícios, áudio limpo (ou
 legenda). Gravar duas vezes e ficar com a melhor. Guardar o arquivo no notebook **e** num link (Drive ou YouTube não
 listado), caso a entrega peça.
 
-## 4. Conferir com o jurado
+## 5. Conferir com o jurado
 
-Chame o subagente **`jurado-cetico`** em **modo triagem**, passando só o link do repositório (ou o `README.md`) e o
-link do app. Traga a nota e o que ele mudaria, e aplique o que couber até as 13h30.
+Chame o subagente **`jurado-cetico`** em **modo triagem**, passando o caminho do projeto (para ele ler o código e
+rodar o `check`), o `README.md` e o link do app. Traga a nota por critério e as 3 mudanças, e aplique até as 13h30 só
+as que não arriscam o fluxo da demo.
