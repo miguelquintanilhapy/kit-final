@@ -1,0 +1,10 @@
+# Produção do dia e do simulado (o /montar copia notas/desafio.md para o projeto)
+notas/
+tmp/
+
+# Nunca commitar chaves
+.env*
+
+# Diversos
+node_modules/
+.DS_Store

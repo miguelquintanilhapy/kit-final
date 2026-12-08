@@ -1,0 +1,125 @@
+---
+description: Das 9h20 às 10h. Decodifica o desafio, gera 40 ideias, filtra, dá nota e entrega 3 finalistas. Para e espera o time.
+argument-hint: "[enunciado colado, ou vazio para ler notas/enunciado.md]"
+---
+
+# /desafio: do enunciado às 3 finalistas
+
+Base: seção 5 do `docs/BRIEFING.md`. **Meta de tempo: entregar as 3 finalistas até ~9h45**, para o time decidir até
+~9h50. Seja rápido e enxuto: tabelas curtas, uma linha por ideia. Nada de código.
+
+## Entrada
+
+- O enunciado vem em `$ARGUMENTS`. Se vier vazio, leia `notas/enunciado.md` (o papel 3 cola ali o texto ou a
+  transcrição da foto do slide). Se nenhum dos dois existir, **pare e peça o enunciado**.
+- Pergunte, numa linha só, o que o time já souber: nome do patrocinador, nomes dos jurados, régua de avaliação, formato
+  da entrega. Se não responderem em 1 minuto, siga com o que tiver e marque "não informado".
+- Se a régua de avaliação vier junto, **recalibre o bloco PESOS abaixo antes da etapa 5** e diga como ficou.
+
+Salve tudo o que produzir em `notas/desafio.md` (crie a pasta `notas/` se precisar; ela está no `.gitignore`). O
+`/montar` leva esse arquivo para o projeto.
+
+## 1. Decodificar (≤ 5 min)
+
+Responda em tópicos curtos:
+
+- **Quem sofre:** a pessoa concreta (idade, situação, o momento em que a dor aparece).
+- **O que o patrocinador ganha** se o problema for resolvido (dinheiro, dado, reputação, clientes, cumprir uma lei).
+- **Palavras-chave do enunciado:** as que o júri vai procurar no pitch. Copie as palavras exatas.
+- **O que não vale:** o que o enunciado exclui, explícita ou implicitamente.
+- **Tipo de desafio:** app comum, modelo de negócio, integração com API do patrocinador ou política pública. Se
+  **não** for um app comum, adapte e diga como:
+  - *Modelo de negócio:* o produto vira um protótipo clicável do serviço + um simulador com os números do negócio
+    (quem paga, quanto, em quanto tempo volta). A demo mostra o simulador mudando o resultado.
+  - *Integração com API do patrocinador:* a porta "não depende de API que não controlamos" passa a exigir **testar
+    o acesso (chave, sandbox, limite) às 10h**, antes de qualquer tela; o modo demo grava respostas reais da API logo
+    no primeiro acesso.
+  - *Política pública:* o usuário pode ser o gestor ou o cidadão; a demo mostra uma decisão mudando com o dado
+    (dados abertos ou fictícios realistas, nunca dado pessoal). O "negócio depois do evento" vira "quem adota e quem
+    paga a operação".
+  - *Outro tipo:* diga qual é e qual etapa abaixo muda.
+
+## 2. Jurados e patrocinador (em paralelo com a etapa 3)
+
+Se os nomes forem conhecidos, pesquise (busca na web, se disponível) e anote em até 3 linhas por pessoa: cargo,
+empresa, o que costuma valorizar (falas, posts, projetos), e uma pergunta que provavelmente fará. Faça o mesmo com o
+patrocinador: produto principal, público, lançamentos recentes, o que ele quer mostrar. Sem lista? Escreva "a
+pesquisar pelo papel 3" e siga. **Use só informação pública e profissional.**
+
+## 3. Duas listas e 40 ideias (≤ 10 min)
+
+- **~15 momentos do dia a dia** do usuário em que a dor aparece (concretos: "na fila do caixa", "quando chega o
+  boleto", "no domingo à noite fechando a semana").
+- **~10 mecânicas criativas.** Prefira os blocos que o time domina (o Teto usou os três): **IA lendo foto ou
+  documento**, **painel com risco** (faixas com cor + ícone + texto), **simulador "e se"**. Outras: metáfora visual
+  (a casa enchendo até o teto), alerta na hora certa, voz, jogo, comparação com pares, linha do tempo, "modo
+  emergência".
+- **Cruze as listas e gere 40 ideias**, numeradas, uma linha cada: `n. [momento] × [mecânica]: ideia em uma frase`.
+  Evite a ideia óbvia (a primeira que qualquer equipe teria): marque com `(óbvia)` as que provavelmente outras
+  equipes vão fazer.
+
+## 4. Portas de eliminação (reprovou em uma, sai)
+
+Para cada ideia, marque ✔ ou ✘ em cada porta. Mostre só a contagem das eliminadas por porta e a lista das que
+passaram.
+
+| Porta | Pergunta |
+|---|---|
+| Teste da avó | A dor se entende em uma frase, sem jargão? |
+| Demo de 30 s | Em 30 s algo muda na tela por causa de uma ação do usuário? |
+| Cabe em 2 h | O fluxo principal cabe em 2 h de código (o resto do dia é visual, demo e pitch)? |
+| Independência | Não depende de dado real de pessoas, parceria, nem de API que não controlamos? |
+| Responde ao enunciado | Resolve o problema pedido, e não um vizinho dele? |
+
+Se sobrarem menos de 8, volte à etapa 3 e gere mais 15 no espaço que mais passou nas portas.
+
+## 5. Nota de 1 a 5 com pesos
+
+<!-- PESOS: edite aqui se a organização publicar a régua. A soma tem que dar 100%. -->
+
+| Critério | Peso | O que vale 5 |
+|---|---|---|
+| Dor | 25% | Dor frequente, cara e sentida por muita gente; o júri já viveu |
+| Encaixe no desafio e no patrocinador | 20% | Usa as palavras-chave; o patrocinador ganha algo claro |
+| Familiar + criativo | 20% | Algo que todo mundo vive + um jeito que ninguém viu, e o jeito **resolve** a dor |
+| Originalidade | 15% | Poucas das ~65 equipes vão fazer igual |
+| Viabilidade em 4 h | 10% | Fluxo principal com blocos que dominamos; risco técnico baixo |
+| Negócio depois do evento | 10% | Quem paga, e por que continua existindo na segunda-feira |
+
+<!-- fim dos PESOS -->
+
+Mostre a tabela das que passaram nas portas: ideia, as 6 notas, a **nota ponderada** (com uma casa decimal) e uma
+justificativa de 8 palavras no máximo. Ordene pela nota. Teste da criatividade em cada uma: "se eu tirar a mecânica
+criativa, a dor continua resolvida igual?". Se sim, a criatividade é enfeite: nota máxima 2 em familiar + criativo.
+
+## 6. Jurado cético
+
+Chame o subagente **`jurado-cetico`** em **modo ideias** com as **5 melhores**, em ordem **aleatória**, sem as notas
+e **sem dizer qual é a preferida**. Passe só: o enunciado, o que se sabe do patrocinador e dos jurados, e cada ideia
+em 2 frases. Traga a resposta dele resumida (nota, ataque principal, o que mudar) e ajuste as notas se ele achar um
+problema real. Diga o que mudou e por quê.
+
+## 7. Teste da manchete (para as 3 melhores depois do jurado)
+
+Para cada finalista:
+
+- **Manchete do pitch:** uma frase com a dor e a solução ("Saiba quanto falta para o teto do seu MEI, antes de
+  estourar").
+- **Roteiro da demo de 30 s:** 3 a 5 passos, com o que muda na tela em cada um.
+- **O momento de impacto:** o instante em que o júri reage (o número que aparece, a casa que enche, o alerta que
+  salta). Descreva o que se vê.
+- **Fluxo principal mínimo:** as 1 a 3 funções que precisam funcionar de verdade.
+- **Riscos** (técnico, de entendimento, de "já vi isso") e **o que cortar se atrasar**, em ordem.
+- **Negócio em uma linha:** quem paga e por quê.
+
+## 8. Entregar e PARAR
+
+Termine com:
+
+1. Uma tabela das 3 finalistas: manchete, nota ponderada, maior força, maior risco.
+2. Um **critério de desempate** pronto, por exemplo: "em qual delas quem vai apresentar acredita mais?" ou "qual
+   demo de 30 s o time consegue contar sem olhar a tela?".
+3. A frase: **"Escolham a ideia. Depois, rodem `/montar` no kit."**
+
+**Pare aqui e espere a escolha do time.** Não recomende uma ideia como "a certa", não comece a montar, não escreva
+código. Quando o time escolher, registre a escolha (e o motivo) no fim de `notas/desafio.md`.
