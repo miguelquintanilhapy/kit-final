@@ -31,6 +31,8 @@ docs/
   MONTAGEM.md             receita em PowerShell: Next.js + Tailwind v4 + (Supabase) + Vercel, pronto por etapa
   CHECKLIST-DIA.md        antes de sábado, véspera e o dia
   SIMULADO.md             o ensaio de quinta e como ajustar o kit depois
+  TETO-CRESCIMENTO.md     modo Teto: onde o Teto pode crescer (só ideias, sem código)
+  TESTE-DESAFIO.md        o teste do /desafio com um desafio antigo de finanças
   modelos/
     README-projeto.md     modelo de README de entrega (triagem)
     roteiro-pitch.md      modelo do roteiro de pitch
@@ -38,6 +40,12 @@ docs/
 
 O `../teto` (projeto da fase 1) fica ao lado, **só para leitura**: é a referência de arquitetura e de interface.
 Não altere nada nele.
+
+**Modo Teto:** se a final pedir para **evoluir o Teto** em vez de criar um projeto (o repositório está bloqueado até
+a final e pode ser liberado lá), o `/desafio` pergunta isso primeiro e o kit muda de modo: funcionalidades para o
+Teto, uma branch no `../teto` a partir da `main`, e o `../teto/AGENTS.md` como regra principal. Os dois notebooks
+ficam com o Teto rodando desde a véspera (ver [CHECKLIST-DIA](docs/CHECKLIST-DIA.md)), **sem nenhum código escrito
+nele antes da final**.
 
 **No dia: 3 pessoas, 2 notebooks.** O **A** (notebook 1) roda `/desafio`, `/montar` e `/plano`, faz o fluxo
 principal, os testes, o deploy, os merges e o `/triagem`. O **B** (notebook 2) clona o repositório do projeto e faz a

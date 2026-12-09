@@ -21,6 +21,8 @@ fictícios, momento de impacto); C _(nome)_, só celular (pesquisa, mentores, pi
   - [ ] Critérios de avaliação. Se vierem, recalibrar os pesos (ver `CLAUDE.md`, "Onde ficam os pesos").
   - [ ] Pitch: pode usar slides? Podem ser dois apresentadores? Tem tempo de perguntas?
   - [ ] Pode usar código escrito antes do evento (bibliotecas, sim; o nosso Teto, provavelmente não)?
+  - [ ] A final pede **projeto novo** ou **evoluir o projeto da fase 1**? O Teto é liberado para edição no dia, e
+    a partir de que horário?
 - [ ] Quem é A, B e C preenchido no `CLAUDE.md` e acima.
 - [ ] Contas do GitHub dos três anotadas (o A convida o B e o C para o repositório do projeto no sábado).
 - [ ] Simulado de quinta feito **com os dois notebooks e o celular do dia** (`docs/SIMULADO.md`) e o kit ajustado.
@@ -77,6 +79,35 @@ De novo **nos dois notebooks**:
 - [ ] Dados móveis ativos (para testar o app fora do Wi-Fi do evento).
 - [ ] O modelo `docs/modelos/roteiro-pitch.md` do kit salvo no celular (abre sem internet).
 
+**Modo Teto** (prepare mesmo sem saber se vai ser usado; a final pode pedir para evoluir o Teto). **Não escreva
+nenhum código no Teto antes da final:** nada de branch, commit, tag, push, nem comando que mude arquivo versionado.
+Ao terminar, `git -C teto status` tem que dizer que não há nada a commitar. Nos **dois notebooks**, na pasta
+`hackbrasil`:
+
+- [ ] Dentro do `teto`: `npm ci` (e não `npm install`, que pode mudar o `package-lock.json`).
+- [ ] `.env.local` criado a partir do modelo (`Copy-Item .env.example .env.local`) e preenchido pelo dono de cada
+  chave, seguindo o README do Teto (passos 3 a 5): as chaves de IA de quem usa o notebook e as do Supabase do Teto,
+  passadas pelo dono do banco por um canal seguro (gerenciador de senhas), **nunca por chat**. O `.env.local` é
+  ignorado pelo git.
+- [ ] `npm run dev` abre `http://localhost:3000` com o Painel e os dados da demo.
+- [ ] `npm run check` verde (anote o número de testes) e
+  `npm run eval -- --no-write --min-correct 0.75 --max-silent-wrong 0.10` verde.
+- [ ] `npm run check:supabase` termina com `Tudo certo.` (só lê o banco).
+- [ ] **Não rode** `npm run seed:demo` (mexe nos dados da produção), `npm run check:ai` nem `npm run eval:record`
+  (gastam a cota de IA). Nem `npm run eval` sem `--no-write` (reescreve `docs/EVAL-RESULTS.md`).
+- [ ] `git -C teto status` limpo depois de tudo.
+- [ ] Permissão de push no Teto com a conta de cada notebook:
+  `gh api repos/miguelquintanilhapy/teto --jq '.archived, .permissions.push'` responde `false` e `true`. (Só
+  confere; não use essa permissão antes da final.)
+
+Contas do Teto (uma vez, não por notebook):
+
+- [ ] **Vercel:** o A vê o projeto do Teto (deploys, prévias de branch e o Instant Rollback). Se o projeto é de outra
+  conta, o dono convida o A para o time da Vercel.
+- [ ] **Supabase:** o A abre o painel do projeto do Teto (para ver dados e logs). Migração só o **dono do banco**
+  aplica: quem é, _(nome)_, e ele estará no evento ou disponível pelo celular no sábado?
+- [ ] O link de produção do Teto abre numa janela anônima, sem login, e a aba Mais mostra a versão da `main`.
+
 Pessoas:
 
 - [ ] Documento com foto e o que o credenciamento pedir.
@@ -125,3 +156,6 @@ Pessoas:
 - [ ] A branch do B juntada na `main` (nada do B ficou só na branch).
 - [ ] Repositório com a visibilidade que a entrega pede.
 - [ ] Entrega enviada no formato do regulamento, **com confirmação** (print da tela de envio).
+- [ ] **Modo Teto:** o pull request da final mesclado na `main` com a CI verde (sem squash); a produção mostra a
+  versão nova na aba Mais; o README do Teto tem a seção "Na final do Hack Brasil" com o antes e o depois; a tag
+  `final-antes` está no GitHub.

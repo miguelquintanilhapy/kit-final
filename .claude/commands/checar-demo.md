@@ -13,6 +13,11 @@ público** (`$ARGUMENTS` ou o anotado em `docs/DECISAO.md`); se ele ainda não t
 `git merge origin/main`); o notebook 1 fica livre para o `/triagem`. O C confere no celular dele a linha 1 da matriz
 abaixo (o celular de verdade pega o que a emulação não pega).
 
+**Modo Teto** (a pasta é o `teto`, com `docs/final/`): leia `docs/final/DECISAO.md` e `docs/final/PLANO.md`;
+acrescente à matriz uma linha **"fluxo antigo"** (enviar uma nota **já enviada** → conferir → Painel, que não gasta
+cota) para provar que nada quebrou; e, para "IA fora do ar", não há `DEMO_MODE` no Teto: confira o lançamento sem
+nota e a mensagem de quando a leitura falha. Não gaste a cota do dia.
+
 **Não corrija nada durante a checagem.** Primeiro a lista completa; depois o time decide o que corrigir.
 
 ## Como navegar

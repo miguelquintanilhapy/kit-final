@@ -1,5 +1,5 @@
 ---
-description: Às 10h. Cria o repositório do dia ao lado do kit e sobe a base na Vercel em ~15 min, seguindo docs/MONTAGEM.md.
+description: Às 10h. Cria o repositório do dia ao lado do kit e sobe a base na Vercel em ~15 min (ou, no modo Teto, prepara uma branch no ../teto), seguindo docs/MONTAGEM.md.
 argument-hint: "[nome-do-projeto]"
 ---
 
@@ -15,6 +15,9 @@ critérios de pronto, seguem a receita. Preserve o fim de linha LF dos arquivos.
 
 ## 0. Conferências rápidas (1 min)
 
+0. **O modo:** leia a primeira linha do `notas/desafio.md`. Se for `Modo: Teto`, **não crie projeto**: pule para a
+   seção "Modo Teto" no fim deste arquivo. Se não houver linha de modo, pergunte ao time se a final pediu projeto
+   novo ou evoluir o Teto, e registre.
 1. Nome do projeto: use `$ARGUMENTS`. Se vier vazio, **pergunte e espere**. Normalize para minúsculas, sem acento,
    com hífen (ex.: `conta-certa`).
 2. A ideia escolhida: leia `notas/desafio.md`. Se não houver escolha registrada no fim dele, pergunte qual das
@@ -65,3 +68,25 @@ Quando a última etapa passar, mostre:
 - A frase: **"Base no ar. Agora rodem `/plano` dentro de `..\<nome>`, neste notebook. O B já pode clonar o
   repositório no notebook 2."** Para isso, abram uma sessão nova do Claude
   Code na pasta do projeto: ela carrega o `CLAUDE.md` e os comandos copiados.
+
+## Modo Teto (a final pediu para evoluir o Teto)
+
+Execute a **parte T** da `docs/MONTAGEM.md` (etapas T1 a T6), etapa por etapa, com as mesmas regras da seção 1:
+critério de pronto mostrado com a saída, duas falhas seguidas → pare e proponha a saída mais curta, uma linha de
+andamento ("Etapa T4 de T6: check e eval verdes, 482 testes").
+
+- **Nunca crie projeto novo** neste modo, e **nunca** escreva código no Teto aqui: o `/montar` só prepara a branch,
+  confere o que já funciona e abre o pull request em rascunho. A funcionalidade nova vem pelo `/plano`.
+- **A regra principal é o `../teto/AGENTS.md`.** Leia-o antes da etapa T2. Se ele e este kit divergirem (ex.:
+  push direto na `main`, `.gitattributes`), vale o do Teto.
+- Se a etapa T1 parar (o Teto continua bloqueado), diga ao time que a alternativa é o modo projeto novo, e pare: a
+  decisão é do time.
+
+Ao fechar, mostre:
+
+- O link de produção do Teto (abrindo, com a versão da `final-antes`), o link da prévia da branch na Vercel, e o
+  pull request em rascunho com a CI.
+- O número de testes de antes (etapa T4).
+- O que ficou pendente (ex.: o B ainda sem permissão de push no Teto).
+- A frase: **"Teto pronto para a final. Agora rodem `/plano` dentro de `..\teto`, neste notebook. No notebook 2, o
+  B atualiza o `teto` e cria a branch dele a partir da branch do A (ver `/plano`)."**

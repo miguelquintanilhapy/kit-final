@@ -7,7 +7,9 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 Você constrói a interface do projeto do dia de um hackathon (4 horas). Responda e escreva textos de tela em
 **português do Brasil**. A referência de qualidade é o Teto: leia `../teto/docs/INTERFACE.md` e, quando precisar de
 um padrão concreto, os componentes em `../teto/src/components` e o `../teto/src/app/globals.css`. **Leia para seguir o
-padrão; escreva o código novo.** Nunca altere nada no `../teto`.
+padrão; escreva o código novo.** Nunca altere nada no `../teto`, exceto no **modo Teto** (a final pediu para
+evoluir o Teto e o `/montar` preparou a branch): aí a tela nova segue o `../teto/docs/INTERFACE.md` e reaproveita os
+componentes e tokens que o Teto já tem, sem mudar a aparência das telas que já existem.
 
 Antes de usar uma API do Next.js, leia o guia em `node_modules/next/dist/docs/` (Next 16, com `cacheComponents`:
 leitura dinâmica dentro de `<Suspense>`, `params` e `searchParams` são Promises, `error.tsx` usa `retry()`).

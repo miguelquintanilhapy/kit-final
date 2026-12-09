@@ -1,5 +1,5 @@
 ---
-description: Às ~13h, no projeto do dia. Prepara o que foi construído para a primeira peneira: execução técnica visível, README de triagem e técnico, app abrindo no momento de impacto e roteiro do vídeo de 1 min.
+description: Às ~13h, no projeto do dia (ou no ../teto, no modo Teto). Prepara o que foi construído para a primeira peneira: execução técnica visível, README de triagem e técnico, app abrindo no momento de impacto e roteiro do vídeo de 1 min.
 ---
 
 # /triagem: passar na primeira peneira
@@ -9,7 +9,10 @@ mais a **execução técnica visível**: funciona ponta a ponta no link público
 verde, README técnico claro. E continua valendo a regra dos 30 segundos da seção 6 do briefing
 (`../kit-final/docs/BRIEFING.md`): quem abrir o projeto entende a dor, a solução e vê o app funcionando.
 
-Leia `docs/DECISAO.md` e `docs/PLANO.md` antes. **Nada aqui é funcionalidade nova:** é deixar visível e sólido o que
+**Modo Teto?** Se a pasta atual é o `teto` (existe `docs/final/DECISAO.md`), siga também a seção "Modo Teto" no fim
+deste arquivo: ela muda o que conferir, o README e o vídeo.
+
+Leia `docs/DECISAO.md` e `docs/PLANO.md` antes (no modo Teto, `docs/final/DECISAO.md` e `docs/final/PLANO.md`). **Nada aqui é funcionalidade nova:** é deixar visível e sólido o que
 já existe. Nenhuma mudança que arrisque quebrar o fluxo da demo.
 
 ## 1. Execução técnica visível (primeiro, porque pesa mais)
@@ -104,3 +107,58 @@ legenda). Gravar duas vezes e ficar com a melhor. Guardar o arquivo no celular d
 Chame o subagente **`jurado-cetico`** em **modo triagem**, passando o caminho do projeto (para ele ler o código e
 rodar o `check`), o `README.md` e o link do app. Traga a nota por critério e as 3 mudanças, e aplique até as 13h30 só
 as que não arriscam o fluxo da demo.
+
+## Modo Teto (a final pediu para evoluir o Teto)
+
+Rode no notebook 1, dentro do `..\teto`, na branch do dia. O que se avalia é **o que a final acrescentou** ao Teto, e
+que nada do que já funcionava quebrou. A regra principal é o `AGENTS.md` do Teto. A tag `final-antes` (do `/montar`)
+marca o ponto de partida.
+
+**1. Execução técnica: o que conferir, no lugar da lista da seção 1** (mostre a saída de cada um):
+
+- [ ] `npm run check` verde, e o **número de testes** comparado com o de antes (anotado no `/montar`, etapa T4): a
+  final acrescentou testes para a regra nova?
+- [ ] O eval como a CI roda: `npm run eval -- --no-write --min-correct 0.75 --max-silent-wrong 0.10`.
+- [ ] `npm run build` termina (várias telas do Teto são pré-renderizadas).
+- [ ] A CI verde no pull request e na `main`: `gh pr checks <numero>` e `gh run list --branch main --limit 1`.
+- [ ] O que mudou na final, por pasta: `git diff --stat final-antes..HEAD`. Regra de negócio nova está em
+  `src/core`, com teste ao lado?
+- [ ] O fluxo antigo continua funcionando no link de produção (nota → conferir → painel, com uma nota já enviada,
+  para não gastar cota) e a funcionalidade nova também.
+- [ ] O `docs/EVAL-RESULTS.md` não mudou sem querer: `git diff --stat final-antes..HEAD -- docs/EVAL-RESULTS.md` não
+  mostra nada (a não ser que o eval tenha sido regravado de propósito).
+- [ ] Prompt: `git diff --stat final-antes..HEAD -- src/server/extraction/prompt.ts`. Se mudou, o `PROMPT_VERSION`
+  subiu e as gravações do eval foram refeitas.
+- [ ] Banco: `git diff --stat final-antes..HEAD -- supabase/migrations`. Se há migração nova, ela foi aplicada pelo
+  dono do banco e o `docs/DATA-MODEL.md` foi atualizado.
+- [ ] Docs que a mudança afeta atualizados (`AGENTS.md` do Teto: README, `docs/ARCHITECTURE.md`,
+  `docs/INTERFACE.md`, `docs/AI-ENGINEERING.md`, `docs/DATA-MODEL.md`).
+- [ ] Lixo e segredos no que a final acrescentou: `git log --oneline -E -G 'console\.log|TODO' final-antes..HEAD -- src`
+  e `git log --oneline -E -G 'AIza|sk-or-|sb_secret_|eyJhbGci' final-antes..HEAD` não mostram nada.
+- [ ] Commits da final dos três, cada um com o próprio nome: `git shortlog -sne final-antes..HEAD`.
+
+**2. README do Teto, no lugar do modelo de README** (não reescreva o README inteiro; o do Teto já é bom):
+
+- Logo abaixo do título e da manchete, uma seção nova **"Na final do Hack Brasil (12/12/2026)"**, nesta ordem:
+  1. O desafio, em uma frase, e a resposta do Teto, em uma frase.
+  2. **Antes e depois:** dois prints lado a lado (o do C, das 10h, e o da tela nova), em `docs/final/`.
+  3. **Teste em 30 segundos:** o link de produção direto na tela nova e os 3 passos até o momento de impacto.
+  4. **O que mudou por dentro:** os módulos que mudaram, a regra nova no núcleo, os testes (de N para M), a CI.
+  5. Limitações da funcionalidade nova, como escolha de escopo.
+- Atualize as seções que a mudança afeta: "O que faz", "Estado atual" e "Limitações conhecidas".
+
+**3. A demo mostra o antes e o depois:** o link do README abre direto na tela da funcionalidade nova (rota própria
+ou parâmetro), não no Painel. Se o momento de impacto depende de dado, o dado fictício já está no banco.
+
+**4. Vídeo (no lugar da tabela da seção 4):**
+
+| Tempo | Tela | Fala (curta) |
+|---|---|---|
+| 0–10 s | A dor | A manchete |
+| 10–20 s | **Antes:** o Teto da fase 1, onde a dor continuava (o print das 10h ou a tela atual) | "O Teto já fazia X, mas não Y" |
+| 20–45 s | **Depois:** a funcionalidade nova até o momento de impacto | O que o usuário faz e o que o app responde |
+| 45–55 s | Por dentro: a regra no núcleo, os testes passando, a CI e o eval verdes | "A IA só propõe; o código decide" |
+| 55–60 s | O link e o nome | Fechamento |
+
+**5. Jurado:** passe ao `jurado-cetico` (modo triagem) também a tag `final-antes`, pedindo que julgue **o que mudou
+desde ela** (`git diff final-antes..HEAD`) e se algo do que já existia piorou.

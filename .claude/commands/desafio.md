@@ -1,5 +1,5 @@
 ---
-description: Das 9h20 às 10h. Decodifica o desafio, gera 40 ideias, filtra, dá nota e entrega 3 finalistas. Para e espera o time.
+description: Das 9h20 às 10h. Pergunta se é projeto novo ou evolução do Teto, decodifica o desafio, gera 40 ideias, filtra, dá nota e entrega 3 finalistas. Para e espera o time.
 argument-hint: "[enunciado colado, ou vazio para ler notas/enunciado.md]"
 ---
 
@@ -13,6 +13,11 @@ Base: seção 5 do `docs/BRIEFING.md`. **Meta de tempo: entregar as 3 finalistas
 Rode **só no notebook 1 (A)**, uma vez: o notebook 2 recebe a decisão pelo repositório do projeto
 (`docs/DECISAO.md`).
 
+- **Primeira pergunta, antes de tudo: o desafio pede para criar algo novo ou para evoluir o Teto** (o projeto da
+  fase 1)? Leia o enunciado e o regulamento; se não estiver escrito, pergunte ao time (e o C pergunta a um
+  organizador). A resposta define o **modo**: *projeto novo* (o padrão, tudo abaixo) ou *modo Teto* (a seção
+  "Modo Teto" logo abaixo muda algumas etapas). Escreva o modo na primeira linha do `notas/desafio.md`:
+  `Modo: projeto novo` ou `Modo: Teto`. O `/montar` lê essa linha.
 - O enunciado vem em `$ARGUMENTS`. Se vier vazio, leia `notas/enunciado.md` (o A cola ali o texto; se o
   enunciado só existir num slide, o C fotografa e manda, e você transcreve a foto). Se nenhum dos dois existir, **pare e peça o enunciado**.
 - Pergunte, numa linha só, o que o time já souber: **o desafio é único para todos ou por trilha?**, nome do
@@ -21,6 +26,35 @@ Rode **só no notebook 1 (A)**, uma vez: o notebook 2 recebe a decisão pelo rep
 
 Salve tudo o que produzir em `notas/desafio.md` (crie a pasta `notas/` se precisar; ela está no `.gitignore`). O
 `/montar` leva esse arquivo para o projeto.
+
+## Modo Teto: o que muda
+
+Só vale se o modo for **Teto**. As etapas, as portas, os pesos e o jurado cético são os mesmos; mudam estes pontos:
+
+- **Antes da etapa 1 (≤ 3 min):** leia `../teto/README.md` ("O que faz", "Limitações conhecidas", "Estado atual"),
+  `../teto/AGENTS.md` (as regras que não se negociam) e `docs/TETO-CRESCIMENTO.md` do kit (onde o Teto pode
+  crescer). **Só leia o `../teto`: nada de código nem de branch nesta etapa.**
+- **Decodificar:** acrescente **"o que o Teto já tem que serve ao desafio"** (uma linha por recurso existente) e
+  **"o que falta no Teto para responder ao desafio"**.
+- **Ideias:** as 40 ideias são **funcionalidades para o Teto** que atendem ao desafio, no formato
+  `n. [momento] × [mecânica] → [onde no Teto: tela ou módulo]: ideia`. O usuário é o MEI do Teto, salvo se o desafio
+  pedir outro (e as `(objetivo)`, que atacam o objetivo do patrocinador, continuam obrigatórias). Use a lista do
+  `docs/TETO-CRESCIMENTO.md` como ponto de partida, não como limite; não proponha o que o Teto já faz.
+- **Porta a mais: "Não quebra o que já funciona".** Reprova a ideia que:
+  - muda o comportamento do fluxo principal (nota → conferir → painel) ou das regras do limite sem testes que provem
+    que o antigo continua igual;
+  - exige mudar o prompt ou o schema da extração (sobe o `PROMPT_VERSION`, obriga a regravar o eval com a cota do
+    dia e pode reprovar a CI), a não ser que o desafio peça isso diretamente;
+  - exige migração que apaga ou altera dado existente. Migração nova e **aditiva** passa, marcada
+    `(migração: só com o dono do banco)`, porque quem aplica é o dono do banco, e ele precisa estar no evento;
+  - exige login (o kit proíbe criar login no dia).
+- **Viabilidade em 4 h:** conta a favor reaproveitar o núcleo, as telas e os testes do Teto; conta contra mexer em
+  muitos módulos.
+- **Jurado cético:** passe também um resumo de 5 linhas do que o Teto já faz, para ele atacar o que é novo, e a
+  pergunta "isso é uma funcionalidade nova de verdade, ou o Teto já fazia?".
+- **Teste da manchete (etapa 7):** para cada finalista, acrescente **o antes e o depois** (o que a demo mostra no
+  Teto de hoje e o que mostra com a funcionalidade nova, em 30 s), **os módulos do Teto que muda** e **o teste que
+  prova que o antigo não quebrou**.
 
 ## 1. Decodificar (≤ 5 min)
 
@@ -98,6 +132,7 @@ passaram.
 | Cabe em 2 h | O fluxo principal cabe em 2 h de código, **com a regra testada**, e funciona ponta a ponta (o resto do dia é visual, demo e execução visível)? |
 | Demonstrável em 4 h | Dá para mostrar funcionando em 4 h, de forma honesta? |
 | Responde ao enunciado | Resolve o problema pedido, e não um vizinho dele? |
+| Não quebra o que já funciona (**só no modo Teto**) | Entra no Teto sem mudar o que funciona, sem mexer no prompt da extração e sem migração destrutiva? (ver "Modo Teto") |
 
 **A porta "Demonstrável em 4 h" não elimina o que dá para simular.** Parceria, regulação, câmbio, API de terceiros,
 dado de pessoas ou tecnologia obrigatória que não controlamos: se a demo pode simular isso de forma honesta (regra no
@@ -165,7 +200,8 @@ Termine com:
    como), o que é simulado, maior força, maior risco.
 2. Um **critério de desempate** pronto, por exemplo: "em qual delas quem vai apresentar acredita mais?" ou "qual
    demo de 30 s o time consegue contar sem olhar a tela?".
-3. A frase: **"Escolham a ideia. Depois, rodem `/montar` no kit."**
+3. A frase: **"Escolham a ideia. Depois, rodem `/montar` no kit."** (No modo Teto, o `/montar` não cria projeto:
+   ele prepara uma branch no `../teto`.)
 
 **Pare aqui e espere a escolha do time.** Não recomende uma ideia como "a certa", não comece a montar, não escreva
 código. Quando o time escolher, registre a escolha (e o motivo) no fim de `notas/desafio.md`.

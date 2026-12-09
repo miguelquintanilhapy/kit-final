@@ -16,6 +16,11 @@ no projeto do dia. Ele tem a pesquisa, as simulações e o porquê de cada regra
 A final é um **desafio de programação**. Os times que mais se destacarem (até 10 projetos elegíveis por trilha, entre
 ~60–70 times) são convidados a apresentar o pitch no palco. Nossa trilha na fase 1 foi **Pagamentos & finanças**.
 
+**Dois modos.** O padrão é **projeto novo** (criado do zero no dia). Se a final pedir para **evoluir o projeto da
+fase 1**, vale o **modo Teto**: o `/desafio` gera funcionalidades para o Teto (com a porta "não quebra o que já
+funciona"), o `/montar` prepara uma branch no `../teto` em vez de criar projeto, e lá a regra principal é o
+`../teto/AGENTS.md`. Ideias de onde o Teto pode crescer: `docs/TETO-CRESCIMENTO.md`.
+
 | Horário | O quê | Comando |
 |---|---|---|
 | 8h | Começam as atividades na FMUSP (**chegar antes das 8h30**) | |
@@ -68,7 +73,9 @@ Quem não passa na primeira não chega à segunda.
 O `../teto` é a referência de qualidade: leia `../teto/AGENTS.md`, `../teto/docs/ARCHITECTURE.md` e
 `../teto/docs/INTERFACE.md` para ver os padrões. **Use-o para ler padrões; escreva o código novo.** Não copie
 arquivos do Teto para o projeto do dia (o projeto nasce do zero na final) e **nunca altere o `../teto`** (ele está
-bloqueado para edições até a final).
+bloqueado para edições até a final). **A única exceção é o modo Teto, no dia:** depois que a organização liberar e o
+`/montar` preparar a branch, o Teto é o projeto do dia, e as regras dele (`../teto/AGENTS.md`) valem acima destas.
+Antes da final, nenhum código, branch, commit ou push no Teto.
 
 - **Núcleo puro em `src/core`:** regra de negócio sem I/O, sem relógio, sem rede. Todo efeito (banco, IA, relógio,
   e-mail) entra por **portas** (interfaces) com implementações trocáveis. Regra de negócio nunca vai em rota nem em

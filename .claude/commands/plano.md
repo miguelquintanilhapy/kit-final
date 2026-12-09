@@ -1,5 +1,5 @@
 ---
-description: Às ~10h15, no projeto do dia, no notebook 1. Quebra a ideia em tarefas para A (notebook 1), B (notebook 2) e C (celular), com branches, ordem de merge, fluxo mínimo e gatilhos de plano B.
+description: Às ~10h15, no projeto do dia (ou no ../teto, no modo Teto), no notebook 1. Quebra a ideia em tarefas para A (notebook 1), B (notebook 2) e C (celular), com branches, ordem de merge, fluxo mínimo e gatilhos de plano B.
 ---
 
 # /plano: quem faz o quê até as 13h30
@@ -159,8 +159,74 @@ Monte a tabela com os gatilhos abaixo, adaptados à ideia (o "o que cortar" vem 
 Às 12h00, rode a checagem: o A abre o link público numa janela anônima, o C abre no celular, e os dois percorrem o
 fluxo da demo. Diga ao time, em uma linha por gatilho, o que vale.
 
+## Modo Teto (a final pediu para evoluir o Teto)
+
+Vale se o `/montar` preparou a branch do dia no `..\teto` (existe `docs\final\DECISAO.md` lá). Rode o `/plano`
+**dentro do `..\teto`**, no notebook 1. Tudo acima vale, com estas mudanças:
+
+- **A regra principal é o `AGENTS.md` do Teto** (check verde, eval na CI, `PROMPT_VERSION`, migração nova só com o
+  dono do banco, pull request para a `main` com merge sem squash, nada de push direto na `main`). Os papéis e os
+  horários vêm do `..\kit-final\CLAUDE.md`.
+- **Arquivos do dia em `docs\final\`**: o plano vai em `docs\final\PLANO.md` (o `docs\PLANO.md` do Teto é o plano da
+  fase 1: não sobrescreva), o pitch em `docs\final\PITCH.md`.
+- **Seção 1, a mais:** "**O que não pode quebrar**": os fluxos do Teto que a funcionalidade toca (ex.: nota →
+  conferir → painel, o simulador, os alertas) e os testes que já os protegem. A cada merge: `npm run check`, o eval
+  em replay e o fluxo antigo percorrido na prévia da Vercel.
+- **Pastas** (a estrutura é a do Teto): o **A** mexe em `src/core`, `src/server`, `src/app/api`, `scripts/`,
+  `fixtures/`, `supabase/migrations/` (só com o dono do banco), `package.json`, `README.md` e `docs/` (menos
+  `docs/final/PITCH.md`); o **B** em `src/components`, `src/lib`, nas telas de `src/app/` e no `globals.css` (tokens
+  de cor com papel, `../teto/docs/INTERFACE.md`); o **C** só em `docs/final/PITCH.md`.
+- **Dados fictícios e cota são da produção:** o `.env.local` dos dois notebooks aponta para o Supabase do Teto, o
+  mesmo da produção. Tudo o que o A ou o B confirmam localmente aparece na demo pública, e a cota de leituras de IA
+  (no banco) é do time inteiro. Teste com dados fictícios, reenvie notas já enviadas (o cache por hash não gasta
+  IA) e combine quem roda `npm run seed:demo` (só o A, com o time de acordo, porque mexe na produção).
+- **Branches:** a branch do A (`feat/<a>-final-<assunto>`, com o pull request em rascunho para a `main`) é a de
+  integração. No notebook 2, o B parte dela:
+
+  ```powershell
+  Set-Location ..\teto
+  git switch main
+  git pull
+  git status
+  git fetch origin
+  git switch -c feat/<b>-final-interface origin/feat/<a>-final-<assunto>
+  Copy-Item ..\kit-final\.claude -Destination . -Recurse
+  Add-Content .git\info\exclude '.claude/'
+  npm ci
+  ```
+
+  O A junta a branch do B na dele (`git fetch origin`, `git merge --no-ff origin/feat/<b>-final-interface`, check e
+  eval verdes, `git push`); a CI roda no pull request.
+- **Para a produção (o link do júri), só por pull request:** no máximo dois merges na `main`, um quando o fluxo
+  fechar ponta a ponta na prévia (até 12h30) e o último antes das 13h30. Em cada um:
+
+  ```powershell
+  gh pr ready <numero>
+  gh pr checks <numero> --watch
+  gh pr merge <numero> --merge
+  ```
+
+  Depois do primeiro merge, a branch continua: abra outro pull request dela para a `main`
+  (`gh pr create --base main --fill`). Tag em cada estado bom da `main` (`git tag demo-ok-1230` no commit de merge).
+- **Se a produção quebrar depois de um merge:** Instant Rollback na Vercel (volta ao deploy anterior, que é o de
+  antes do merge) e, em seguida, um pull request de `git revert`. Nunca push direto na `main`.
+- **Lista do C, a mais:** às 10h, **antes de qualquer merge**, os prints do "antes" no celular (a produção ainda é o
+  Teto da fase 1: as telas que vão mudar). O C commita o pitch pelo site do GitHub **na branch do A** (seletor de
+  branch → `docs/final/PITCH.md` → editar → "Commit changes"), nunca na `main`; o A faz `git pull` antes do próximo
+  push.
+- **Gatilhos, a mais:**
+
+  | Horário | Se... | Então... |
+  |---|---|---|
+  | 11h00 | a funcionalidade precisa de migração e o dono do banco não aplicou | fazer a versão sem banco (no aparelho ou em tabela reservada) ou cortar |
+  | 11h30 | a mudança quebrou um teste antigo ou o eval | reverter os commits que quebraram (`git revert`, sem reescrever histórico) e refazer menor; o que já funcionava vale mais que o novo |
+  | 12h30 | nenhum merge na `main` ainda | mesclar o que funciona com a CI verde, ou cortar até caber |
+  | **13h30** | (sempre) | último merge na `main` com a CI verde; depois, só correção crítica, por pull request |
+
+
 ## 6. Fechar e PARAR
 
 Mostre o `docs/PLANO.md` e pergunte: **"O plano está bom? Alguém quer trocar tarefa ou horário?"** Espere a
-resposta antes de começar qualquer tarefa. Depois, o A commita o plano (`docs: plano do dia`) e faz push, para o B
+resposta antes de começar qualquer tarefa. Depois, o A commita o plano (`docs: plano do dia`; no modo Teto, em
+`docs/final/PLANO.md`, na branch do dia) e faz push, para o B
 clonar o repositório já com ele; mande ao C (pelo celular) o link do `docs/PLANO.md` no GitHub.

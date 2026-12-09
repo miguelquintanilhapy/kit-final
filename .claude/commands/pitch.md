@@ -12,6 +12,12 @@ Leia `docs/DECISAO.md` (manchete, demo de 30 s, momento de impacto, negócio, pe
 `docs/PLANO.md` (o que ficou pronto e o que foi cortado), o `README.md` e o código só o necessário para a frase
 técnica. Escreva tudo em `docs/PITCH.md`, a partir do modelo `../kit-final/docs/modelos/roteiro-pitch.md`.
 
+**Modo Teto** (a pasta é o `teto`, com `docs/final/`): os arquivos são `docs/final/DECISAO.md`,
+`docs/final/PLANO.md` e `docs/final/PITCH.md`. O pitch conta **o antes e o depois** sem virar pitch da fase 1: no
+máximo 15 s sobre o que o Teto já fazia ("O Teto já mostrava quanto falta para o limite; faltava X"), e o resto é a
+funcionalidade da final, com a demo terminando no momento de impacto dela. Na parte "Como funciona", vale citar o que
+o Teto já tinha de sólido (testes, eval na CI) como base para a mudança de hoje.
+
 Regras de conteúdo:
 
 - **Só diga o que funciona e o que foi medido.** Nada de número inventado: tamanho de mercado e preço vêm com a

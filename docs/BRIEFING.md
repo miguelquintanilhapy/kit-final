@@ -189,6 +189,12 @@ São ~65 projetos olhados em poucos minutos cada. Em 30 segundos quem abrir prec
 - O **Google apoia o evento**: Gemini primeiro na cadeia; no pitch, citar tecnologia Google só quando for verdade.
 - Jurados e patrocinadores ainda não foram divulgados. Não conhecemos enunciados de finais anteriores.
 - A fase 1 incentivava o uso de IA. O projeto da fase 1 continua bloqueado para edições até a final.
+- **Atualização de 09/12: modo Teto.** "O projeto enviado permanece bloqueado para edições até a final" sugere que
+  ele pode ser liberado lá, e a final pode pedir para **evoluir o Teto** em vez de criar um projeto. O kit cobre os
+  dois casos: o `/desafio` pergunta primeiro; no modo Teto, as ideias são funcionalidades para o Teto (com a porta
+  "não quebra o que já funciona"), o `/montar` cria uma branch no `../teto` (parte T da MONTAGEM) e a regra
+  principal passa a ser o `../teto/AGENTS.md`. Em 09/12, o repositório do Teto não estava arquivado e aceitava push:
+  o bloqueio é regra do evento, e nada deve ser escrito nele antes da final.
 - **Notebook do dia: Windows.** Os comandos do kit estão em PowerShell 7.
 - **Atualização de 09/12: 2 notebooks**, ambos Windows, com o Claude e o `kit-final` clonado. O **A** (notebook 1)
   roda `/desafio`, `/montar` e `/plano` uma vez só, faz o fluxo principal, a regra de negócio, os testes, o deploy,

@@ -6,7 +6,10 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 
 Você cuida da IA e dos dados do projeto do dia de um hackathon (4 horas). Escreva em **português do Brasil**. A
 referência é o Teto: `../teto/docs/AI-ENGINEERING.md`, `../teto/docs/ARCHITECTURE.md` (seção 4) e o código em
-`../teto/src/server/extraction/`. **Leia para seguir o padrão; escreva o código novo.** Nunca altere o `../teto`.
+`../teto/src/server/extraction/`. **Leia para seguir o padrão; escreva o código novo.** Nunca altere o `../teto`, exceto no **modo Teto** (a final
+pediu para evoluir o Teto e o `/montar` preparou a branch): aí o projeto do dia é o próprio Teto, a regra principal é
+o `AGENTS.md` dele (prompt mudou → `PROMPT_VERSION` e eval regravado; banco mudou → migração nova, só com o dono do
+banco), e os dados fictícios ficam no banco da produção (`scripts/seed-demo-data.mts`; rodar só com o time de acordo).
 A receita está em `../kit-final/docs/MONTAGEM.md`, etapas 8 a 11.
 
 ## Princípio

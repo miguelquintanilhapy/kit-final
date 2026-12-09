@@ -4,6 +4,9 @@ Executada pelo `/montar` (parte A) e pelas tarefas do `/plano` (parte B). Cada e
 verificável: só passe para a próxima quando ele passar. Todos os caminhos são relativos: o kit fica em
 `kit-final\` e o projeto do dia em `..\<nome>`, lado a lado (com o `..\teto` ao lado também).
 
+**Se a final pedir para evoluir o Teto** (`Modo: Teto` no `notas/desafio.md`), as partes A e B não valem: siga a
+**parte T**, no fim deste arquivo.
+
 **Só o notebook 1 (A) executa a parte A**, uma vez. O notebook 2 (B) não roda o `/montar`: ele clona o repositório
 criado na etapa 6 e trabalha numa branch própria (ver `/plano`, seção 4).
 
@@ -395,6 +398,141 @@ Dados fracos matam a demo ("Fulano", R$ 100,00 redondos). Peça ao subagente `da
 
 **Pronto quando:** a tela inicial, aberta pela primeira vez, conta a história sozinha: um jurado entende a dor
 olhando a tela por 10 s.
+
+## Parte T: modo Teto (evoluir o projeto da fase 1)
+
+Vale só se o `/desafio` registrou `Modo: Teto` (a final pediu para evoluir o Teto em vez de criar um projeto). **Não
+cria projeto:** prepara uma branch no `..\teto`, a partir da `main`, e confere que o que já funciona continua
+funcionando antes de qualquer mudança. Executada pelo `/montar`, só no notebook 1 (A). Tempo alvo: ~10 min (o
+notebook foi preparado na véspera: `CHECKLIST-DIA.md`, "Modo Teto").
+
+**No Teto, a regra principal é o `..\teto\AGENTS.md`** (lido pelo `CLAUDE.md` do Teto). O que não se negocia lá vale
+acima deste kit:
+
+- `npm run check` verde antes de qualquer PR; a CI roda o `check` **e** o eval em replay com limiares
+  (`--min-correct 0.75 --max-silent-wrong 0.10`).
+- Mudou o prompt ou o schema da IA? Sobe o `PROMPT_VERSION` (`src/server/extraction/prompt.ts`) e regrava o eval
+  (`npm run eval:record`, gasta a cota gratuita do dia). Evite no dia.
+- Mudou o banco? Migração **nova** em `supabase/migrations/` e `docs/DATA-MODEL.md` atualizado; **quem aplica é o
+  dono do banco**.
+- Branch curta a partir da `main`, pull request para a `main` com a CI verde, merge sem squash. **Nada de push direto
+  na `main` nem `--force`.**
+- `npm run eval` sem `--no-write` reescreve `docs/EVAL-RESULTS.md`: não commite isso sem querer.
+- Fim de linha: os arquivos do Teto têm fim de linha misto. **Não** crie `.gitattributes` (a etapa 2 da parte A não
+  vale aqui); ao editar por script, preserve o que o arquivo já usa.
+
+### Etapa T1. O Teto está liberado? (~1 min)
+
+```powershell
+gh api repos/miguelquintanilhapy/teto --jq '.archived, .permissions.push'
+```
+
+O bloqueio da fase 1 é uma **regra do evento**, não necessariamente técnica: em 09/12 o repositório não estava
+arquivado e aceitava push (conferido com este comando). Por isso o critério é duplo.
+
+**Pronto quando:** (1) o regulamento ou a organização disse, no dia, que o Teto pode ser editado na final, **e**
+(2) o comando responde `false` e `true` (não arquivado, e a conta do A pode fazer push). Se faltar o (1), **pare** e
+peça ao C para perguntar a um organizador. Se responder `true` na primeira linha, ou `false` na segunda, **pare**: o
+repositório continua bloqueado. Avise o time e a
+organização; quem desbloqueia é o dono do repositório. Não contorne (nada de fork ou repositório novo com o código
+do Teto sem a organização dizer que pode).
+
+### Etapa T2. A `main` limpa e a marca do "antes" (~1 min)
+
+```powershell
+Set-Location ..\teto
+git switch main
+git pull
+git status
+```
+
+O `git status` tem que dizer que não há nada a commitar. Se houver arquivo mudado, **pare e pergunte**: ninguém
+escreve código no Teto antes da final, e nada pode ser apagado sem o time decidir.
+
+Marque o estado de antes da final (é o "antes" da demo e a rede de segurança):
+
+```powershell
+git tag final-antes
+git push origin final-antes
+```
+
+### Etapa T3. A branch do dia e os comandos do kit (~1 min)
+
+```powershell
+git switch -c feat/<a>-final-<assunto>
+Copy-Item ..\kit-final\.claude -Destination . -Recurse
+Add-Content .git\info\exclude '.claude/'
+New-Item -ItemType Directory docs\final -Force | Out-Null
+Copy-Item ..\kit-final\notas\desafio.md docs\final\DECISAO.md
+```
+
+- `<a>` é o nome do A e `<assunto>` a funcionalidade, como pede o `AGENTS.md` do Teto (`feat/seu-nome-assunto`).
+- A pasta `.claude` (os comandos e subagentes do kit) fica **só neste notebook**: o `.git\info\exclude` a ignora
+  sem mudar o `.gitignore` do Teto, e ela nunca entra num commit.
+- Os documentos do dia ficam em `docs\final\` (`DECISAO.md`, `PLANO.md`, `PITCH.md`, `VIDEO.md`). **Não
+  sobrescreva** o `docs\PLANO.md` do Teto: é o plano da fase 1.
+- O `CLAUDE.md` do Teto continua o dele (`@AGENTS.md`). Os papéis, os horários e as proibições do dia estão em
+  `..\kit-final\CLAUDE.md`, que os comandos leem quando precisam.
+
+**Pronto quando:** `git branch --show-current` mostra a branch nova, `git status` mostra só `docs/final/` como
+novo (a `.claude` não aparece) e `Test-Path .claude\commands\plano.md` dá `True`.
+
+### Etapa T4. O que já funciona continua funcionando (~4 min)
+
+```powershell
+Test-Path .env.local
+npm ci
+npm run check
+npm run eval -- --no-write --min-correct 0.75 --max-silent-wrong 0.10
+```
+
+- O `.env.local` foi preparado na véspera (com as chaves de quem usa o notebook). `Test-Path` tem que dar `True`.
+  Nunca peça a chave pelo chat.
+- `npm ci`, e não `npm install`: instala o que o `package-lock.json` diz, sem mudá-lo.
+- **Anote o número de testes** que o `check` mostra: é o "antes" da execução técnica (o README do dia diz quantos
+  testes a final acrescentou).
+
+**Pronto quando:** `check` e `eval` terminam verdes. Se falharem **antes de qualquer mudança**, o problema é do
+ambiente ou da `main`: mostre a saída e pare; não "conserte" o Teto sem o time decidir.
+
+### Etapa T5. Rodar local (~2 min)
+
+```powershell
+npm run dev
+```
+
+Abra `http://localhost:3000`: o Painel aparece com os dados da demo (o banco é o Supabase do Teto, compartilhado com
+a produção). Ctrl+C para parar. Depois, o que a Vercel roda (várias telas do Teto são pré-renderizadas, e o `dev`
+não mostra isso):
+
+```powershell
+npm run build
+```
+
+**Pronto quando:** o Painel abre no `dev` e o `build` termina sem erro. **Não rode** `npm run seed:demo` (mexe nos
+dados da produção), `npm run check:ai` nem `npm run eval:record` (gastam a cota do dia) sem o time decidir.
+
+### Etapa T6. Deploy e pull request (~2 min)
+
+```powershell
+git add docs/final
+git commit -m "docs: decisão da final (modo Teto)"
+git push -u origin feat/<a>-final-<assunto>
+gh pr create --draft --base main --title "Final: <assunto>" --body "Funcionalidade da final. Decisão em docs/final/DECISAO.md."
+```
+
+- O pull request em rascunho faz a CI do Teto rodar a cada push (check, eval em replay e gitleaks), e a Vercel
+  publica uma **prévia** da branch. O link público da demo continua a produção (a `main`), que só muda quando o
+  pull request é mesclado.
+- Confira o link de produção do Teto (o do README):
+  `(Invoke-WebRequest https://<dominio-do-teto> -Method Head -SkipHttpErrorCheck).StatusCode` devolve `200`. Na aba
+  Mais, a versão publicada (7 caracteres) é a mesma de `git rev-parse --short final-antes`.
+- **Não mude** as variáveis da Vercel nem a proteção de deploy sem o time decidir.
+
+**Pronto quando:** `gh pr checks` mostra a CI verde no pull request, e a produção responde `200` com a versão da
+`final-antes`.
+
+**Parte T concluída.** Daqui em diante, o `/plano` (dentro do `..\teto`) quebra a funcionalidade em tarefas.
 
 ## Armadilhas do Next.js 16 (conferidas na documentação do 16.5)
 

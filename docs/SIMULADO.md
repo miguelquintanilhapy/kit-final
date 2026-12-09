@@ -58,6 +58,9 @@ seguir a tabela. Regras:
 - **Às 14h, como no sábado:** dois ensaios do pitch até as 15h e o pitch às 15h, 5 minutos cronometrados, na frente de
   alguém de fora do time se possível (familiar, colega), que depois diz a manchete com as próprias palavras. Ensaiem
   as duas versões (com e sem slides).
+- **Modo Teto, só a parte que não escreve nada:** num dos notebooks, rode as etapas T4 e T5 da `docs/MONTAGEM.md`
+  (`npm ci`, `check`, `eval` em replay, `dev`, `build`) e meça o tempo. **Não** rode T2, T3 nem T6 (tag, branch,
+  pull request): nada de branch, commit, tag ou push no Teto antes da final.
 - **Avaliação técnica às 14h:** alguém de fora (ou o subagente `jurado-cetico` em modo triagem) olha o repositório
   como a primeira peneira: funciona ponta a ponta? código organizado? testes? README técnico?
 
