@@ -8,7 +8,9 @@ Os times que mais se destacarem no desafio de programação são convidados a ap
 rodar:** o roteiro às 13h30, junto com o vídeo de reserva (o código já está congelado); os **ensaios das 14h às 15h**,
 depois da entrega, sem mexer no código. O pitch não rouba tempo da execução técnica, que é o que leva ao palco.
 
-Leia `docs/DECISAO.md` (manchete, demo de 30 s, momento de impacto, negócio, pesquisa dos jurados),
+Leia `docs/DECISAO.md` (manchete, demo de 30 s, momento de impacto, negócio), `docs/DECISOES.md` (o registro das
+decisões do dia, se existir), a pesquisa dos jurados em `../kit-final/notas/jurados.md` (fora do git: não copie nada
+dela para o repositório),
 `docs/PLANO.md` (o que ficou pronto e o que foi cortado), o `README.md` e o código só o necessário para a frase
 técnica. Escreva tudo em `docs/PITCH.md`, a partir do modelo `../kit-final/docs/modelos/roteiro-pitch.md`.
 

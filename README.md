@@ -15,7 +15,10 @@ novo, durante a competição. O kit só diz **como** decidir, montar, apresentar
 ```
 CLAUDE.md                 o cérebro: cenário, princípios, regras, proibições, papéis e horários (lido sozinho)
 .claude/
+  settings.json           permissões: libera npm, npx, git, vercel e gh; nega force push, reset --hard, rm -rf, vercel remove
   commands/
+    iniciar.md            /iniciar      o condutor do dia (notebook 1): lê o estado e a hora, faz só a próxima fase
+    status.md             /status       onde estamos, em 5 linhas, sem executar nada (é o que o B usa)
     desafio.md            /desafio      9h20: do enunciado às 3 finalistas (para e espera o time)
     montar.md             /montar       10h: repositório novo e base no ar na Vercel em ~15 min
     plano.md              /plano        tarefas de A, B e C, branches, ordem de merge, gatilhos de plano B
@@ -192,13 +195,18 @@ fim de [docs/MONTAGEM.md](docs/MONTAGEM.md).
 
 ## Como usar no dia
 
-No notebook 1, abra o Claude Code **na pasta `kit-final`** (ele lê o `CLAUDE.md` sozinho). O notebook 2 só entra
+No notebook 1, abra o Claude Code **na pasta `kit-final`** (ele lê o `CLAUDE.md` sozinho; na primeira vez, aceite a
+pergunta de confiança da pasta, senão as permissões do `.claude/settings.json` não valem). **O dia começa com
+`/iniciar`**: ele lê o estado e a hora, faz só a próxima fase e diz o próximo passo; rode-o de novo a cada fase. **Se
+travar, conversa nova e `/iniciar` de novo**: o estado está nos arquivos (`notas/` e, depois, `docs/` do projeto).
+O B, no notebook 2, usa `/status` para saber onde o time está. Se o `/iniciar` se comportar mal, há o PLANO MANUAL no
+[CHECKLIST-DIA](docs/CHECKLIST-DIA.md): `/desafio`, `/montar`, `/plano` e `/pitch` à mão. O notebook 2 só entra
 depois do `/plano`, já na pasta do projeto clonado.
 
 | Horário | Onde | O quê |
 |---|---|---|
 | 8h (chegar antes das 8h30) | FMUSP | Atividades começam. Tomada, internet, 4G testado. `git pull` no kit e no teto |
-| 9h20 | notebook 1, `kit-final` | Colar o enunciado em `notas\enunciado.md` (o C fotografa o slide e manda) e rodar **`/desafio`** |
+| 9h20 | notebook 1, `kit-final` | **`/iniciar`**: modo, enunciado (o C fotografa o slide e manda; o A cola na conversa), cenário, lista do C e **`/desafio`** |
 | ~9h50 | — | **O time escolhe** uma das 3 finalistas (o comando para e espera) |
 | 10h | notebook 1, `kit-final` | **`/montar <nome-do-projeto>`**: cria `..\<nome>` e sobe a base na Vercel (~15 min); o C pesquisa jurados e começa o pitch |
 | ~10h15 | notebook 1, `..\<nome>` (sessão nova do Claude Code) | **`/plano`**: tarefas de A, B e C, branches, gatilhos de plano B. Depois, o B clona o repositório no notebook 2 |

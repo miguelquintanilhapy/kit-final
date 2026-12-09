@@ -15,12 +15,12 @@ critérios de pronto, seguem a receita. Preserve o fim de linha LF dos arquivos.
 
 ## 0. Conferências rápidas (1 min)
 
-0. **O modo:** leia a primeira linha do `notas/desafio.md`. Se for `Modo: Teto`, **não crie projeto**: pule para a
+0. **O modo:** leia a primeira linha do `notas/analise.md`. Se for `Modo: Teto`, **não crie projeto**: pule para a
    seção "Modo Teto" no fim deste arquivo. Se não houver linha de modo, pergunte ao time se a final pediu projeto
    novo ou evoluir o Teto, e registre.
 1. Nome do projeto: use `$ARGUMENTS`. Se vier vazio, **pergunte e espere**. Normalize para minúsculas, sem acento,
    com hífen (ex.: `conta-certa`).
-2. A ideia escolhida: leia `notas/desafio.md`. Se não houver escolha registrada no fim dele, pergunte qual das
+2. A ideia escolhida: leia `notas/analise.md`. Se não houver escolha registrada no fim dele, pergunte qual das
    finalistas o time escolheu e registre. Se a segunda linha for `Tipo: especificação`, não há finalista: confira
    que o time confirmou a leitura dos requisitos e escolheu o diferencial (ou nenhum), e registre.
 3. Data: rode `Get-Date` (ou `date`, se o seu shell for o Git Bash). O primeiro commit do projeto precisa ter **data e hora da final (12/12/2026)**. Se hoje não
@@ -51,7 +51,7 @@ Pontos que a receita já resolve e que **não podem ser pulados**:
 - O `.gitattributes` com `* text=auto eol=lf` entra **antes** do primeiro commit (etapa 2).
 - Os scripts do `package.json` são editados no arquivo, não por `npm pkg set` (no Windows o `npm` passa pelo
   `cmd.exe` e quebra argumentos com `&&` e `>`).
-- O `notas\desafio.md` vira `docs\DECISAO.md` no projeto (é o contexto do `/plano` e do `/pitch`).
+- O `notas\analise.md` vira `docs\DECISAO.md` no projeto (é o contexto do `/plano` e do `/pitch`).
 - O primeiro commit é feito **por uma pessoa do time**, com o nome e o e-mail dela (pergunte quem, se o
   `git config user.name` estiver vazio ou for genérico).
 - O deploy sai **sem nenhuma variável de ambiente**: o modo demo garante que a página abre. As chaves entram depois,
@@ -80,7 +80,7 @@ Quando a última etapa passar, mostre:
 2. Se for `2026-12-12`, pergunte com as palavras da etapa T0 e **PARE** até a resposta. Só um "sim" explícito
    libera; qualquer outra resposta (inclusive "acho que sim") encerra o `/montar` sem tocar no Teto, com o pedido ao
    C para confirmar com um organizador.
-3. Registre a confirmação (quem, a que horas, quem da organização) no `notas\desafio.md`.
+3. Registre a confirmação (quem, a que horas, quem da organização) no `notas\analise.md`.
 
 Depois, execute a **parte T** da `docs/MONTAGEM.md` (etapas T1 a T6), etapa por etapa, com as mesmas regras da seção 1:
 critério de pronto mostrado com a saída, duas falhas seguidas → pare e proponha a saída mais curta, uma linha de
