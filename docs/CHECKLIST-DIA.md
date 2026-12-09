@@ -23,6 +23,9 @@ fictícios, momento de impacto); C _(nome)_, só celular (pesquisa, mentores, pi
   - [ ] Pode usar código escrito antes do evento (bibliotecas, sim; o nosso Teto, provavelmente não)?
   - [ ] A final pede **projeto novo** ou **evoluir o projeto da fase 1**? O Teto é liberado para edição no dia, e
     a partir de que horário?
+  - [ ] O enunciado pode ser uma **especificação fechada** (API a implementar, integração com a API do patrocinador,
+    testes automáticos)? Se houver testes oficiais ou sandbox, quando recebemos e como rodamos? Há um canal para
+    tirar dúvidas do enunciado na manhã do dia (o C leva as perguntas do `/desafio`)?
 - [ ] Quem é A, B e C preenchido no `CLAUDE.md` e acima.
 - [ ] Contas do GitHub dos três anotadas (o A convida o B e o C para o repositório do projeto no sábado).
 - [ ] Simulado de quinta feito **com os dois notebooks e o celular do dia** (`docs/SIMULADO.md`) e o kit ajustado.

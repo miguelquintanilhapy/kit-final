@@ -21,6 +21,13 @@ fase 1**, vale o **modo Teto**: o `/desafio` gera funcionalidades para o Teto (c
 funciona"), o `/montar` prepara uma branch no `../teto` em vez de criar projeto, e lá a regra principal é o
 `../teto/AGENTS.md`. Ideias de onde o Teto pode crescer: `docs/TETO-CRESCIMENTO.md`.
 
+**E um tipo de enunciado à parte: especificação.** Se o desafio já define o que construir (uma especificação, uma
+API a implementar, uma integração com a API do patrocinador, avaliação por testes automáticos), o `/desafio` não gera
+ideias: vira **requisitos numerados com critério de aceite**, **ambiguidades** para perguntar aos organizadores logo
+cedo, **testes por requisito escritos antes do código** e, só depois de os obrigatórios ficarem verdes, um
+**diferencial** que não arrisca requisito. O README entregue tem a tabela requisito → como foi atendido → teste.
+Vale nos dois modos (projeto novo ou Teto).
+
 | Horário | O quê | Comando |
 |---|---|---|
 | 8h | Começam as atividades na FMUSP (**chegar antes das 8h30**) | |
@@ -168,7 +175,7 @@ tem cai para 5% ou sai. Faça isso no kit **e** no projeto do dia (o `/montar` c
 
 | Comando | Quando e onde | O que faz |
 |---|---|---|
-| `/desafio` | 9h20, notebook 1 | Decodifica o desafio (único ou por trilha), gera 40 ideias, filtra, dá nota, chama o jurado cético e entrega 3 finalistas. **Para.** |
+| `/desafio` | 9h20, notebook 1 | Decodifica o desafio (único ou por trilha), gera 40 ideias, filtra, dá nota, chama o jurado cético e entrega 3 finalistas (num enunciado fechado: requisitos, ambiguidades, testes e diferencial). **Para.** |
 | `/montar` | 10h, notebook 1 | Cria o repositório do dia ao lado do kit e sobe a base na Vercel (~15 min) |
 | `/plano` | ~10h15, notebook 1 | Tarefas de A, B e C (a do C sem computador), branches, ordem de merge, fluxo mínimo e gatilhos de plano B |
 | `/triagem` | ~13h, notebook 1 | Execução técnica visível, README de triagem e técnico, app abrindo no momento de impacto, roteiro do vídeo |

@@ -9,6 +9,9 @@ mais a **execução técnica visível**: funciona ponta a ponta no link público
 verde, README técnico claro. E continua valendo a regra dos 30 segundos da seção 6 do briefing
 (`../kit-final/docs/BRIEFING.md`): quem abrir o projeto entende a dor, a solução e vê o app funcionando.
 
+**Tipo especificação?** Se o `docs/DECISAO.md` diz `Tipo: especificação`, siga também a seção "Tipo
+especificação" no fim deste arquivo: o README ganha a tabela requisito → como foi atendido → teste.
+
 **Modo Teto?** Se a pasta atual é o `teto` (existe `docs/final/DECISAO.md`), siga também a seção "Modo Teto" no fim
 deste arquivo: ela muda o que conferir, o README e o vídeo.
 
@@ -162,3 +165,47 @@ ou parâmetro), não no Painel. Se o momento de impacto depende de dado, o dado 
 
 **5. Jurado:** passe ao `jurado-cetico` (modo triagem) também a tag `final-antes`, pedindo que julgue **o que mudou
 desde ela** (`git diff final-antes..HEAD`) e se algo do que já existia piorou.
+
+## Tipo especificação (o enunciado já dizia o que construir)
+
+O avaliador vai conferir requisito por requisito. A execução técnica visível, aqui, é **mostrar que cada requisito
+foi atendido e provado por um teste**.
+
+**1. Conferir, a mais (mostre a saída):**
+
+- [ ] Todo requisito de `docs/REQUISITOS.md` tem teste com o ID no nome. Liste os testes com
+  `git grep -nE 'R[0-9]+:' -- '*.test.ts'` e compare com a tabela: requisito sem teste é a primeira coisa a resolver.
+- [ ] `npm run check` verde, e cada teste `R<n>` passando (no Vitest, `npx vitest run -t "R3:"` roda só o do R3).
+- [ ] Se há testes automáticos oficiais, rode-os e anote o placar ("18 de 20"); os que falham viram tarefa curta, com
+  dono, se couberem até 13h30.
+- [ ] Os requisitos **de forma** (nomes de rota e de campo, formato, código de status, porta) conferidos contra o
+  enunciado, um por um, no link público.
+- [ ] As suposições provisórias (ambiguidades que os organizadores não responderam) estão escritas no README.
+
+**2. README: a tabela de requisitos**, logo depois de "Teste em 30 segundos" (antes da "Execução técnica"):
+
+```markdown
+## Requisitos do desafio
+
+| ID | Requisito | Como foi atendido | Teste | Status |
+|---|---|---|---|---|
+| R1 | <requisito, nas palavras do enunciado> | <o que o sistema faz, e onde: `src/core/x.ts`, rota `POST /api/y`> | [`src/core/x.test.ts`](src/core/x.test.ts), "R1: ..." | ✅ atendido |
+| R2 | ... | ... | ... | 🟡 parcial: <o que falta> |
+
+**Suposições** (o enunciado admitia duas leituras e não houve resposta a tempo): <ambiguidade> → <o que
+assumimos e por quê>.
+```
+
+- Status com ícone **e** texto (✅ atendido, 🟡 parcial, ❌ não atendido), nunca só a cor; o que não foi atendido
+  aparece com a razão, como escolha de escopo.
+- Uma linha de resumo antes da tabela: "**12 de 12 requisitos obrigatórios atendidos**, 3 de 5 desejáveis; todos
+  com teste automatizado."
+- Se houver testes oficiais, o placar e o comando para rodá-los.
+- O diferencial vem **depois** da tabela, com o momento de impacto.
+
+**3. Vídeo:** entre 10 e 40 s, mostre o fluxo que atende aos requisitos principais; entre 40 e 55 s, a tabela de
+requisitos e os testes passando (`npm test` com os nomes `R<n>`); o diferencial só se sobrar tempo.
+
+**4. Jurado:** passe ao `jurado-cetico` o enunciado e o `docs/REQUISITOS.md`, pedindo que confira, requisito por
+requisito, se o atendimento e o teste batem com o que o enunciado pede.
+

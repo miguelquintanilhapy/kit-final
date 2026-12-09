@@ -195,6 +195,13 @@ São ~65 projetos olhados em poucos minutos cada. Em 30 segundos quem abrir prec
   "não quebra o que já funciona"), o `/montar` cria uma branch no `../teto` (parte T da MONTAGEM) e a regra
   principal passa a ser o `../teto/AGENTS.md`. Em 09/12, o repositório do Teto não estava arquivado e aceitava push:
   o bloqueio é regra do evento, e nada deve ser escrito nele antes da final.
+- **Atualização de 09/12: modo especificação.** O desafio pode ser um enunciado técnico fechado (especificação, API
+  a implementar, integração com a API do patrocinador, avaliação por testes automáticos). Aí gerar 40 ideias é
+  desperdício e risco: o `/desafio` pergunta o tipo do enunciado e, se for especificação, entrega requisitos
+  numerados com critério de aceite, ambiguidades para perguntar aos organizadores logo cedo, um plano de testes por
+  requisito (escritos antes do código) e, só depois, até 3 diferenciais com a porta "não arrisca requisito". O
+  `/plano` mantém `docs/REQUISITOS.md` como quadro do dia, e o `/triagem` põe no README a tabela requisito → como foi
+  atendido → teste. Combina com o modo Teto.
 - **Notebook do dia: Windows.** Os comandos do kit estão em PowerShell 7.
 - **Atualização de 09/12: 2 notebooks**, ambos Windows, com o Claude e o `kit-final` clonado. O **A** (notebook 1)
   roda `/desafio`, `/montar` e `/plano` uma vez só, faz o fluxo principal, a regra de negócio, os testes, o deploy,

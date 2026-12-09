@@ -18,6 +18,22 @@ Apague estes comentários na versão final.
 2. Toque em **<botão principal>**.
 3. Veja <o momento de impacto: o que muda na tela e o que significa>.
 
+<!-- Só se o enunciado era uma especificação (Tipo: especificação no docs/DECISAO.md); senão, apague esta seção. -->
+## Requisitos do desafio
+
+**<X> de <Y> requisitos obrigatórios atendidos**, <x> de <y> desejáveis; todos com teste automatizado
+(`npm test`; cada teste começa com o ID do requisito).
+
+| ID | Requisito | Como foi atendido | Teste | Status |
+|---|---|---|---|---|
+| R1 | <nas palavras do enunciado> | <o que o sistema faz, e onde: `src/core/<x>.ts`, rota `<MÉTODO /api/...>`> | [`src/core/<x>.test.ts`](src/core/<x>.test.ts), "R1: <...>" | ✅ atendido |
+| R2 | <...> | <...> | <...> | 🟡 parcial: <o que falta> |
+
+**Suposições** (o enunciado admitia duas leituras e não houve resposta a tempo): <ambiguidade> → <o que assumimos
+e por quê>.
+
+**Diferencial:** <o momento de impacto, além do que o enunciado pedia>.
+
 ## A dor
 
 <2 ou 3 frases: quem sofre, em que momento, quanto custa. Um número com fonte, se houver.>

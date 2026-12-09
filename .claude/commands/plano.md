@@ -159,6 +159,29 @@ Monte a tabela com os gatilhos abaixo, adaptados à ideia (o "o que cortar" vem 
 Às 12h00, rode a checagem: o A abre o link público numa janela anônima, o C abre no celular, e os dois percorrem o
 fluxo da demo. Diga ao time, em uma linha por gatilho, o que vale.
 
+## Tipo especificação (o enunciado já dizia o que construir)
+
+Vale se a segunda linha do `docs/DECISAO.md` diz `Tipo: especificação`. Combina com o modo Teto. Tudo acima vale,
+com estas mudanças:
+
+- **A seção 1 vira a tabela de requisitos.** Crie `docs/REQUISITOS.md` (no modo Teto, `docs/final/REQUISITOS.md`)
+  a partir da tabela do `docs/DECISAO.md`, com uma coluna a mais, **Status** (`a fazer`, `teste vermelho`,
+  `verde`, `parcial`), e a coluna **Teste** com o arquivo e o nome (`src/core/pedido.test.ts`, "R3: ..."). É o
+  quadro do dia: quem fecha um requisito atualiza a linha.
+- **Ordem das tarefas: teste antes do código, requisito por requisito.** Para cada requisito obrigatório, a tarefa
+  é "escrever o teste `R<n>: ...` (vermelho) → código até ficar verde → status `verde`". Os obrigatórios vêm antes
+  dos desejáveis, e os dois antes do diferencial.
+- **Se houver testes automáticos oficiais** (ou exemplos de entrada e saída), eles entram no repositório e na CI na
+  primeira hora, e o placar ("12 de 20 passando") é anotado a cada merge.
+- **O diferencial** escolhido pelo time vira um extra com horário-limite: só começa com **todos os obrigatórios
+  verdes**, e nunca depois das 12h30. Se ele tocar o caminho de um requisito, o teste desse requisito tem que estar
+  verde antes e depois do merge.
+- **Ambiguidades:** o C traz as respostas dos organizadores; cada resposta que muda a leitura vira uma linha
+  atualizada em `docs/REQUISITOS.md` (e o teste correspondente muda **antes** do código). As que ninguém respondeu
+  até 10h30 seguem a suposição provisória, escrita no README.
+- **Gatilhos, a mais:** às 11h30, algum obrigatório sem teste escrito → parar o que for desejável e escrever os
+  testes que faltam; às 12h30, algum obrigatório vermelho → todo mundo nele, e o diferencial sai do plano.
+
 ## Modo Teto (a final pediu para evoluir o Teto)
 
 Vale se o `/montar` preparou a branch do dia no `..\teto` (existe `docs\final\DECISAO.md` lá). Rode o `/plano`

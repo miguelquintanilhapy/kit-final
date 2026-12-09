@@ -21,7 +21,8 @@ critérios de pronto, seguem a receita. Preserve o fim de linha LF dos arquivos.
 1. Nome do projeto: use `$ARGUMENTS`. Se vier vazio, **pergunte e espere**. Normalize para minúsculas, sem acento,
    com hífen (ex.: `conta-certa`).
 2. A ideia escolhida: leia `notas/desafio.md`. Se não houver escolha registrada no fim dele, pergunte qual das
-   finalistas o time escolheu e registre.
+   finalistas o time escolheu e registre. Se a segunda linha for `Tipo: especificação`, não há finalista: confira
+   que o time confirmou a leitura dos requisitos e escolheu o diferencial (ou nenhum), e registre.
 3. Data: rode `Get-Date` (ou `date`, se o seu shell for o Git Bash). O primeiro commit do projeto precisa ter **data e hora da final (12/12/2026)**. Se hoje não
    for 12/12/2026, avise: "Isto é um ensaio; use um nome como `simulado-<nome>` e apague o repositório depois".
 4. O destino `..\<nome>` **não pode existir** (`Test-Path ..\<nome>` tem que dar `False`). Se existir, pare e pergunte (nunca apague nada sem o time pedir).

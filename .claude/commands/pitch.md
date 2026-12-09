@@ -18,6 +18,11 @@ máximo 15 s sobre o que o Teto já fazia ("O Teto já mostrava quanto falta par
 funcionalidade da final, com a demo terminando no momento de impacto dela. Na parte "Como funciona", vale citar o que
 o Teto já tinha de sólido (testes, eval na CI) como base para a mudança de hoje.
 
+**Tipo especificação** (o `docs/DECISAO.md` diz `Tipo: especificação`): o júri já conhece o enunciado, então a dor
+encolhe (até 20 s) e o pitch prova cumprimento: "**X de Y requisitos atendidos, cada um com teste automatizado**"
+(e o placar dos testes oficiais, se houver), a demo percorrendo os requisitos principais e terminando no
+**diferencial**. As suposições sobre ambiguidades entram nas respostas para o júri, não no roteiro.
+
 Regras de conteúdo:
 
 - **Só diga o que funciona e o que foi medido.** Nada de número inventado: tamanho de mercado e preço vêm com a

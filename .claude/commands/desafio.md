@@ -1,5 +1,5 @@
 ---
-description: Das 9h20 às 10h. Pergunta se é projeto novo ou evolução do Teto, decodifica o desafio, gera 40 ideias, filtra, dá nota e entrega 3 finalistas. Para e espera o time.
+description: Das 9h20 às 10h. Pergunta se é projeto novo ou evolução do Teto e se o enunciado é aberto ou uma especificação; gera e filtra ideias até 3 finalistas (ou, no modo especificação, requisitos, ambiguidades, testes e diferencial). Para e espera o time.
 argument-hint: "[enunciado colado, ou vazio para ler notas/enunciado.md]"
 ---
 
@@ -18,6 +18,12 @@ Rode **só no notebook 1 (A)**, uma vez: o notebook 2 recebe a decisão pelo rep
   organizador). A resposta define o **modo**: *projeto novo* (o padrão, tudo abaixo) ou *modo Teto* (a seção
   "Modo Teto" logo abaixo muda algumas etapas). Escreva o modo na primeira linha do `notas/desafio.md`:
   `Modo: projeto novo` ou `Modo: Teto`. O `/montar` lê essa linha.
+- **Segunda pergunta: o enunciado já define o que construir?** Se é uma especificação, uma API a implementar, uma
+  integração com a API do patrocinador ou uma avaliação por testes automáticos, o tipo é **especificação** (seção
+  "Modo especificação", abaixo: nada de 40 ideias). Se o enunciado é um problema aberto ("crie uma solução para..."),
+  o tipo é **aberto** (as etapas 1 a 8). Na dúvida (um tema com alguns requisitos obrigatórios), é **aberto**, mas os
+  requisitos obrigatórios viram portas extras na etapa 4. Escreva na segunda linha do `notas/desafio.md`:
+  `Tipo: aberto` ou `Tipo: especificação`.
 - O enunciado vem em `$ARGUMENTS`. Se vier vazio, leia `notas/enunciado.md` (o A cola ali o texto; se o
   enunciado só existir num slide, o C fotografa e manda, e você transcreve a foto). Se nenhum dos dois existir, **pare e peça o enunciado**.
 - Pergunte, numa linha só, o que o time já souber: **o desafio é único para todos ou por trilha?**, nome do
@@ -55,6 +61,69 @@ Só vale se o modo for **Teto**. As etapas, as portas, os pesos e o jurado céti
 - **Teste da manchete (etapa 7):** para cada finalista, acrescente **o antes e o depois** (o que a demo mostra no
   Teto de hoje e o que mostra com a funcionalidade nova, em 30 s), **os módulos do Teto que muda** e **o teste que
   prova que o antigo não quebrou**.
+
+## Modo especificação: quando o enunciado já diz o que construir
+
+Vale quando o enunciado é **técnico e fechado**: uma especificação, uma API a implementar, uma integração com a API
+do patrocinador, ou uma avaliação por **testes automáticos**. Aí **não gere 40 ideias** (as etapas 3, 4 e 5 não
+valem): o risco não é a ideia, é deixar de cumprir um requisito. Combina com os dois modos: num projeto novo ou no
+Teto (no Teto, a porta "não quebra o que já funciona" continua valendo para tudo o que se construir).
+
+A etapa 1 (decodificar) e a 2 (jurados e patrocinador) continuam, rápidas: o objetivo do patrocinador e as
+palavras-chave ainda servem ao diferencial e ao pitch. Depois, no lugar das etapas 3 a 8:
+
+**E1. Requisitos e critérios de aceite (≤ 10 min).** Transforme o enunciado numa lista numerada, um requisito por
+linha, **sem juntar dois num só**:
+
+| ID | Requisito | Critério de aceite (verificável) | Trecho do enunciado | Prioridade |
+|---|---|---|---|---|
+| R1 | O que o sistema tem que fazer, em uma frase | "Dado X, quando Y, então Z", com valores concretos | a citação exata | obrigatório / desejável |
+
+- Inclua os requisitos **de forma** (nome de rota, formato de entrada e saída, porta, código de status, nome de
+  arquivo, linguagem, prazo de resposta) e os **de entrega** (link, repositório, README, vídeo): um avaliador
+  automático reprova por um campo com o nome errado.
+- Se houver avaliação por testes automáticos: peça o conjunto de testes (ou o exemplo de entrada e saída) e
+  registre como roda. Ele vira a fonte da verdade e entra na CI do projeto.
+- Se houver API do patrocinador: um requisito R0, "acesso testado" (chave, sandbox, limite de chamadas), que o A
+  confere às 10h, antes de qualquer tela. A resposta real gravada no primeiro acesso vira o modo demo.
+
+**E2. Ambiguidades (≤ 5 min), para perguntar logo cedo.** Cada ponto em que o enunciado admite duas leituras:
+
+| # | Ambiguidade | Pergunta exata ao organizador | Suposição provisória, se não responderem até 10h30 | Requisitos afetados |
+|---|---|---|---|---|
+
+O C leva as perguntas aos organizadores **assim que a lista sair** (antes das 10h, se der). A suposição provisória
+é a leitura mais conservadora (a que cumpre as duas interpretações, quando possível) e fica escrita no README.
+
+**E3. Plano de testes, antes do código (≤ 5 min).** Para cada requisito, pelo menos um teste, com o nome começando
+pelo ID (`it("R3: recusa valor negativo com 400", ...)`), para a triagem rastrear requisito → teste:
+
+| ID | Teste | Camada (`src/core`, rota, ponta a ponta) | Entrada | Saída esperada | Caso de borda |
+|---|---|---|---|---|---|
+
+No dia, os testes de cada requisito são escritos **antes** do código que o atende (o `/plano` põe isso na ordem das
+tarefas): o teste falha, o código o faz passar, e a tabela de requisitos marca o status.
+
+**E4. Só depois, o diferencial (≤ 5 min).** Até 3 candidatos a **momento de impacto** que não arriscam os
+requisitos. Para cada um: o que o júri vê, quanto tempo leva, **quais requisitos ele toca** (o ideal: nenhum, ou só
+lê o que eles produzem), e o horário-limite para começar. A porta é uma só: **"não arrisca requisito"** (se tocar
+o caminho de um requisito, só entra com o teste dele verde antes e depois). Diferencial nenhum começa antes de
+todos os requisitos obrigatórios terem teste verde; passou das 12h30, não começa.
+
+Se valer a pena, chame o **`jurado-cetico`** em modo ideias com a lista de requisitos e os diferenciais, e a
+pergunta: "o que o avaliador vai cobrar que não está na lista, e que requisito foi lido errado?". Ajuste a lista com
+o que ele achar de real.
+
+**E5. Entregar e PARAR.** Mostre, em `notas/desafio.md` (o `/montar` o leva como `docs/DECISAO.md`):
+
+1. A tabela de requisitos (quantos obrigatórios, quantos desejáveis).
+2. As ambiguidades, com as perguntas prontas para o C levar.
+3. O plano de testes.
+4. Os diferenciais, com o risco de cada um.
+5. A pergunta: **"A leitura dos requisitos está certa? Qual diferencial (ou nenhum)? Depois, rodem `/montar` no
+   kit."**
+
+Pare e espere o time. Não escreva código nem teste aqui: os testes são escritos no projeto, depois do `/montar`.
 
 ## 1. Decodificar (≤ 5 min)
 

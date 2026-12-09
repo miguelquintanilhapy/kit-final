@@ -47,6 +47,12 @@ Teto, uma branch no `../teto` a partir da `main`, e o `../teto/AGENTS.md` como r
 ficam com o Teto rodando desde a véspera (ver [CHECKLIST-DIA](docs/CHECKLIST-DIA.md)), **sem nenhum código escrito
 nele antes da final**.
 
+**Enunciado fechado (modo especificação):** se o desafio já diz o que construir (especificação, API, integração com
+a API do patrocinador, testes automáticos), o `/desafio` não gera ideias: transforma o enunciado em requisitos com
+critério de aceite, lista as ambiguidades para perguntar cedo, planeja um teste por requisito (escrito antes do
+código) e só então propõe um diferencial que não arrisca requisito. O README entregue mostra a tabela requisito →
+como foi atendido → teste.
+
 **No dia: 3 pessoas, 2 notebooks.** O **A** (notebook 1) roda `/desafio`, `/montar` e `/plano`, faz o fluxo
 principal, os testes, o deploy, os merges e o `/triagem`. O **B** (notebook 2) clona o repositório do projeto e faz a
 interface, os dados fictícios e o momento de impacto numa branch própria. O **C** (só celular) pesquisa, conversa com
