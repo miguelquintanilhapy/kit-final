@@ -25,7 +25,7 @@ bem), depois as **portas**, por último os **pesos**. Anote cada mudança no reg
 
 ## Desafios sugeridos (públicos)
 
-Confira se o enunciado ainda está no ar antes de usar. Cole o texto em `notas/enunciado.md`, como no dia.
+Confira se o enunciado ainda está no ar antes de usar. Cole o texto em `notas/DESAFIO.md`, como no dia.
 
 1. **ClimatonBrasil 2026 (TCU, agosto de 2026)**: hackathon de políticas públicas climáticas com os dados do Painel
    ClimaBrasil; o vencedor foi o ÉcoDados, uma aplicação voltada à gestão pública. Bom para testar o `/desafio` com
@@ -48,7 +48,12 @@ Para o ensaio completo, use um desafio **que ninguém do time leu antes** (o C e
 ## O ensaio completo (quinta, das 10h às 14h)
 
 Siga o `docs/CHECKLIST-DIA.md`, seção "No dia", com os horários deslocados: revelar o desafio às 9h20 de quinta e
-seguir a tabela. Regras:
+seguir a tabela. **Comece com `/iniciar`** (modo **Ensaio**; ele pergunta que hora real corresponde às 9h20) e rode-o
+de novo a cada fase. Regras:
+
+- **Teste a retomada:** no meio da construção (por volta das 11h30 do ensaio), **feche a conversa, abra uma nova** na
+  pasta do projeto e rode `/iniciar`. Ele tem que achar o estado, dizer a hora e a fase certas e seguir sem repetir
+  nada. Teste também o `/status` no notebook 2.
 
 - **Cronômetro visível** o tempo todo (celular na mesa). Os gatilhos do `/plano` valem: às 12h, checagem do plano B
   de verdade; às 13h30, código congelado de verdade.
@@ -73,6 +78,7 @@ O C (entre as tarefas, no celular) anota, com o horário:
 | O quê | Exemplo |
 |---|---|
 | Tempo real de cada fase × o planejado | `/desafio` levou 38 min (planejado 25) |
+| O `/iniciar` fez só uma fase? Retomou certo na conversa nova? Pediu "sim" onde devia? | Na conversa nova, achou o estado mas errou a hora |
 | **Comandos do Windows** que falharam e a forma que funcionou | `Add-Content` juntou na mesma linha do `.gitignore` |
 | Qual shell o Claude Code usa para executar comandos (PowerShell ou Git Bash) | Git Bash: os `Copy-Item` da receita viraram `cp` |
 | Onde o Claude travou, enrolou ou errou | Etapa 7 da MONTAGEM: `vercel link` pediu confirmação interativa |

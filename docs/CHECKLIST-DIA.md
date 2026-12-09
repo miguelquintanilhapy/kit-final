@@ -81,6 +81,8 @@ De novo **nos dois notebooks**:
 - [ ] Gravação de tela testada, com o microfone, se o vídeo for narrado; espaço livre para o vídeo.
 - [ ] Dados móveis ativos (para testar o app fora do Wi-Fi do evento).
 - [ ] O modelo `docs/modelos/roteiro-pitch.md` do kit salvo no celular (abre sem internet).
+- [ ] **Alarmes para sábado**, todos com o nome "rodem /iniciar": **10h30, 12h, 12h30, 13h e 13h30**. Quando tocar, o C
+  avisa o A.
 
 **Modo Teto** (prepare mesmo sem saber se vai ser usado; a final pode pedir para evoluir o Teto). **Não escreva
 nenhum código no Teto antes da final:** nada de branch, commit, tag, push, nem comando que mude arquivo versionado.
@@ -134,7 +136,7 @@ Pessoas:
 
 | Horário | O quê | Quem |
 |---|---|---|
-| 9h20 | `/desafio` no `kit-final`, notebook 1 (o C fotografa o enunciado e manda; o A cola em `notas\enunciado.md`; o C pesquisa jurados e patrocinador) | Todos |
+| 9h20 | **`/iniciar`** no `kit-final`, notebook 1: abertura, lista do C, `/desafio` (o C fotografa o enunciado e manda; o A cola na conversa). A cada fase, `/iniciar` de novo; travou, conversa nova e `/iniciar` | Todos |
 | ~9h50 | Escolher a ideia (critério de desempate pronto) | Todos |
 | 10h | `/montar`, depois `/plano` no projeto, **só no notebook 1**. O C começa a pesquisa e o rascunho do pitch | A no notebook 1; todos revisam o plano |
 | ~10h20 | O A convida o B e o C (etapa 6); o B aceita, clona o projeto no notebook 2, cria a branch e roda `npm ci` | B |
@@ -164,3 +166,19 @@ Pessoas:
 - [ ] **Modo Teto:** o pull request da final mesclado na `main` com a CI verde (sem squash); a produção mostra a
   versão nova na aba Mais; o README do Teto tem a seção "Na final do Hack Brasil" com o antes e o depois; a tag
   `final-antes` está no GitHub.
+
+## SOCORRO (cada problema, a saída em 2 linhas)
+
+| Problema | Saída |
+|---|---|
+| **Deploy quebrado** (o link dá erro) | Na Vercel, **Instant Rollback** para o deploy anterior (volta só um) ou promova o da última tag `demo-ok-*`. Depois ache o commit ruim e faça `git revert <commit>` e push |
+| **Cota de IA esgotada** (429 ou 503 em tudo) | O app segue no modo demo (respostas gravadas): confira que a demo não depende da IA ao vivo. A chave paga de reserva entra só se o time decidir, com o limite de gasto já posto |
+| **`main` quebrada** (`npm run check` vermelho) | `git revert <commit-ruim>` e push (nunca `--force` nem `reset --hard`). O B para de juntar até a `main` voltar a ficar verde |
+| **Notebook travado** | O outro notebook assume: `git clone` (ou `git pull`) do projeto, `npm ci`, e `/iniciar` numa conversa nova. O estado está em `docs/ESTADO.md`, no GitHub |
+| **Claude no limite** (lento, repetindo, ou sem cota) | Conversa nova e `/iniciar` (o estado está nos arquivos). Sem cota: troque para o modelo mais rápido (`/model`) ou siga o PLANO MANUAL |
+
+## PLANO MANUAL (se o `/iniciar` se comportar mal)
+
+Esqueça o `/iniciar` e rode só os quatro comandos, à mão, na ordem: **`/desafio`** (no `kit-final`), **`/montar`**,
+**`/plano`** (no projeto) e, às 13h30, **`/pitch`**. Entre eles, sigam a tabela de horários acima e os gatilhos do
+`docs/PLANO.md`. O `/triagem` e o `/checar-demo` continuam valendo se der tempo.

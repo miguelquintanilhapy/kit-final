@@ -1,6 +1,6 @@
 ---
 description: Das 9h20 às 10h. Pergunta se é projeto novo ou evolução do Teto e se o enunciado é aberto ou uma especificação; gera e filtra ideias até 3 finalistas (ou, no modo especificação, requisitos, ambiguidades, testes e diferencial). Para e espera o time.
-argument-hint: "[enunciado colado, ou vazio para ler notas/enunciado.md]"
+argument-hint: "[enunciado colado, ou vazio para ler notas/DESAFIO.md]"
 ---
 
 # /desafio: do enunciado às 3 finalistas
@@ -16,21 +16,21 @@ Rode **só no notebook 1 (A)**, uma vez: o notebook 2 recebe a decisão pelo rep
 - **Primeira pergunta, antes de tudo: o desafio pede para criar algo novo ou para evoluir o Teto** (o projeto da
   fase 1)? Leia o enunciado e o regulamento; se não estiver escrito, pergunte ao time (e o C pergunta a um
   organizador). A resposta define o **modo**: *projeto novo* (o padrão, tudo abaixo) ou *modo Teto* (a seção
-  "Modo Teto" logo abaixo muda algumas etapas). Escreva o modo na primeira linha do `notas/desafio.md`:
+  "Modo Teto" logo abaixo muda algumas etapas). Escreva o modo na primeira linha do `notas/analise.md`:
   `Modo: projeto novo` ou `Modo: Teto`. O `/montar` lê essa linha.
 - **Segunda pergunta: o enunciado já define o que construir?** Se é uma especificação, uma API a implementar, uma
   integração com a API do patrocinador ou uma avaliação por testes automáticos, o tipo é **especificação** (seção
   "Modo especificação", abaixo: nada de 40 ideias). Se o enunciado é um problema aberto ("crie uma solução para..."),
   o tipo é **aberto** (as etapas 1 a 8). Na dúvida (um tema com alguns requisitos obrigatórios), é **aberto**, mas os
-  requisitos obrigatórios viram portas extras na etapa 4. Escreva na segunda linha do `notas/desafio.md`:
+  requisitos obrigatórios viram portas extras na etapa 4. Escreva na segunda linha do `notas/analise.md`:
   `Tipo: aberto` ou `Tipo: especificação`.
-- O enunciado vem em `$ARGUMENTS`. Se vier vazio, leia `notas/enunciado.md` (o A cola ali o texto; se o
+- O enunciado vem em `$ARGUMENTS`. Se vier vazio, leia `notas/DESAFIO.md` (o A cola ali o texto; se o
   enunciado só existir num slide, o C fotografa e manda, e você transcreve a foto). Se nenhum dos dois existir, **pare e peça o enunciado**.
 - Pergunte, numa linha só, o que o time já souber: **o desafio é único para todos ou por trilha?**, nome do
   patrocinador, nomes dos jurados, régua de avaliação, formato da entrega. Se não responderem em 1 minuto, siga com o que tiver e marque "não informado".
 - Se a régua de avaliação vier junto, **recalibre o bloco PESOS abaixo antes da etapa 5** e diga como ficou.
 
-Salve tudo o que produzir em `notas/desafio.md` (crie a pasta `notas/` se precisar; ela está no `.gitignore`). O
+Salve tudo o que produzir em `notas/analise.md` (crie a pasta `notas/` se precisar; ela está no `.gitignore`). O
 `/montar` leva esse arquivo para o projeto.
 
 ## Modo Teto: o que muda
@@ -114,7 +114,7 @@ Se valer a pena, chame o **`jurado-cetico`** em modo ideias com a lista de requi
 pergunta: "o que o avaliador vai cobrar que não está na lista, e que requisito foi lido errado?". Ajuste a lista com
 o que ele achar de real.
 
-**E5. Entregar e PARAR.** Mostre, em `notas/desafio.md` (o `/montar` o leva como `docs/DECISAO.md`):
+**E5. Entregar e PARAR.** Mostre, em `notas/analise.md` (o `/montar` o leva como `docs/DECISAO.md`):
 
 1. A tabela de requisitos (quantos obrigatórios, quantos desejáveis).
 2. As ambiguidades, com as perguntas prontas para o C levar.
@@ -169,7 +169,10 @@ Responda em tópicos curtos:
 Se os nomes forem conhecidos, pesquise (busca na web, se disponível) e anote em até 3 linhas por pessoa: cargo,
 empresa, o que costuma valorizar (falas, posts, projetos), e uma pergunta que provavelmente fará. Faça o mesmo com o
 patrocinador: produto principal, público, lançamentos recentes, o que ele quer mostrar. Sem lista? Escreva "a
-pesquisar pelo C" e siga. **Use só informação pública e profissional.**
+pesquisar pelo C" e siga. **Use só informação pública e profissional.** A pesquisa sobre os jurados vai para
+`notas/jurados.md`, **nunca** para o `notas/analise.md`: este vira `docs/DECISAO.md` num repositório público, e lá não
+entra comentário sobre jurados nem sobre outras equipes. O do patrocinador (o que é público sobre o produto) pode
+ficar na análise.
 
 ## 3. Duas listas e 40 ideias (≤ 10 min)
 
@@ -273,4 +276,4 @@ Termine com:
    ele prepara uma branch no `../teto`.)
 
 **Pare aqui e espere a escolha do time.** Não recomende uma ideia como "a certa", não comece a montar, não escreva
-código. Quando o time escolher, registre a escolha (e o motivo) no fim de `notas/desafio.md`.
+código. Quando o time escolher, registre a escolha (e o motivo) no fim de `notas/analise.md`.

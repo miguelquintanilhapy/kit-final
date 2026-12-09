@@ -178,12 +178,21 @@ tem cai para 5% ou sai. Faça isso no kit **e** no projeto do dia (o `/montar` c
 
 | Comando | Quando e onde | O que faz |
 |---|---|---|
+| `/iniciar` | o dia todo, notebook 1 | O condutor: lê o estado e a hora, executa só a próxima fase (seguindo os comandos abaixo) e diz o próximo passo |
+| `/status` | quando quiser, qualquer notebook | Onde estamos e o próximo passo, em 5 linhas; só lê |
 | `/desafio` | 9h20, notebook 1 | Decodifica o desafio (único ou por trilha), gera 40 ideias, filtra, dá nota, chama o jurado cético e entrega 3 finalistas (num enunciado fechado: requisitos, ambiguidades, testes e diferencial). **Para.** |
 | `/montar` | 10h, notebook 1 | Cria o repositório do dia ao lado do kit e sobe a base na Vercel (~15 min) |
 | `/plano` | ~10h15, notebook 1 | Tarefas de A, B e C (a do C sem computador), branches, ordem de merge, fluxo mínimo e gatilhos de plano B |
 | `/triagem` | ~13h, notebook 1 | Execução técnica visível, README de triagem e técnico, app abrindo no momento de impacto, roteiro do vídeo |
 | `/checar-demo` | ~13h, notebook 2 | Percorre a demo em 375/1440 px, claro/escuro e com a IA fora do ar |
 | `/pitch` | 13h30, notebook 1, com o C | Roteiro de 5 min (com e sem slides), respostas para o júri e plano se a demo falhar; ensaios às 14h |
+
+**O condutor:** no dia, o notebook 1 só roda **`/iniciar`**, repetidamente: ele lê o estado (`ESTADO.md`,
+`DECISOES.md`, `DESAFIO.md`, em `notas/` e depois em `docs/` do projeto), executa só a próxima fase seguindo os
+comandos acima e diz o próximo passo. O notebook 2 usa **`/status`** (só lê). Travou: conversa nova e `/iniciar`. Se
+o condutor falhar, os comandos acima seguem funcionando à mão (PLANO MANUAL, no `docs/CHECKLIST-DIA.md`).
+
+**Modelo:** o mais forte no `/desafio` e no `/pitch`; o mais rápido no resto (troque com `/model`).
 
 Subagentes em `.claude/agents/`: `jurado-cetico` (avaliador independente), `interface` (telas no padrão do Teto) e
 `dados-ia` (cadeia de IA, extração com schema, modo demo, dados fictícios).

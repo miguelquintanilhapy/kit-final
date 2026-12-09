@@ -4,7 +4,7 @@ Executada pelo `/montar` (parte A) e pelas tarefas do `/plano` (parte B). Cada e
 verificável: só passe para a próxima quando ele passar. Todos os caminhos são relativos: o kit fica em
 `kit-final\` e o projeto do dia em `..\<nome>`, lado a lado (com o `..\teto` ao lado também).
 
-**Se a final pedir para evoluir o Teto** (`Modo: Teto` no `notas/desafio.md`), as partes A e B não valem: siga a
+**Se a final pedir para evoluir o Teto** (`Modo: Teto` no `notas/analise.md`), as partes A e B não valem: siga a
 **parte T**, no fim deste arquivo.
 
 **Só o notebook 1 (A) executa a parte A**, uma vez. O notebook 2 (B) não roda o `/montar`: ele clona o repositório
@@ -60,7 +60,7 @@ O create-next-app **recusa uma pasta que já tem `CLAUDE.md`** (testado), por is
 Copy-Item ..\kit-final\CLAUDE.md .
 Copy-Item ..\kit-final\.claude -Destination . -Recurse
 New-Item -ItemType Directory docs -Force | Out-Null
-Copy-Item ..\kit-final\notas\desafio.md docs\DECISAO.md
+Copy-Item ..\kit-final\notas\analise.md docs\DECISAO.md
 Add-Content CLAUDE.md "`n@AGENTS.md"
 Add-Content .gitignore '!.env.example'
 Set-Content .gitattributes '* text=auto eol=lf'
@@ -93,8 +93,8 @@ SUPABASE_SERVICE_ROLE_KEY=
 
 (O `@'` precisa terminar a linha e o `'@` precisa começar a linha, sem espaço antes.)
 
-**Pronto quando:** `Test-Path CLAUDE.md, AGENTS.md, .claude\commands, docs\DECISAO.md, .env.example, .gitattributes`
-devolve `True` seis vezes, e o `.gitignore` tem as linhas `.env*` e `!.env.example`
+**Pronto quando:** `Test-Path CLAUDE.md, AGENTS.md, .claude\commands, .claude\settings.json, docs\DECISAO.md, .env.example, .gitattributes`
+devolve `True` sete vezes (o `settings.json` traz as permissões do kit para o projeto), e o `.gitignore` tem as linhas `.env*` e `!.env.example`
 (`git grep --no-index -n "env" -- .gitignore`). Depois do `git init` (etapa 6), `git check-ignore .env.local`
 responde `.env.local` e `git check-ignore .env.example` não responde nada.
 
@@ -445,7 +445,7 @@ até a final. Por isso a parte T só roda no repositório real quando **as duas*
    Só um **"sim"** explícito libera. "Acho que sim", "provavelmente", "deve estar", silêncio ou outra resposta
    qualquer **não** liberam: o `/montar` para, pede ao C para confirmar com um organizador e não toca no `..\teto`.
 
-**Pronto quando:** a data é `2026-12-12` **e** o time respondeu "sim". Registre no fim do `notas\desafio.md`
+**Pronto quando:** a data é `2026-12-12` **e** o time respondeu "sim". Registre no fim do `notas\analise.md`
 (ele vira `docs\final\DECISAO.md`): `Liberação do Teto: sim, confirmada por <quem do time> às <HH:MM>; quem da
 organização disse: <nome ou "regulamento, item X">.`
 
@@ -490,7 +490,7 @@ git switch -c feat/<a>-final-<assunto>
 Copy-Item ..\kit-final\.claude -Destination . -Recurse
 Add-Content .git\info\exclude '.claude/'
 New-Item -ItemType Directory docs\final -Force | Out-Null
-Copy-Item ..\kit-final\notas\desafio.md docs\final\DECISAO.md
+Copy-Item ..\kit-final\notas\analise.md docs\final\DECISAO.md
 ```
 
 - `<a>` é o nome do A e `<assunto>` a funcionalidade, como pede o `AGENTS.md` do Teto (`feat/seu-nome-assunto`).
