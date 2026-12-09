@@ -86,7 +86,7 @@ O C (entre as tarefas, no celular) anota, com o horário:
 | Etapas da receita que falharam, e a saída que funcionou | `npm i` falhou por versão do Node |
 | Conflitos de git entre os dois notebooks | O B mexeu em `package.json` e o merge do A conflitou |
 | O B clonou e rodou `npm ci` em quanto tempo? O convite do repositório chegou? | Convite aceito às 10h40; `npm ci` em 6 min |
-| Tarefas do C que acabaram dependendo de computador | Commitar o pitch pelo site do GitHub não funcionou no celular |
+| Tarefas do C que acabaram dependendo de computador | O commit do C no notebook 1 levou 6 min, não 2; no GitHub ele aparece com a conta dele? |
 | Gatilhos de plano B que dispararam, e se a saída prevista serviu | 12h: IA fora, modo demo salvou |
 | Cotas de IA: quantas leituras e quando acabou | OpenRouter 429 às 12h10 |
 | O que o jurado cético disse, e se ele estava certo | "Por que não uma planilha" pegou de verdade |

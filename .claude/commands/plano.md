@@ -35,7 +35,7 @@ pergunte quem é A, B e C antes de escrever o plano.
 |---|---|---|
 | **A** (notebook 1) | `src/core`, `src/server` (menos `src/server/demo/dados.ts`), `src/app/api`, `scripts/`, `package.json` e `package-lock.json`, `next.config.ts`, `.github/`, `README.md`, `docs/` (menos `docs/PITCH.md`) | `src/components`, `globals.css` |
 | **B** (notebook 2) | `src/components`, `src/lib`, telas em `src/app/**/page.tsx`, `src/app/globals.css`, `src/server/demo/dados.ts` (dados fictícios), `public/` | `src/core`, `package.json`, `README.md` |
-| **C** (celular) | `docs/PITCH.md` (pelo site do GitHub, ver abaixo) | código |
+| **C** (celular) | `docs/PITCH.md` (commit no notebook 1, ver abaixo) | código |
 
 - Se uma tarefa precisa cruzar a fronteira (ex.: a tela precisa de um dado novo do núcleo), o B **pede** ao A a
   função e usa um valor fictício até ela chegar. O contrato entre os dois (tipos de entrada e saída) é combinado
@@ -73,10 +73,23 @@ onde (celular, conversa, papel), adaptada à ideia. A base:
 | 13h30 | `/pitch` junto com o A no notebook 1: o rascunho do C vira o `docs/PITCH.md` | Ao lado do A |
 | 14h–15h | Dois ensaios cronometrados (o C apresenta) | Fora do computador |
 
-**Commits do C:** o histórico precisa mostrar o trabalho dos três. O C commita o próprio texto pelo **site do GitHub
-no celular** (abrir o repositório → `docs/PITCH.md` → editar → "Commit changes" com a conta dele), com mensagem
-`docs: ...`. Pelo menos um commit dele: o rascunho do pitch até as 12h. Commit na `main` só em `docs/PITCH.md`
-(nenhum outro mexe nele); avise o A, que faz `git pull` antes do próximo push.
+**Commits do C:** o histórico precisa mostrar o trabalho dos três. O C usa o **notebook 1 por 2 minutos**: põe o
+texto em `docs/PITCH.md` e commita com a própria identidade **só naquele commit** (o `git config` do notebook continua
+o do A):
+
+```powershell
+git add docs/PITCH.md
+git -c user.name="<nome do C>" -c user.email="<e-mail do GitHub do C>" commit -m "docs: rascunho do pitch" -- docs/PITCH.md
+```
+
+O `-- docs/PITCH.md` faz o commit levar só o arquivo do C, mesmo que o A tenha outra coisa em `git add`. O A envia
+esse commit junto com o próximo push dele. Pelo menos um commit do C: o rascunho do pitch até as 12h. Assim o commit
+nasce na história do A e não diverge do remoto (no teste de uso, um commit pelo site enquanto o A tinha commit local
+fez o `git pull --ff-only` falhar).
+
+**Alternativa**, só se o notebook 1 não puder parar: pelo **site do GitHub no celular** (abrir o repositório →
+`docs/PITCH.md` → editar → "Commit changes" com a conta dele), com mensagem `docs: ...`; avise o A, que faz
+`git pull` antes do próximo push.
 
 ## 4. Branches e a ordem de merge
 
@@ -241,9 +254,9 @@ repositório real só é usado no dia da final, depois da liberação confirmada
 - **Se a produção quebrar depois de um merge:** Instant Rollback na Vercel (volta ao deploy anterior, que é o de
   antes do merge) e, em seguida, um pull request de `git revert`. Nunca push direto na `main`.
 - **Lista do C, a mais:** às 10h, **antes de qualquer merge**, os prints do "antes" no celular (a produção ainda é o
-  Teto da fase 1: as telas que vão mudar). O C commita o pitch pelo site do GitHub **na branch do A** (seletor de
-  branch → `docs/final/PITCH.md` → editar → "Commit changes"), nunca na `main`; o A faz `git pull` antes do próximo
-  push.
+  Teto da fase 1: as telas que vão mudar). O C commita o pitch no notebook 1, **na branch do A**, do mesmo jeito
+  (`docs/final/PITCH.md`, com `git -c user.name=... -c user.email=...`), nunca na `main`. Alternativa: pelo site do
+  GitHub, com o seletor de branch na branch do A; aí o A faz `git pull` antes do próximo push.
 - **Gatilhos, a mais:**
 
   | Horário | Se... | Então... |

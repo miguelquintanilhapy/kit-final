@@ -225,8 +225,8 @@ gh repo create <nome> --private --source=. --remote=origin --push
   `git config user.name "Nome da Pessoa"` e `git config user.email "email-da-conta@exemplo.com"` (só neste
   repositório).
 - O primeiro commit sai agora, **no dia da final**: `git log -1 --format=%cd` mostra a data.
-- **Acesso do B e do C:** convide os dois como colaboradores (o B faz push da branch dele; o C commita o pitch pelo
-  site do GitHub no celular). Um comando por pessoa, com o usuário do GitHub dela:
+- **Acesso do B e do C:** convide os dois como colaboradores (o B faz push da branch dele; o C commita o pitch no
+  notebook 1 com a identidade dele e, como alternativa, pelo site do GitHub no celular). Um comando por pessoa, com o usuário do GitHub dela:
 
   ```powershell
   gh api -X PUT repos/<conta>/<nome>/collaborators/<usuario-do-github> -f permission=push

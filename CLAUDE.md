@@ -141,7 +141,9 @@ qualquer ensaio, o modo Teto roda numa **cópia local** em pasta temporária, se
 ## Commits
 
 - Cada pessoa commita com **o próprio nome e e-mail** (`git config user.name` / `user.email` em cada notebook; o C,
-  sem notebook, commita o pitch pelo site do GitHub no celular, ver `/plano`). O histórico tem que mostrar o
+  sem notebook, usa o notebook 1 por 2 minutos e commita com a própria identidade só naquele commit,
+  `git -c user.name="<nome do C>" -c user.email="<e-mail do GitHub do C>" commit -m "docs: ..."`; o site do GitHub no
+  celular fica como alternativa, ver `/plano`). O histórico tem que mostrar o
   trabalho de **todos os integrantes**.
 - Mensagens `feat:`, `fix:`, `docs:`, `test:`, `chore:`, em português, dizendo o porquê.
 - **Nada de co-autoria falsa** nem commit no nome de outra pessoa.
