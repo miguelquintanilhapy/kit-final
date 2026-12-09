@@ -75,8 +75,10 @@ De novo **nos dois notebooks**:
 **Celular do C** (_(nome)_):
 
 - [ ] Carregador portátil cheio e cabo.
-- [ ] GitHub logado no navegador, com a verificação em duas etapas; testado editar um arquivo e commitar pelo site
-  (num repositório de teste).
+- [ ] O nome e o **e-mail da conta do GitHub do C** anotados no notebook 1 (o commit dele sai lá, com
+  `git -c user.name=... -c user.email=...`; ver `/plano`, "Commits do C").
+- [ ] Alternativa: GitHub logado no navegador do celular, com a verificação em duas etapas; testado editar um arquivo
+  e commitar pelo site (num repositório de teste).
 - [ ] Google Docs e Google Slides instalados e logados.
 - [ ] Gravação de tela testada, com o microfone, se o vídeo for narrado; espaço livre para o vídeo.
 - [ ] Dados móveis ativos (para testar o app fora do Wi-Fi do evento).
@@ -159,7 +161,7 @@ Pessoas:
 - [ ] Vídeo de reserva gravado, salvo no notebook e num link.
 - [ ] `git status` limpo, último commit na `main`, nenhuma chave no repositório.
 - [ ] Commits dos três integrantes no histórico, cada um com o próprio nome (`git shortlog -sne`): o A e o B pelos
-  notebooks, o C pelo site do GitHub.
+  notebooks, o C no notebook 1 com a identidade dele (ou pelo site do GitHub).
 - [ ] A branch do B juntada na `main` (nada do B ficou só na branch).
 - [ ] Repositório com a visibilidade que a entrega pede.
 - [ ] Entrega enviada no formato do regulamento, **com confirmação** (print da tela de envio).
