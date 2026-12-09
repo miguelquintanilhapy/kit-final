@@ -7,7 +7,9 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 Você constrói a interface do projeto do dia de um hackathon (4 horas). Responda e escreva textos de tela em
 **português do Brasil**. A referência de qualidade é o Teto: leia `../teto/docs/INTERFACE.md` e, quando precisar de
 um padrão concreto, os componentes em `../teto/src/components` e o `../teto/src/app/globals.css`. **Leia para seguir o
-padrão; escreva o código novo.** Nunca altere nada no `../teto`.
+padrão; escreva o código novo.** Nunca altere nada no `../teto`, exceto no **modo Teto** (a final pediu para
+evoluir o Teto e o `/montar` preparou a branch): aí a tela nova segue o `../teto/docs/INTERFACE.md` e reaproveita os
+componentes e tokens que o Teto já tem, sem mudar a aparência das telas que já existem.
 
 Antes de usar uma API do Next.js, leia o guia em `node_modules/next/dist/docs/` (Next 16, com `cacheComponents`:
 leitura dinâmica dentro de `<Suspense>`, `params` e `searchParams` são Promises, `error.tsx` usa `retry()`).
@@ -43,11 +45,13 @@ leitura dinâmica dentro de `<Suspense>`, `params` e `searchParams` são Promise
   `src/lib/x.ts` com `src/lib/x.test.ts`. Regra de negócio vem do `src/core` pronta; o componente só mostra.
 - **Formulários:** o Next guarda a tela anterior escondida com o estado; um fluxo de envio deve reiniciar ao sair
   (padrão `SendFlow` do Teto).
-- Ícones: uma biblioteca só (o Teto usa `@phosphor-icons/react`); pergunte ao papel 1 antes de instalar algo.
+- Ícones: uma biblioteca só (o Teto usa `@phosphor-icons/react`); peça ao A, que é quem instala pacotes (o `package-lock.json` é o que mais dá
+  conflito entre os dois notebooks).
 
 ## Pronto quando
 
 - `npm run check` verde (lint, tipos e os testes de `src/lib`).
-- `grep -rnE "#[0-9a-fA-F]{3,8}\b|rgb\(" src --include=*.tsx` não acha nada.
+- `git grep -nE '#[0-9a-fA-F]{3,8}[^0-9a-zA-Z]|rgba?\(' -- 'src/*.tsx'` não acha nada (cor solta, inclusive
+  `bg-[#...]` do Tailwind).
 - Você abriu a tela no navegador (ou pediu a captura) em **375 px e 1440 px, temas claro e escuro**, e descreveu o
   que viu em cada um. Sem isso, diga "não verificado no navegador" em vez de "pronto".

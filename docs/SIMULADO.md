@@ -1,13 +1,17 @@
 # Simulado de quinta (10/12, das 10h às 14h)
 
 O kit nunca foi testado de ponta a ponta. O simulado é o único ensaio: o objetivo não é fazer um projeto bom, é
-**achar o que falha no kit** enquanto ainda dá para consertar. Mesmo notebook, mesmas contas e mesmos papéis de
-sábado.
+**achar o que falha no kit** enquanto ainda dá para consertar. Mesmos dois notebooks (os **Windows** de
+sábado), o mesmo celular do C, mesmas contas e mesmos papéis (A, B e C).
+
+**Os comandos em PowerShell do kit não foram executados num Windows** (foram escritos e conferidos à mão; os
+critérios de pronto com `git grep` foram testados no Linux). O simulado é onde eles são testados de verdade: anote
+cada comando que falhar e a forma que funcionou.
 
 ## Antes do ensaio: calibrar o `/desafio` (quarta à noite ou quinta cedo, ~40 min)
 
 Rode o `/desafio` com **2 ou 3 desafios antigos** cujos vencedores são conhecidos, um por vez, numa sessão nova do
-Claude Code no `kit-final` (apague o `notas/` entre um e outro). Para cada um:
+Claude Code no `kit-final` (entre um e outro, `Remove-Item notas -Recurse -Force`). Para cada um:
 
 1. As 3 finalistas **parecem vencedoras**? Compare com os projetos que ganharam de verdade: a finalista teria
    concorrido com eles? Estaria entre as óbvias que muitas equipes fariam?
@@ -39,7 +43,7 @@ Reserva, mais perto da nossa trilha (finanças): **Hackathon Web3: Tokenização
 Banco Central, 2023)**, com edital público e vencedores divulgados:
 <https://bibliotecadigital.enap.gov.br/bitstream/1/7818/2/Edital-hackathonSTN.pdf>.
 
-Para o ensaio completo, use um desafio **que ninguém do time leu antes** (o papel 3 escolhe e só revela às 9h20).
+Para o ensaio completo, use um desafio **que ninguém do time leu antes** (o C escolhe e só revela às 9h20).
 
 ## O ensaio completo (quinta, das 10h às 14h)
 
@@ -51,20 +55,32 @@ seguir a tabela. Regras:
 - O `/montar` vai avisar que não é 12/12: use o nome `simulado-<nome>`. Depois do ensaio, **apague o repositório e o
   projeto na Vercel** (ou deixe privado e arquivado), para não confundir com o de sábado.
 - Mesmas regras de sábado: dados fictícios, nenhuma chave em commit, commits com o nome de cada pessoa.
-- **Pitch no final** (14h): 5 minutos cronometrados, na frente de alguém de fora do time se possível (familiar,
-  colega), que depois diz a manchete com as próprias palavras.
+- **Às 14h, como no sábado:** dois ensaios do pitch até as 15h e o pitch às 15h, 5 minutos cronometrados, na frente de
+  alguém de fora do time se possível (familiar, colega), que depois diz a manchete com as próprias palavras. Ensaiem
+  as duas versões (com e sem slides).
+- **Modo Teto, numa cópia:** no notebook 1, ensaie a parte T inteira da `docs/MONTAGEM.md` no **modo ensaio**: o
+  `/montar` vê que não é 12/12 e clona o Teto numa pasta temporária, sem remoto; T1 a T6 rodam lá (tag e commit só
+  locais, sem push nem pull request). Meça o tempo. Confira também a trava: o `/montar` **não** pergunta a
+  liberação nem toca no `..\teto` real. No fim, apague a cópia e confira `git -C ..\teto status --short` e
+  `git -C ..\teto tag -l 'final*'`, os dois vazios.
+- **Avaliação técnica às 14h:** alguém de fora (ou o subagente `jurado-cetico` em modo triagem) olha o repositório
+  como a primeira peneira: funciona ponta a ponta? código organizado? testes? README técnico?
 
 ## O que anotar durante o ensaio
 
-Uma pessoa (o papel 3, entre as tarefas) anota, com o horário:
+O C (entre as tarefas, no celular) anota, com o horário:
 
 | O quê | Exemplo |
 |---|---|
 | Tempo real de cada fase × o planejado | `/desafio` levou 38 min (planejado 25) |
+| **Comandos do Windows** que falharam e a forma que funcionou | `Add-Content` juntou na mesma linha do `.gitignore` |
+| Qual shell o Claude Code usa para executar comandos (PowerShell ou Git Bash) | Git Bash: os `Copy-Item` da receita viraram `cp` |
 | Onde o Claude travou, enrolou ou errou | Etapa 7 da MONTAGEM: `vercel link` pediu confirmação interativa |
 | Onde um comando **não parou** quando devia | `/desafio` já recomendou uma ideia |
 | Etapas da receita que falharam, e a saída que funcionou | `npm i` falhou por versão do Node |
-| Conflitos de git e de pasta entre papéis | Papel 2 mexeu em `package.json` |
+| Conflitos de git entre os dois notebooks | O B mexeu em `package.json` e o merge do A conflitou |
+| O B clonou e rodou `npm ci` em quanto tempo? O convite do repositório chegou? | Convite aceito às 10h40; `npm ci` em 6 min |
+| Tarefas do C que acabaram dependendo de computador | Commitar o pitch pelo site do GitHub não funcionou no celular |
 | Gatilhos de plano B que dispararam, e se a saída prevista serviu | 12h: IA fora, modo demo salvou |
 | Cotas de IA: quantas leituras e quando acabou | OpenRouter 429 às 12h10 |
 | O que o jurado cético disse, e se ele estava certo | "Por que não uma planilha" pegou de verdade |
@@ -80,12 +96,13 @@ Uma pessoa (o papel 3, entre as tarefas) anota, com o horário:
    - divisão do tempo e gatilhos → `.claude/commands/plano.md` e o `CLAUDE.md`;
    - pitch → `.claude/commands/pitch.md` e `docs/modelos/roteiro-pitch.md`;
    - logística → `docs/CHECKLIST-DIA.md`.
-3. Commit no `kit-final` com o nome de quem fez a mudança (`fix: ajuste do simulado: ...`), push, e `git pull` no
-   notebook de sábado.
+3. Commit no `kit-final` com o nome de quem fez a mudança (`fix: ajuste do simulado: ...`), push, e `git pull` nos
+   dois notebooks de sábado.
 4. Registre abaixo.
 
 ## Registro dos ensaios
 
 | Data | Desafio usado | Falha encontrada | Mudança no kit |
 |---|---|---|---|
+| 08/12 (teste do `/desafio` pelo Claude, sem o time) | Hackathon Web3 do Tesouro (2023), Desafio 1 | Tecnologia obrigatória não prevista; ideia não avaliada pelo jurado podia virar finalista | Dois ajustes no `desafio.md` (ver `docs/TESTE-DESAFIO.md`) |
 | | | | |

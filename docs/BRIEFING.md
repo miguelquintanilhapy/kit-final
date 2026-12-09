@@ -5,7 +5,8 @@ lê isto primeiro. Ele explica o **porquê** de cada regra.
 
 ## 1. A final
 
-- **Quando e onde:** sábado, 12/12/2026, na FMUSP (Av. Dr. Arnaldo, 455, metrô Clínicas). Chegar antes das 8h30.
+- **Quando e onde:** sábado, 12/12/2026, na FMUSP (Av. Dr. Arnaldo, 455, metrô Clínicas). Atividades a partir das 8h;
+  chegar antes das 8h30.
 - **Programação:**
 
   | Horário | O quê |
@@ -23,7 +24,7 @@ lê isto primeiro. Ele explica o **porquê** de cada regra.
 - **Projeto da fase 1:** o Teto, um app que mostra ao MEI quanto falta para o limite anual de faturamento.
   O repositório fica bloqueado até a final: **não altere o `../teto`**, só leia.
 
-## 2. Ainda não confirmado (ler o regulamento antes de sábado)
+## 2. Ainda não confirmado (ler o regulamento antes de sábado; estado atual na seção 11)
 
 - Se a fase presencial permite usar IA. A fase 1 incentivava o uso.
 - Se é permitido levar material preparado, como este kit, com instruções e receita, mas sem código de app.
@@ -102,10 +103,15 @@ circular. O que é robusto: gerar muitas, filtrar com rigor e evitar o óbvio.
    - teste da avó: a dor se entende em uma frase;
    - demo de 30 s com algo mudando na tela;
    - fluxo principal cabe em 2 h;
-   - não depende de dado real, parceria ou API que não controlamos;
+   - demonstrável em 4 h: parceria, regulação, API ou tecnologia que não controlamos **não elimina** se dá para
+     simular na demo com honestidade; só sai o que não dá para demonstrar (ajuste de 09/12, depois do teste do
+     `/desafio`);
    - responde ao enunciado, não a um problema vizinho.
-5. **Nota de 1 a 5:** dor 25%, encaixe no desafio e no patrocinador 20%, familiar + criativo 20%,
-   originalidade 15%, viabilidade em 4 h 10%, negócio depois do evento 10%.
+5. **Nota de 1 a 5:** dor 25%, encaixe com a dor do usuário 10%, encaixe com o objetivo estratégico do
+   patrocinador 10%, familiar + criativo 20%, originalidade 15%, viabilidade em 4 h 10%, negócio depois do evento
+   10%. Pelo menos uma das 3 finalistas ataca diretamente o objetivo do patrocinador (ajuste de 09/12: no teste com
+   o desafio do Tesouro, o 1º lugar real atacou o objetivo do patrocinador, e o nosso processo tinha eliminado esse
+   tipo de ideia).
 6. **Jurado cético** (subagente independente, sem saber a preferência) ataca as 5 melhores: "por que não uma
    planilha?", "quem paga?", "quantas equipes vão fazer igual?".
 7. **Teste da manchete:** primeira frase do pitch e roteiro da demo de 30 s para cada finalista.
@@ -132,7 +138,7 @@ São ~65 projetos olhados em poucos minutos cada. Em 30 segundos quem abrir prec
 | Cota de IA acaba no meio do dia | Cadeia com fallback, chave paga de reserva, modo demo sem IA |
 | Papéis indefinidos | Papéis fixos: código, visual, pitch e vídeo, contato com mentores |
 | Sem plano B | Gatilhos de horário: se X não funcionar até tal hora, corta Y |
-| Conflito de git com 3 pessoas | Worktrees e pastas por pessoa |
+| Conflito de git com 3 pessoas | Pastas por pessoa; o B numa branch própria no notebook 2; só o A junta na `main` (atualizado em 09/12) |
 | Perguntas do júri | `/pitch` prepara: modelo de negócio, concorrentes, "e se a IA errar?", mercado |
 | Jurados e patrocinador | Pesquisa às 9h20, dentro do `/desafio` |
 | Dados fictícios fracos | A receita gera dados realistas |
@@ -167,3 +173,60 @@ São ~65 projetos olhados em poucos minutos cada. Em 30 segundos quem abrir prec
 - **Quinta (10/12):** simulado completo, das 10h às 14h, com um desafio antigo, cronômetro e pitch. Ajustar o kit.
 - **Sexta:** só ajustes e descanso.
 - **Sábado:** seguir a programação da seção 1, com o código congelado às 13h30.
+
+## 11. Atualizações de 08/12 (e-mail oficial e página da final)
+
+**O que se sabe**
+
+- Equipe **Claude's Plan**: Miguel, Guilherme e Mateus (3 pessoas; não haverá 4ª). Os papéis são preenchidos depois.
+- A final é um **"desafio de programação"**. Os times que mais se destacarem apresentam o pitch no palco: a primeira
+  peneira (até 14h) provavelmente avalia **o que foi construído**. Consequência no kit: até as 14h pesa mais a
+  **execução técnica visível** (funciona ponta a ponta, código organizado, testes, README técnico claro), sem gastar a
+  manhã em arquitetura; o pitch decide depois. A régua do jurado no modo triagem dá 35% à execução técnica, e os
+  ensaios do pitch passaram para 14h–15h, depois da entrega.
+- **"Até 10 projetos elegíveis por trilha"** (~60–70 times). Não está claro se o desafio é único ou por trilha. O
+  `/desafio` trata os dois casos; se for por trilha, prioriza **Pagamentos & finanças** (a nossa).
+- O **Google apoia o evento**: Gemini primeiro na cadeia; no pitch, citar tecnologia Google só quando for verdade.
+- Jurados e patrocinadores ainda não foram divulgados. Não conhecemos enunciados de finais anteriores.
+- A fase 1 incentivava o uso de IA. O projeto da fase 1 continua bloqueado para edições até a final.
+- **Atualização de 09/12: modo Teto.** "O projeto enviado permanece bloqueado para edições até a final" sugere que
+  ele pode ser liberado lá, e a final pode pedir para **evoluir o Teto** em vez de criar um projeto. O kit cobre os
+  dois casos: o `/desafio` pergunta primeiro; no modo Teto, as ideias são funcionalidades para o Teto (com a porta
+  "não quebra o que já funciona"), o `/montar` cria uma branch no `../teto` (parte T da MONTAGEM) e a regra
+  principal passa a ser o `../teto/AGENTS.md`. Em 09/12, o repositório do Teto não estava arquivado e aceitava push:
+  o bloqueio é regra do evento, e nada deve ser escrito nele antes da final. **Trava (09/12):** a parte T só toca
+  no repositório real em 12/12 e depois de o time responder "sim" à pergunta da liberação (etapa T0); no simulado e
+  em qualquer ensaio, ela roda numa cópia local em pasta temporária, sem remoto e sem push ("Modo ensaio").
+- **Atualização de 09/12: modo especificação.** O desafio pode ser um enunciado técnico fechado (especificação, API
+  a implementar, integração com a API do patrocinador, avaliação por testes automáticos). Aí gerar 40 ideias é
+  desperdício e risco: o `/desafio` pergunta o tipo do enunciado e, se for especificação, entrega requisitos
+  numerados com critério de aceite, ambiguidades para perguntar aos organizadores logo cedo, um plano de testes por
+  requisito (escritos antes do código) e, só depois, até 3 diferenciais com a porta "não arrisca requisito". O
+  `/plano` mantém `docs/REQUISITOS.md` como quadro do dia, e o `/triagem` põe no README a tabela requisito → como foi
+  atendido → teste. Combina com o modo Teto.
+- **Notebook do dia: Windows.** Os comandos do kit estão em PowerShell 7.
+- **Atualização de 09/12: 2 notebooks**, ambos Windows, com o Claude e o `kit-final` clonado. O **A** (notebook 1)
+  roda `/desafio`, `/montar` e `/plano` uma vez só, faz o fluxo principal, a regra de negócio, os testes, o deploy,
+  os merges e o `/triagem`. O **B** (notebook 2) clona o repositório do projeto e trabalha numa branch própria
+  (interface, dados fictícios, momento de impacto, `/checar-demo`). O **C** (só celular) pesquisa jurados e
+  patrocinador, conversa com mentores, escreve o pitch desde as 10h, testa o app no celular, grava o vídeo de reserva
+  e apresenta. Branches no lugar de worktrees.
+- **Contas:** Vercel no plano Hobby (o rollback rápido volta só para o deploy anterior), Supabase, IA Gemini →
+  OpenRouter com modelos `:free` (a cota acaba no meio do dia; o Gemini às vezes responde 503). Chave paga de reserva
+  ainda em decisão: a receita está pronta para recebê-la, com limite de gasto. Chaves nunca passam por chat.
+- **Pitch:** 5 minutos; ainda não se sabe se pode usar slides, se podem ser dois apresentadores, nem o tempo de
+  perguntas. O `/pitch` prepara versões com e sem slides.
+
+**Feedback da fase 1:** não recebemos nota nem comentários. Hipótese do time: pesaram o **recorte claro** do problema
+(o limite do MEI), o **vídeo** de apresentação e o **app funcionando no ar**. O kit reforça os três: recorte no
+`/desafio`, vídeo de reserva às 13h30 e link público desde as 10h15.
+
+**Perguntas enviadas à organização (aguardando resposta)**
+
+| Pergunta | Resposta | Onde muda o kit |
+|---|---|---|
+| Pode usar IA na final? | | Tudo; se não puder, o kit vira só checklist e receita |
+| Pode levar material preparado (este kit)? | | Tudo |
+| O desafio é único ou por trilha? | | `/desafio`, etapa 1 |
+| Formato da entrega (repositório público? vídeo? duração? slides?) | | `/triagem`, `/montar` (visibilidade), checklist |
+| Critérios de avaliação | | Pesos (ver `CLAUDE.md`, "Onde ficam os pesos") |

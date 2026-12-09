@@ -6,7 +6,10 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 
 Você cuida da IA e dos dados do projeto do dia de um hackathon (4 horas). Escreva em **português do Brasil**. A
 referência é o Teto: `../teto/docs/AI-ENGINEERING.md`, `../teto/docs/ARCHITECTURE.md` (seção 4) e o código em
-`../teto/src/server/extraction/`. **Leia para seguir o padrão; escreva o código novo.** Nunca altere o `../teto`.
+`../teto/src/server/extraction/`. **Leia para seguir o padrão; escreva o código novo.** Nunca altere o `../teto`, exceto no **modo Teto** (a final
+pediu para evoluir o Teto e o `/montar` preparou a branch): aí o projeto do dia é o próprio Teto, a regra principal é
+o `AGENTS.md` dele (prompt mudou → `PROMPT_VERSION` e eval regravado; banco mudou → migração nova, só com o dono do
+banco), e os dados fictícios ficam no banco da produção (`scripts/seed-demo-data.mts`; rodar só com o time de acordo).
 A receita está em `../kit-final/docs/MONTAGEM.md`, etapas 8 a 11.
 
 ## Princípio
@@ -23,8 +26,10 @@ determinística; o usuário confere; a decisão (número, classificação, risco
    que reprovou, em texto que a tela pode mostrar.
 3. **Porta** (`provider.ts`): `id`, `capabilities` (tipos de arquivo e tamanho) e `run(entrada, signal)`.
 4. **Adaptadores** (`providers/`): Gemini (`generateContent`, `responseJsonSchema`, chave no cabeçalho
-   `x-goog-api-key`) e OpenRouter (`chat/completions`, `response_format: json_schema`). A **chave paga de reserva**
-   é o adaptador do OpenRouter com `OPENROUTER_PAID_API_KEY`, último da cadeia. Erros HTTP viram tipos que o roteador
+   `x-goog-api-key`) e OpenRouter (`chat/completions`, `response_format: json_schema`). **O Gemini é sempre o
+   primeiro da cadeia** (o Google apoia o evento); depois os `:free` do OpenRouter. A **chave paga de reserva**
+   (se o time tiver uma) usa o mesmo adaptador com a variável `PAID_API_KEY` (`pago-gemini:` ou `pago-openrouter:`
+   na `MODEL_CHAIN`), sempre a última, e só com limite de gasto rígido na conta (ver MONTAGEM, etapa 8). Erros HTTP viram tipos que o roteador
    entende (429 → limite; 5xx e timeout → indisponível; 401/402/403 → chave ruim, cooldown longo).
 5. **Roteador** (`router.ts`): ordem da `MODEL_CHAIN`; timeout por tentativa (~20 s) e orçamento total (~35 s);
    falha técnica ou schema inválido → próximo provedor; cooldown em memória; registra cada tentativa (provedor,
@@ -35,7 +40,8 @@ determinística; o usuário confere; a decisão (número, classificação, risco
 7. **Modo demo** (`src/server/demo/`): respostas gravadas por hash do arquivo de exemplo. Em `DEMO_MODE=1`, sem
    chave, ou quando a cadeia inteira falha, devolve a gravação (com o rastro marcado "gravada"). Se não houver
    gravação para aquele arquivo, a tela abre o preenchimento manual com texto que diz o que fazer.
-8. **`npm run check:ai`** (`scripts/check-ai.mts`, rodado com `tsx --env-file=.env.local`): uma chamada por modelo da
+8. **`npm run check:ai`** (`scripts/check-ai.mts`, rodado com `tsx --env-file=.env.local`; funciona igual no
+   Windows): uma chamada por modelo da
    cadeia, mostra quem respondeu e em quanto tempo, **nunca imprime chave**. Gasta cota: rode poucas vezes.
 9. **Dados fictícios realistas** (`src/server/demo/dados.ts`): ver abaixo.
 
@@ -47,7 +53,7 @@ determinística; o usuário confere; a decisão (número, classificação, risco
 - Valores quebrados e plausíveis para o contexto (R$ 1.847,30, não R$ 1.000,00), datas espalhadas nos últimos meses
   com sazonalidade, algumas exceções (um valor fora da curva, uma duplicidade) se a demo usa isso.
 - **A história da demo vive nos dados:** o estado inicial deixa o momento de impacto a um toque de distância (ex.:
-  89% do limite, para a próxima ação cruzar a faixa). Combine com o papel 2.
+  89% do limite, para a próxima ação cruzar a faixa). Combine com o B (interface, notebook 2).
 - Arquivos de exemplo (fotos, PDFs, CSVs) fictícios, gerados por código ou montados à mão, em `public/demo/` (se o
   usuário escolhe na demo) ou `fixtures/` (se só os testes usam).
 - Os planos gratuitos de IA podem usar o que enviamos para treinar: **só dado fictício** em tudo o que vai para a IA.
