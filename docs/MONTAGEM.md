@@ -214,7 +214,7 @@ mostra os dados fictícios e o selo. (Pare o servidor com Ctrl+C.)
 ```powershell
 git init -b main
 git config user.name    # tem que ser o nome de quem do time está commitando
-git config user.email   # o e-mail da conta do GitHub dessa pessoa
+git config user.email   # o e-mail noreply do GitHub dessa pessoa
 git add -A
 git status              # conferir: nenhum .env.local, nenhum node_modules
 git commit -m "chore: base do projeto (Next.js, testes, tokens e modo demo)"
@@ -222,7 +222,7 @@ gh repo create <nome> --private --source=. --remote=origin --push
 ```
 
 - Se `git config user.name` vier vazio ou com o nome de outra pessoa:
-  `git config user.name "Nome da Pessoa"` e `git config user.email "email-da-conta@exemplo.com"` (só neste
+  `git config user.name "Nome da Pessoa"` e `git config user.email "<id>+<usuario>@users.noreply.github.com"` (só neste
   repositório).
 - O primeiro commit sai agora, **no dia da final**: `git log -1 --format=%cd` mostra a data.
 - **Acesso do B e do C:** convide os dois como colaboradores (o B faz push da branch dele; o C commita o pitch no
@@ -563,12 +563,12 @@ gh pr create --draft --base main --title "Final: <assunto>" --body "Funcionalida
 
 ### Modo ensaio: a parte T numa cópia local (simulado e qualquer dia que não seja 12/12)
 
-No simulado e em qualquer ensaio, a parte T roda numa **cópia descartável** do Teto, numa pasta temporária, **sem
+No simulado e em qualquer ensaio, a parte T roda numa **cópia descartável** do Teto, ao lado do kit, **sem
 remoto** (não há para onde fazer push). O repositório real `..\teto` só é lido (é a origem da cópia).
 
 ```powershell
-$ensaio = Join-Path $env:TEMP "teto-ensaio-$(Get-Date -Format MMdd-HHmm)"
-git clone --no-hardlinks ..\teto $ensaio
+$ensaio = Join-Path (Resolve-Path ..) "teto-ensaio-$(Get-Date -Format MMdd-HHmm)"
+git clone --no-hardlinks --branch main ..\teto $ensaio
 Copy-Item ..\teto\.env.local $ensaio
 Set-Location $ensaio
 git remote remove origin
@@ -576,7 +576,7 @@ git remote -v
 ```
 
 **Pronto quando:** `git remote -v` não mostra nada (sem remoto, nenhum push sai daqui) e `(Get-Location).Path`
-mostra a pasta temporária, não o `..\teto`. Um push por engano responde `fatal: 'origin' does not appear to be a git
+mostra a pasta `teto-ensaio-...`, ao lado do kit (assim o `..\kit-final` das etapas continua valendo), não o `..\teto`. Um push por engano responde `fatal: 'origin' does not appear to be a git
 repository`: é a trava funcionando (conferido em 09/12 no Linux: a cópia leva menos de 1 s, sem contar o `npm ci`).
 
 Depois, as etapas T1 a T6, com estas diferenças:
@@ -593,8 +593,8 @@ Depois, as etapas T1 a T6, com estas diferenças:
 O `/plano`, o `/triagem` e o resto do ensaio rodam **dentro da cópia**. Os comandos do modo Teto conferem o remoto
 antes de qualquer push: sem `origin`, é ensaio, e o push, o pull request e o merge viram só o comando escrito.
 
-No fim do ensaio, com o time de acordo, apague a cópia (`Remove-Item -Recurse -Force $ensaio`, ou a pasta pelo
-caminho anotado) e confira que o `..\teto` ficou intocado: `git -C ..\teto status --short` vazio e
+No fim do ensaio, com o time de acordo, **o time** apaga a cópia à mão, no terminal (o Claude está proibido de apagar
+pastas: `Remove-Item -Recurse -Force $ensaio`, ou a pasta pelo caminho anotado) e confira que o `..\teto` ficou intocado: `git -C ..\teto status --short` vazio e
 `git -C ..\teto tag -l 'final*'` vazio.
 
 ## Armadilhas do Next.js 16 (conferidas na documentação do 16.5)

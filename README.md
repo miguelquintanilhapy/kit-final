@@ -60,7 +60,7 @@ critério de aceite, lista as ambiguidades para perguntar cedo, planeja um teste
 código) e só então propõe um diferencial que não arrisca requisito. O README entregue mostra a tabela requisito →
 como foi atendido → teste.
 
-**No dia: 3 pessoas, 2 notebooks.** O **A** (notebook 1) roda `/desafio`, `/montar` e `/plano`, faz o fluxo
+**No dia: 3 pessoas, 2 notebooks.** O **A** (notebook 1) roda `/desafio`, `/montar` e `/plano` (pelo `/iniciar`), faz o fluxo
 principal, os testes, o deploy, os merges e o `/triagem`. O **B** (notebook 2) clona o repositório do projeto e faz a
 interface, os dados fictícios e o momento de impacto numa branch própria. O **C** (só celular) pesquisa, conversa com
 mentores, escreve o pitch, testa o app no celular, grava o vídeo de reserva e apresenta. Detalhes no `CLAUDE.md`.
@@ -86,7 +86,8 @@ computador específico. Faça na véspera, com calma.
    winget install --id Git.Git -e
    ```
 
-   Feche e abra o terminal. Configure com o **seu** nome e o e-mail da **sua** conta do GitHub, e libere caminhos
+   Feche e abra o terminal. Configure com o **seu** nome e o e-mail **noreply** da **sua** conta do GitHub (github.com → Settings →
+   Emails; o e-mail pessoal não fica público no histórico), e libere caminhos
    longos (o `node_modules` passa de 260 caracteres):
 
    ```powershell
@@ -94,7 +95,7 @@ computador específico. Faça na véspera, com calma.
    ```
 
    ```powershell
-   git config --global user.email "email-da-sua-conta-do-github@exemplo.com"
+   git config --global user.email "<id>+<seu-usuario>@users.noreply.github.com"
    ```
 
    ```powershell

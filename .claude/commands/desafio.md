@@ -272,7 +272,7 @@ Termine com:
    como), o que é simulado, maior força, maior risco.
 2. Um **critério de desempate** pronto, por exemplo: "em qual delas quem vai apresentar acredita mais?" ou "qual
    demo de 30 s o time consegue contar sem olhar a tela?".
-3. A frase: **"Escolham a ideia. Depois, rodem `/montar` no kit."** (No modo Teto, o `/montar` não cria projeto:
+3. A frase: **"Escolham a ideia. Depois, rodem `/montar` no kit"** (no dia, pelo `/iniciar`). (No modo Teto, o `/montar` não cria projeto:
    ele prepara uma branch no `../teto`.)
 
 **Pare aqui e espere a escolha do time.** Não recomende uma ideia como "a certa", não comece a montar, não escreva
