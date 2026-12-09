@@ -36,6 +36,7 @@ docs/
   SIMULADO.md             o ensaio de quinta e como ajustar o kit depois
   TETO-CRESCIMENTO.md     modo Teto: onde o Teto pode crescer (só ideias, sem código)
   TESTE-DESAFIO.md        o teste do /desafio com um desafio antigo de finanças
+  TESTE-USO.md            o teste de uso do kit em 8 cenários (09/12) e o que fica para o Windows
   modelos/
     README-projeto.md     modelo de README de entrega (triagem)
     roteiro-pitch.md      modelo do roteiro de pitch

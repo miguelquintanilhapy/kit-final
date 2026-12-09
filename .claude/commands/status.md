@@ -15,7 +15,8 @@ só atualiza a cópia local do remoto.
    - **No notebook 1:** leia `docs/final/ESTADO.md`, `docs/ESTADO.md` ou `notas/ESTADO.md` (o que existir).
    - **Nenhum encontrado:** o projeto ainda não existe e o estado está só no notebook 1 (`notas/`, fora do git).
      Diga isso e "pergunte ao A em que fase ele está".
-2. **A hora:** `Get-Date -Format HH:mm` (`date +%H:%M` no Git Bash), menos a diferença do relógio que está no estado.
+2. **A hora do dia:** `(Get-Date).AddMinutes(-N).ToString('HH:mm')` (Git Bash: `date -d "-N min" +%H:%M`), com N = a
+   diferença do relógio em minutos que está no estado (0 no modo real). Escreva essa hora, nunca a do relógio.
 3. **Responda em 5 linhas, nada mais:**
    1. `HH:MM | fase`
    2. Onde estamos (o que já está pronto: repositório, deploy, fluxo).
