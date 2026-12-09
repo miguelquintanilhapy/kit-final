@@ -14,7 +14,7 @@ já existe. Nenhuma mudança que arrisque quebrar o fluxo da demo.
 
 ## 1. Execução técnica visível (primeiro, porque pesa mais)
 
-Rode e mostre a saída de cada item; o que falhar vira tarefa curta, com dono (código: papel 1; telas: papel 2).
+Rode e mostre a saída de cada item; o que falhar vira tarefa curta, com dono (código: A; telas: B).
 Os comandos funcionam no PowerShell 7 e no Git Bash. O `git grep` devolve nada (código 1) quando está tudo certo:
 
 - [ ] `npm run check` verde (lint, tipos, testes), sem aviso de lint.
@@ -78,7 +78,7 @@ console.
 
 ## 4. Roteiro do vídeo de ~1 min
 
-Escreva `docs/VIDEO.md` com o roteiro para gravar a tela (o papel 3 grava às 13h30; ele é também o vídeo de reserva
+Escreva `docs/VIDEO.md` com o roteiro para gravar a tela (o C grava às 13h30, no celular; ele é também o vídeo de reserva
 do pitch). Se a entrega pedir vídeo com outra duração, siga o regulamento.
 
 | Tempo | Tela | Fala (curta) |
@@ -88,10 +88,16 @@ do pitch). Se a entrega pedir vídeo com outra duração, siga o regulamento.
 | 40–55 s | Como funciona: o rastro da IA, os testes passando, a regra no núcleo | "A IA só propõe; o código decide" e a prova |
 | 55–60 s | O link e o nome | Fechamento |
 
-Instruções de gravação: resolução 1920×1080 ou 1280×720, zoom do navegador em 125–150% para leitura no telão,
-cursor visível, nenhuma aba, notificação ou favorito com dado pessoal na tela, dados fictícios, áudio limpo (ou
-legenda). Gravar duas vezes e ficar com a melhor. Guardar o arquivo no notebook **e** num link (Drive ou YouTube não
-listado), caso a entrega peça.
+Instruções de gravação (diga qual das duas usar, pela tela em que a demo fica melhor):
+
+- **No celular do C** (o app é mobile-first): gravação de tela nativa do celular, no link público, com "Não
+  perturbe" ligado e o microfone, se a fala for gravada junto.
+- **No notebook 1** (se a demo é melhor no computador): gravação de tela do Windows (`Win+Alt+R`, Xbox Game Bar),
+  1920×1080 ou 1280×720, zoom do navegador em 125–150%, cursor visível, com o C narrando ao lado.
+
+Nos dois casos: nenhuma aba, notificação ou favorito com dado pessoal na tela, dados fictícios, áudio limpo (ou
+legenda). Gravar duas vezes e ficar com a melhor. Guardar o arquivo no celular do C, no notebook 1 (para o palco)
+**e** num link (Drive ou YouTube não listado), caso a entrega peça.
 
 ## 5. Conferir com o jurado
 

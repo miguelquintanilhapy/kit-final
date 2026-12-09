@@ -39,7 +39,7 @@ pessoas.
 | <Pergunta provável do jurado X> | |
 | <Pergunta provável do jurado Y> | |
 
-Quem responde: produto e negócio → <quem fala>; técnica → <papel 1>. **Sem tempo de perguntas?** A resposta mais
+Quem responde: produto e negócio → <quem fala>; técnica → <A>. **Sem tempo de perguntas?** A resposta mais
 forte vira uma frase do "Como funciona".
 
 **Limitações (só se perguntarem):** <limitação> → "Escolhemos <o que fizemos> impecável em 4 horas; <limitação> é o

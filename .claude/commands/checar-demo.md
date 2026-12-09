@@ -9,6 +9,10 @@ Leia o roteiro da demo de 30 s em `docs/DECISAO.md` e o fluxo principal em `docs
 público** (`$ARGUMENTS` ou o anotado em `docs/DECISAO.md`); se ele ainda não tiver o último commit, confira também
 `npm run build && npm start` local.
 
+**Quem roda é o B, no notebook 2**, na branch dele atualizada com a `main` (`git fetch origin` e
+`git merge origin/main`); o notebook 1 fica livre para o `/triagem`. O C confere no celular dele a linha 1 da matriz
+abaixo (o celular de verdade pega o que a emulação não pega).
+
 **Não corrija nada durante a checagem.** Primeiro a lista completa; depois o time decide o que corrigir.
 
 ## Como navegar
@@ -37,7 +41,7 @@ Percorra o roteiro **inteiro** em cada combinação, tirando uma captura do mome
 - **IA fora do ar:** rode local em modo demo (PowerShell 7: `$env:DEMO_MODE = "1"`, depois
   `npm run build && npm start`, e no fim `Remove-Item Env:DEMO_MODE`) e confirme que a demo
   segue com as respostas gravadas ou cai no formulário manual com texto que diz o que fazer. Se o app tiver um jeito
-  de forçar isso no link público (variável na Vercel), **não mude a produção sem o papel 1 autorizar**.
+  de forçar isso no link público (variável na Vercel), **não mude a produção sem o A autorizar**.
 - A linha 6 simula o telão: texto legível de longe, nada cortado.
 
 ## O que procurar em cada tela

@@ -10,8 +10,11 @@ Base: seção 5 do `docs/BRIEFING.md`. **Meta de tempo: entregar as 3 finalistas
 
 ## Entrada
 
-- O enunciado vem em `$ARGUMENTS`. Se vier vazio, leia `notas/enunciado.md` (o papel 3 cola ali o texto ou a
-  transcrição da foto do slide). Se nenhum dos dois existir, **pare e peça o enunciado**.
+Rode **só no notebook 1 (A)**, uma vez: o notebook 2 recebe a decisão pelo repositório do projeto
+(`docs/DECISAO.md`).
+
+- O enunciado vem em `$ARGUMENTS`. Se vier vazio, leia `notas/enunciado.md` (o A cola ali o texto; se o
+  enunciado só existir num slide, o C fotografa e manda, e você transcreve a foto). Se nenhum dos dois existir, **pare e peça o enunciado**.
 - Pergunte, numa linha só, o que o time já souber: **o desafio é único para todos ou por trilha?**, nome do
   patrocinador, nomes dos jurados, régua de avaliação, formato da entrega. Se não responderem em 1 minuto, siga com o que tiver e marque "não informado".
 - Se a régua de avaliação vier junto, **recalibre o bloco PESOS abaixo antes da etapa 5** e diga como ficou.
@@ -30,7 +33,7 @@ Responda em tópicos curtos:
   - *Desafio único, mas avaliação ou vagas por trilha*: competimos dentro da trilha. Ideias com um ângulo de
     pagamentos e finanças ganham no encaixe com a dor do usuário (etapa 5), **sem forçar**: a porta "responde ao enunciado" vence.
   - *Desafio único e avaliação geral*: siga o enunciado; finanças é só um bloco que o time domina.
-  - Não está claro no enunciado? Diga isso e peça ao papel 3 para perguntar a um organizador; enquanto isso, trate
+  - Não está claro no enunciado? Diga isso e peça ao C para perguntar a um organizador; enquanto isso, trate
     como "único, com vagas por trilha".
 - **Quem sofre:** a pessoa concreta (idade, situação, o momento em que a dor aparece).
 - **Qual é o objetivo estratégico do patrocinador?** Escreva explicitamente, numa frase: o que ele ganha **como
@@ -63,7 +66,7 @@ Responda em tópicos curtos:
 Se os nomes forem conhecidos, pesquise (busca na web, se disponível) e anote em até 3 linhas por pessoa: cargo,
 empresa, o que costuma valorizar (falas, posts, projetos), e uma pergunta que provavelmente fará. Faça o mesmo com o
 patrocinador: produto principal, público, lançamentos recentes, o que ele quer mostrar. Sem lista? Escreva "a
-pesquisar pelo papel 3" e siga. **Use só informação pública e profissional.**
+pesquisar pelo C" e siga. **Use só informação pública e profissional.**
 
 ## 3. Duas listas e 40 ideias (≤ 10 min)
 

@@ -1,7 +1,10 @@
 # Checklist da final
 
 Equipe **Claude's Plan**: Miguel, Guilherme e Mateus. Imprima ou deixe aberto no celular. Marque com `x` à medida
-que fizer. Comandos em **PowerShell 7** (o notebook do dia é Windows).
+que fizer. Comandos em **PowerShell 7** (os dois notebooks do dia são Windows).
+
+**Quem é quem:** A _(nome)_, notebook 1 (código, deploy, merges, triagem); B _(nome)_, notebook 2 (interface, dados
+fictícios, momento de impacto); C _(nome)_, só celular (pesquisa, mentores, pitch, vídeo de reserva; apresenta).
 
 ## Antes de sábado
 
@@ -18,37 +21,61 @@ que fizer. Comandos em **PowerShell 7** (o notebook do dia é Windows).
   - [ ] Critérios de avaliação. Se vierem, recalibrar os pesos (ver `CLAUDE.md`, "Onde ficam os pesos").
   - [ ] Pitch: pode usar slides? Podem ser dois apresentadores? Tem tempo de perguntas?
   - [ ] Pode usar código escrito antes do evento (bibliotecas, sim; o nosso Teto, provavelmente não)?
-- [ ] Quem fica com cada papel preenchido no `CLAUDE.md` (código e deploy; interface e demo; pitch e triagem), quem
-  apresenta e quem fica com o notebook.
-- [ ] Simulado de quinta feito **no notebook Windows do dia** (`docs/SIMULADO.md`) e o kit ajustado.
+- [ ] Quem é A, B e C preenchido no `CLAUDE.md` e acima.
+- [ ] Contas do GitHub dos três anotadas (o A convida o B e o C para o repositório do projeto no sábado).
+- [ ] Simulado de quinta feito **com os dois notebooks e o celular do dia** (`docs/SIMULADO.md`) e o kit ajustado.
 
 ## Véspera (sexta)
 
-Notebook Windows (o de _(nome)_):
+**Nos dois notebooks** (o 1, do A: _(nome)_; o 2, do B: _(nome)_), marcando cada item duas vezes:
 
-- [ ] Carregado, com o carregador na mochila. **Filtro de linha** (extensão com várias tomadas) na mochila.
-- [ ] Instalação do README conferida, no **PowerShell 7**:
+- [ ] Carregados, com os carregadores na mochila. **Filtro de linha** (extensão com várias tomadas) na mochila.
+- [ ] Instalação do README (passos 1 a 11) conferida, no **PowerShell 7**:
   - [ ] `$PSVersionTable.PSVersion` começa com 7.
-  - [ ] `node -v` (24+), `git --version`, `gh auth status`, `npx vercel whoami`.
+  - [ ] `node -v` (24+), `git --version`, `gh auth status` (com a conta do dono daquele notebook).
+  - [ ] `git config --global user.name` e `user.email` mostram o dono daquele notebook (A no 1, B no 2).
   - [ ] `Get-ExecutionPolicy -Scope CurrentUser` responde `RemoteSigned` (senão o `npx` não roda).
   - [ ] `git config --global core.longpaths` responde `true`.
-  - [ ] Claude Code abrindo e logado; na pasta do kit, `/` lista `/desafio`, `/montar` etc.
-- [ ] `kit-final` e `teto` clonados **lado a lado** e atualizados: `git pull` nos dois.
+  - [ ] Claude Code abrindo e logado (a conta de cada um); na pasta do kit, `/` lista `/desafio`, `/montar` etc.
+- [ ] `kit-final` e `teto` clonados **lado a lado**, na pasta `hackbrasil`, e atualizados: `git pull` nos dois, sem
+  pedir senha (a conta tem acesso aos dois repositórios).
 - [ ] Teste do `create-next-app` numa pasta descartável (enche o cache do npm e acelera o dia), na pasta
   `hackbrasil`:
   - `npx create-next-app@latest teste-vespera --yes --disable-git`
   - depois `Remove-Item teste-vespera -Recurse -Force`
-- [ ] Chromium do Playwright instalado (para o `/checar-demo`): `npx playwright install chromium`.
-- [ ] Logins feitos no navegador do notebook: GitHub, Vercel, Supabase, Google AI Studio, OpenRouter.
+- [ ] Chromium do Playwright instalado (para o `/checar-demo`, obrigatório no notebook 2):
+  `npx playwright install chromium`.
+- [ ] GitHub logado no navegador dos dois.
+
+Só no **notebook 1** (A):
+
+- [ ] `npx vercel whoami` responde com a conta da Vercel do time.
+- [ ] Logins no navegador: Vercel, Supabase, Google AI Studio, OpenRouter.
 - [ ] Chaves de IA **válidas hoje** (Gemini e OpenRouter), guardadas no **gerenciador de senhas** de quem é dono de
   cada uma. Nunca em arquivo do repositório, chat ou print.
 - [ ] Chave paga de reserva: decidida? Se sim, com **limite de gasto rígido** configurado e testado (ver
   `docs/MONTAGEM.md`, etapa 8).
-- [ ] Verificação em duas etapas ativa no GitHub, na Vercel e no Supabase (e o celular do 2FA junto no sábado).
+- [ ] As chaves entram **só no notebook 1** (o B trabalha em modo demo). Nunca passam de um notebook para o outro
+  por chat.
+
+De novo **nos dois notebooks**:
+
+- [ ] Verificação em duas etapas ativa nas contas (GitHub dos três; Vercel e Supabase do A), e os celulares do 2FA
+  juntos no sábado.
 - [ ] Notificações desligadas ("Não incomodar" / Assistente de Foco do Windows), abas e favoritos pessoais fora da
   janela da demo.
 - [ ] Windows Update pausado até domingo (Configurações → Windows Update → Pausar), para não reiniciar no meio.
-- [ ] **4G de reserva:** um celular com dados e roteador (hotspot) testado com o notebook.
+- [ ] **4G de reserva:** um celular com dados e roteador (hotspot) testado com os dois notebooks ao mesmo tempo.
+
+**Celular do C** (_(nome)_):
+
+- [ ] Carregador portátil cheio e cabo.
+- [ ] GitHub logado no navegador, com a verificação em duas etapas; testado editar um arquivo e commitar pelo site
+  (num repositório de teste).
+- [ ] Google Docs e Google Slides instalados e logados.
+- [ ] Gravação de tela testada, com o microfone, se o vídeo for narrado; espaço livre para o vídeo.
+- [ ] Dados móveis ativos (para testar o app fora do Wi-Fi do evento).
+- [ ] O modelo `docs/modelos/roteiro-pitch.md` do kit salvo no celular (abre sem internet).
 
 Pessoas:
 
@@ -63,7 +90,7 @@ Pessoas:
   8h30**.
 - [ ] Comida e **água** para o dia (lanche que não suja o teclado); café da manhã antes.
 - [ ] Achar a tomada mais próxima e testar a internet do local e o 4G.
-- [ ] `git pull` no `kit-final` e no `teto`.
+- [ ] `git pull` no `kit-final` e no `teto`, **nos dois notebooks**.
 - [ ] Ver o palco, se der: tamanho do telão, luz (tema claro ou escuro?), cabo (HDMI/USB-C) e adaptador para o
   notebook.
 
@@ -71,18 +98,19 @@ Pessoas:
 
 | Horário | O quê | Quem |
 |---|---|---|
-| 9h20 | `/desafio` no `kit-final` (papel 3 cola o enunciado em `notas\enunciado.md` e pesquisa jurados e patrocinadores) | Todos |
+| 9h20 | `/desafio` no `kit-final`, notebook 1 (o C fotografa o enunciado e manda; o A cola em `notas\enunciado.md`; o C pesquisa jurados e patrocinador) | Todos |
 | ~9h50 | Escolher a ideia (critério de desempate pronto) | Todos |
-| 10h | `/montar`, depois `/plano` no projeto | Papel 1 no notebook; todos revisam o plano |
-| 10h30–12h | Fluxo principal com testes; tela do momento de impacto; README em rascunho, mentor | Cada um no seu papel |
-| **12h** | **Checagem do plano B** (gatilhos do `docs\PLANO.md`) | Papel 1 conduz |
-| 12h30 | Fluxo ponta a ponta no link público, ou corte | Papel 1 decide |
-| ~13h | `/triagem` (execução técnica visível, README) e `/checar-demo` | Papel 1 (técnica) e papel 3 |
-| **13h30** | **Código congelado.** Tag `demo-ok-final`. Gravar o vídeo de reserva. `/pitch` (roteiro) | Papel 3 grava; quem apresenta + todos no roteiro |
-| 14h | Fim da competição. Conferir a entrega (link, repositório, vídeo) | Papel 3 |
-| 14h–15h | **Dois ensaios cronometrados** (sem mexer no código) | Quem apresenta + todos |
+| 10h | `/montar`, depois `/plano` no projeto, **só no notebook 1**. O C começa a pesquisa e o rascunho do pitch | A no notebook 1; todos revisam o plano |
+| ~10h20 | O A convida o B e o C (etapa 6); o B aceita, clona o projeto no notebook 2, cria a branch e roda `npm ci` | B |
+| 10h30–12h | Fluxo principal com testes (A, `main`); tela do momento de impacto (B, branch própria); pitch, mentor e teste no celular (C) | Cada um na sua lista |
+| **12h** | **Checagem do plano B** (gatilhos do `docs\PLANO.md`): o A no notebook, o C no celular | A conduz |
+| 12h30 | Fluxo ponta a ponta no link público, ou corte | A decide |
+| ~13h | `/triagem` no notebook 1 (execução técnica visível, README) e `/checar-demo` no notebook 2 | A e B |
+| **13h30** | **Código congelado.** Último merge do B. Tag `demo-ok-final`. Gravar o vídeo de reserva. `/pitch` no notebook 1 | C grava; A e C no roteiro |
+| 14h | Fim da competição. Conferir a entrega (link, repositório, vídeo) | A confere; C confere o vídeo |
+| 14h–15h | **Dois ensaios cronometrados** (sem mexer no código) | C apresenta; A e B cronometram |
 | 14h40 | Anúncio do Top 10 | |
-| 15h–16h30 | Pitch (se convidados): app recomeçado, zoom 125–150%, vídeo de reserva aberto numa aba | Quem apresenta |
+| 15h–16h30 | Pitch (se convidados): app recomeçado, zoom 125–150%, vídeo de reserva aberto numa aba | C apresenta; quem clica a demo é o A ou o B, se forem duas pessoas |
 | 17h30 | Premiação | |
 
 **Antes de entregar (até 14h)**
@@ -92,6 +120,8 @@ Pessoas:
 - [ ] README com a manchete na 1ª linha, link, selo da CI, print/GIF, "teste em 30 segundos" e "Execução técnica".
 - [ ] Vídeo de reserva gravado, salvo no notebook e num link.
 - [ ] `git status` limpo, último commit na `main`, nenhuma chave no repositório.
-- [ ] Commits dos três integrantes no histórico, cada um com o próprio nome (`git shortlog -sne`).
+- [ ] Commits dos três integrantes no histórico, cada um com o próprio nome (`git shortlog -sne`): o A e o B pelos
+  notebooks, o C pelo site do GitHub.
+- [ ] A branch do B juntada na `main` (nada do B ficou só na branch).
 - [ ] Repositório com a visibilidade que a entrega pede.
 - [ ] Entrega enviada no formato do regulamento, **com confirmação** (print da tela de envio).

@@ -1,15 +1,16 @@
 ---
-description: Às ~10h15, no projeto do dia. Quebra a ideia em tarefas pelos 3 papéis, com worktrees, ordem de merge, fluxo mínimo e gatilhos de plano B.
+description: Às ~10h15, no projeto do dia, no notebook 1. Quebra a ideia em tarefas para A (notebook 1), B (notebook 2) e C (celular), com branches, ordem de merge, fluxo mínimo e gatilhos de plano B.
 ---
 
 # /plano: quem faz o quê até as 13h30
 
-Rode **dentro do projeto do dia**, depois do `/montar`. Leia `docs/DECISAO.md` (a ideia escolhida, a manchete, o
-roteiro da demo de 30 s, o momento de impacto, os riscos e o que cortar), o `CLAUDE.md` (papéis, horários e o
-ambiente do dia) e o `docs/MONTAGEM.md` do kit (`..\kit-final\docs\MONTAGEM.md`, parte B).
+Rode **uma vez só, no notebook 1 (A), dentro do projeto do dia**, depois do `/montar`. Assim existe uma versão só do
+plano: o notebook 2 (B) lê o `docs/PLANO.md` depois de clonar o repositório. Leia `docs/DECISAO.md` (a ideia
+escolhida, a manchete, o roteiro da demo de 30 s, o momento de impacto, os riscos e o que cortar), o `CLAUDE.md`
+(papéis, horários e o ambiente do dia) e o `docs/MONTAGEM.md` do kit (`..\kit-final\docs\MONTAGEM.md`, parte B).
 
-Escreva o plano em `docs/PLANO.md` e mostre-o. **Uma página.** Quem lê é o time com pressa. O notebook é Windows:
-todo comando do plano é **PowerShell 7**.
+Escreva o plano em `docs/PLANO.md` e mostre-o. **Uma página.** Quem lê é o time com pressa. Os dois notebooks são
+Windows: todo comando do plano é **PowerShell 7**.
 
 ## 1. Fluxo principal mínimo e o que é extra
 
@@ -22,82 +23,115 @@ todo comando do plano é **PowerShell 7**.
 - **Extras** (só depois de o fluxo fechar ponta a ponta): em ordem de valor para a demo. Marque cada um com o
   horário-limite para começar; passou do horário, não começa.
 
-## 2. Tarefas pelos 3 papéis
+## 2. Tarefas de A, B e C
 
-Uma tabela por papel, com: tarefa, pasta(s) que ela toca, critério de pronto, horário-alvo. Tarefas de 20 a 40 min;
-nenhuma maior que 1 h. Use os nomes que o time preencheu no `CLAUDE.md` (Miguel, Guilherme, Mateus); se ainda
-estiverem como _(nome)_, pergunte quem fica com cada papel antes de escrever o plano.
+Uma tabela por pessoa, com: tarefa, pasta(s) ou lugar, critério de pronto, horário-alvo. Tarefas de 20 a 40 min;
+nenhuma maior que 1 h. Use os nomes que o time preencheu no `CLAUDE.md`; se ainda estiverem como _(nome)_,
+pergunte quem é A, B e C antes de escrever o plano.
 
-**Pastas separadas para não haver conflito:**
+**Pastas separadas para não haver conflito entre os dois notebooks:**
 
-| Papel | Pode mexer em | Não mexe em |
+| Quem | Pode mexer em | Não mexe em |
 |---|---|---|
-| 1. Código e deploy | `src/core`, `src/server` (menos `src/server/demo/dados.ts`), `src/app/api`, `scripts/`, `package.json`, `next.config.ts`, `.github/` | `src/components`, `globals.css` |
-| 2. Interface e demo | `src/components`, `src/lib`, telas em `src/app/**/page.tsx`, `src/app/globals.css`, `src/server/demo/dados.ts` (dados fictícios), `public/` | `src/core`, `package.json` |
-| 3. Pitch e triagem | `README.md`, `docs/PITCH.md`, `docs/VIDEO.md`, `public/prints/` | código |
+| **A** (notebook 1) | `src/core`, `src/server` (menos `src/server/demo/dados.ts`), `src/app/api`, `scripts/`, `package.json` e `package-lock.json`, `next.config.ts`, `.github/`, `README.md`, `docs/` (menos `docs/PITCH.md`) | `src/components`, `globals.css` |
+| **B** (notebook 2) | `src/components`, `src/lib`, telas em `src/app/**/page.tsx`, `src/app/globals.css`, `src/server/demo/dados.ts` (dados fictícios), `public/` | `src/core`, `package.json`, `README.md` |
+| **C** (celular) | `docs/PITCH.md` (pelo site do GitHub, ver abaixo) | código |
 
-Se uma tarefa precisa cruzar a fronteira (ex.: a tela precisa de um dado novo do núcleo), o papel 2 **pede** ao
-papel 1 a função e usa um valor fictício até ela chegar. O contrato entre os dois (tipos de entrada e saída) é
-combinado primeiro e fica em `src/core/types.ts`.
+- Se uma tarefa precisa cruzar a fronteira (ex.: a tela precisa de um dado novo do núcleo), o B **pede** ao A a
+  função e usa um valor fictício até ela chegar. O contrato entre os dois (tipos de entrada e saída) é combinado
+  primeiro e fica em `src/core/types.ts`.
+- **Só o A instala pacote** (o `package-lock.json` é o arquivo que mais dá conflito). O B pede ("preciso de uma
+  biblioteca de ícones"); o A instala, commita e avisa; o B traz com `git merge origin/main`.
 
 Tarefas que todo plano tem (adapte os nomes):
 
-- **Papel 1:** núcleo com testes → caso de uso no servidor → (se usa IA) etapas 8 e 9 da MONTAGEM com o subagente
-  `dados-ia` (Gemini primeiro) → fluxo ponta a ponta no link público → variáveis na Vercel → seção "Execução técnica"
-  do README (arquitetura, testes, decisões) → congelar às 13h30.
-- **Papel 2:** tela do momento de impacto primeiro (com dados fictícios) → demais telas do fluxo → estados de
-  carregando, vazio e erro → dados fictícios realistas (etapa 11, com o `dados-ia`) → conferência em 375/1440,
-  claro/escuro. Use o subagente `interface`.
-- **Papel 3:** pesquisa dos jurados e patrocinadores (se divulgados) → conversar com um mentor até 11h30 sobre a
-  manchete e a demo → topo do README de triagem → prints e GIF assim que a tela de impacto existir → `/checar-demo`
-  às 13h → vídeo de reserva às 13h30 → rascunho do pitch → ensaios às 14h.
+- **A:** núcleo com testes → caso de uso no servidor → (se usa IA) etapas 8 e 9 da MONTAGEM com o subagente
+  `dados-ia` (Gemini primeiro) → fluxo ponta a ponta no link público → variáveis na Vercel → merges do B → `/triagem`
+  às ~13h, com o README do projeto (topo de triagem e "Execução técnica") → congelar às 13h30 → `/pitch` com o C.
+- **B:** tela do momento de impacto primeiro (com dados fictícios) → demais telas do fluxo → estados de carregando,
+  vazio e erro → dados fictícios realistas (etapa 11, com o `dados-ia`) → conferência em 375/1440, claro/escuro →
+  `/checar-demo` às ~13h. Use o subagente `interface`. O B trabalha em **modo demo** (sem `.env.local`): a IA de
+  verdade é testada pelo A e no link público; chave não passa de um notebook para o outro.
+- **C:** a lista da seção 3, inteira no celular.
 
-## 3. Um worktree por pessoa e a ordem de merge
+## 3. A lista do C (sem computador)
 
-Se o time usa **um notebook só**, cada pessoa trabalha numa pasta própria (worktree), com o próprio nome nos
-commits. Gere os comandos com os nomes do `CLAUDE.md` (PowerShell 7, a partir da pasta principal do projeto):
+O C não tem notebook: **nenhuma tarefa dele pode depender de computador**. Gere a lista com horário, o que fazer e
+onde (celular, conversa, papel), adaptada à ideia. A base:
+
+| Horário | Tarefa | Onde |
+|---|---|---|
+| 10h | Pesquisar jurados e patrocinador (o que valorizam, a pergunta provável de cada um); mandar ao A e ao B as 3 linhas mais úteis | Navegador do celular |
+| 10h–10h30 | Rascunho do pitch: a dor (a pessoa concreta), a manchete e o fechamento, a partir do `docs/DECISAO.md` e do modelo `roteiro-pitch.md` do kit | Notas do celular ou Google Docs |
+| 10h30 | Perguntar à organização o que ainda falta: formato da entrega, slides, uma ou duas pessoas no palco, tempo de perguntas | Conversa |
+| até 11h30 | Conversar com um mentor sobre a manchete e a demo de 30 s; trazer a resposta em uma frase para o A e o B | Conversa |
+| assim que o link abrir | **Testar o app no celular**: abre? entende em 30 s? o botão principal é óbvio? Mandar print e o que confundiu ao B | Celular, no 4G (rede de fora, como o júri) |
+| 12h | Checagem do plano B: percorrer a demo no link público, no celular, e dizer ao A o que quebrou | Celular |
+| 12h–13h | Respostas curtas para o júri (modelo de negócio, concorrentes, "e se a IA errar?", privacidade, "por que não uma planilha?") | Notas do celular |
+| 13h | Slides, se permitidos: no máximo 6, no Google Slides do celular; baixar o PDF | Celular |
+| 13h30 | **Gravar o vídeo de reserva** pelo roteiro do `docs/VIDEO.md` (o `/triagem` escreve): gravação de tela do celular no link público, ou, se a demo for melhor no computador, a gravação da tela do notebook 1 (`Win+Alt+R`) com o C narrando. Duas tomadas; salvar no celular **e** num link | Celular |
+| 13h30 | `/pitch` junto com o A no notebook 1: o rascunho do C vira o `docs/PITCH.md` | Ao lado do A |
+| 14h–15h | Dois ensaios cronometrados (o C apresenta) | Fora do computador |
+
+**Commits do C:** o histórico precisa mostrar o trabalho dos três. O C commita o próprio texto pelo **site do GitHub
+no celular** (abrir o repositório → `docs/PITCH.md` → editar → "Commit changes" com a conta dele), com mensagem
+`docs: ...`. Pelo menos um commit dele: o rascunho do pitch até as 12h. Commit na `main` só em `docs/PITCH.md`
+(nenhum outro mexe nele); avise o A, que faz `git pull` antes do próximo push.
+
+## 4. Branches e a ordem de merge
+
+Cada notebook tem a sua cópia do repositório, e cada pessoa commita com o próprio nome. **O A trabalha na `main`** e
+é o único que junta. **O B trabalha numa branch própria**, a mesma o dia todo.
+
+No notebook 2 (B), uma vez, na pasta que contém o `kit-final` (gere os comandos com o endereço real do repositório):
 
 ```powershell
-git config extensions.worktreeConfig true
-git worktree add ..\<nome>-p2 -b feat/<pessoa2>-interface
-git worktree add ..\<nome>-p3 -b docs/<pessoa3>-triagem
-```
-
-Em **cada** pasta (inclusive a principal, do papel 1), com o nome e o e-mail da pessoa daquela pasta:
-
-```powershell
-git config --worktree user.name "Nome da Pessoa"
-git config --worktree user.email "email-da-conta-do-github@exemplo.com"
+git clone https://github.com/<conta>/<nome>.git
+Set-Location <nome>
+git config user.name "Nome do B"
+git config user.email "email-da-conta-do-github-do-b@exemplo.com"
+git switch -c feat/<b>-interface
 npm ci
 ```
 
-- `npm ci` em cada worktree (cada um tem o seu `node_modules`; no Windows leva alguns minutos por causa do
-  antivírus). O papel 3 só precisa dele se for rodar o app.
-- Para rodar dois servidores ao mesmo tempo: `npm run dev -- -p 3001` no papel 2.
-- Caminho longo demais no `npm ci`: `git config --global core.longpaths true` (deveria ter sido feito na véspera).
-- Confira antes do primeiro commit em cada pasta: `git config user.name` mostra a pessoa certa.
+- O `npm ci` no Windows leva alguns minutos (antivírus). O B abre o Claude Code **na pasta do projeto** (ele lê o
+  `CLAUDE.md` e os subagentes copiados pelo `/montar`); o `..\kit-final` e o `..\teto` estão ao lado, como no
+  notebook 1.
+- Confira antes do primeiro commit: `git config user.name` mostra o B.
 
-O papel 1 fica na pasta principal, na `main`. Cada pessoa abre o Claude Code **na própria pasta**. Se alguém usar o
-próprio notebook, clona o repositório e usa a mesma branch.
-
-**Ordem de merge** (quem junta é o papel 1, na pasta principal; `npm run check` verde antes de cada push):
-
-1. Núcleo e contrato (`src/core/types.ts`), o quanto antes: os outros fazem `git merge main` na própria branch.
-2. Tela do momento de impacto (papel 2) assim que mostrar dados fictícios.
-3. Fluxo ponta a ponta (papel 1).
-4. Demais telas e estados (papel 2).
-5. README e prints (papel 3): só arquivos de documentação, sem conflito.
+O ciclo do B (a cada pedaço que funciona, ~30 min):
 
 ```powershell
-git merge --no-ff feat/<pessoa2>-interface
+git add -A
+git commit -m "feat: tela do momento de impacto com dados fictícios"
+git push -u origin feat/<b>-interface
+```
+
+E para trazer o que o A juntou (núcleo novo, pacote novo): `git fetch origin` e depois `git merge origin/main`.
+
+O ciclo do A, quando o B avisa que mandou um pedaço (`npm run check` verde antes de cada push):
+
+```powershell
+git pull
+git fetch origin
+git merge --no-ff origin/feat/<b>-interface
 npm run check && git push origin main
 ```
 
-Em conflito, quem resolve é o dono da pasta. **Nunca `push --force`.** Faça push da `main` a cada merge: a Vercel
-publica sozinha e o link público é sempre o estado real.
+**Ordem de merge:**
+
+1. Núcleo e contrato (`src/core/types.ts`), o quanto antes: o B faz `git merge origin/main` em seguida.
+2. Tela do momento de impacto (B) assim que mostrar dados fictícios.
+3. Fluxo ponta a ponta (A).
+4. Demais telas e estados (B).
+5. README (A) e `docs/PITCH.md` (C): documentação, sem conflito.
+
+Em conflito, quem resolve é o dono da pasta (se o conflito é numa pasta do B, o A não resolve: pede ao B para fazer
+`git merge origin/main` na branch dele e mandar de novo). **Nunca `push --force`.** Push da `main` a cada merge: a
+Vercel publica sozinha e o link público é sempre o estado real.
 
 **Rede de segurança (a Vercel Hobby só volta para o deploy anterior):** cada vez que o fluxo da demo funcionar no
-link público, crie uma tag com a hora:
+link público, o A cria uma tag com a hora:
 
 ```powershell
 git tag demo-ok-1140
@@ -107,25 +141,26 @@ git push origin demo-ok-1140
 Se a `main` quebrar o link público: `git revert <commit-ruim>` e push (nunca reescrever histórico). O último estado
 bom está sempre numa tag, e o Instant Rollback da Vercel cobre só o deploy imediatamente anterior.
 
-## 4. Gatilhos de plano B (por horário)
+## 5. Gatilhos de plano B (por horário)
 
 Monte a tabela com os gatilhos abaixo, adaptados à ideia (o "o que cortar" vem do `docs/DECISAO.md`):
 
 | Horário | Se... | Então... |
 |---|---|---|
-| 10h30 | a base não está no ar na Vercel | papel 1 continua no deploy, papel 2 constrói a tela de impacto localmente; nada de funcionalidade nova até o link abrir |
+| 10h30 | a base não está no ar na Vercel | o A continua no deploy, o B constrói a tela de impacto localmente; nada de funcionalidade nova até o link abrir |
+| 10h45 | o notebook 2 não clonou ou não rodou o `npm ci` | o B começa a tela no notebook 2 só com o que já baixou, ou senta ao lado do A e trabalha no notebook 1 numa branch própria, com o próprio `git config user.name` naquele commit |
 | 11h00 | a regra do núcleo ainda não tem testes passando | simplificar a regra para o caso da demo (um cenário certo e testado vale mais que três aproximados) |
 | 11h30 | nenhum modelo de IA respondeu no `check:ai` (cota gratuita no fim, 503 do Gemini) | seguir com a chave paga de reserva, se houver; senão, modo demo com resposta gravada e a IA vira "próximo passo" no pitch |
 | **12h00** | **Checagem do plano B (obrigatória):** a IA não está lendo de verdade no link público | **modo demo com resposta gravada** na demo; continuar tentando a IA só até 12h30 |
 | 12h30 | o fluxo não fecha ponta a ponta no link público | **cortar** [o primeiro item de "o que cortar"] e ligar os passos que funcionam com dados fictícios |
-| 13h00 | ainda há extra em andamento | parar extras; só a execução visível (`/triagem`: testes, README técnico, limpeza), o polimento da tela de impacto e o `/checar-demo` |
-| **13h30** | (sempre) | **código congelado.** Só correção de algo quebrado na demo, com aprovação do papel 1. Tag final `demo-ok-final`. Gravar o vídeo de reserva |
+| 13h00 | ainda há extra em andamento | parar extras; só a execução visível (`/triagem` no notebook 1), o polimento da tela de impacto e o `/checar-demo` (notebook 2) |
+| **13h30** | (sempre) | **código congelado.** Último merge do B; depois, só correção de algo quebrado na demo, com aprovação do A. Tag final `demo-ok-final`. O C grava o vídeo de reserva |
 
-Às 12h00, rode a checagem: abra o link público numa janela anônima, percorra o fluxo da demo e responda à tabela.
-Diga ao time, em uma linha por gatilho, o que vale.
+Às 12h00, rode a checagem: o A abre o link público numa janela anônima, o C abre no celular, e os dois percorrem o
+fluxo da demo. Diga ao time, em uma linha por gatilho, o que vale.
 
-## 5. Fechar e PARAR
+## 6. Fechar e PARAR
 
 Mostre o `docs/PLANO.md` e pergunte: **"O plano está bom? Alguém quer trocar tarefa ou horário?"** Espere a
-resposta antes de começar qualquer tarefa. Depois, commite o plano (`docs: plano do dia`) com o nome de quem estiver
-no notebook.
+resposta antes de começar qualquer tarefa. Depois, o A commita o plano (`docs: plano do dia`) e faz push, para o B
+clonar o repositório já com ele; mande ao C (pelo celular) o link do `docs/PLANO.md` no GitHub.

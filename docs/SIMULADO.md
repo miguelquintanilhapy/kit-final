@@ -1,8 +1,8 @@
 # Simulado de quinta (10/12, das 10h às 14h)
 
 O kit nunca foi testado de ponta a ponta. O simulado é o único ensaio: o objetivo não é fazer um projeto bom, é
-**achar o que falha no kit** enquanto ainda dá para consertar. Mesmo notebook (o **Windows** de sábado), mesmas
-contas e mesmos papéis.
+**achar o que falha no kit** enquanto ainda dá para consertar. Mesmos dois notebooks (os **Windows** de
+sábado), o mesmo celular do C, mesmas contas e mesmos papéis (A, B e C).
 
 **Os comandos em PowerShell do kit não foram executados num Windows** (foram escritos e conferidos à mão; os
 critérios de pronto com `git grep` foram testados no Linux). O simulado é onde eles são testados de verdade: anote
@@ -43,7 +43,7 @@ Reserva, mais perto da nossa trilha (finanças): **Hackathon Web3: Tokenização
 Banco Central, 2023)**, com edital público e vencedores divulgados:
 <https://bibliotecadigital.enap.gov.br/bitstream/1/7818/2/Edital-hackathonSTN.pdf>.
 
-Para o ensaio completo, use um desafio **que ninguém do time leu antes** (o papel 3 escolhe e só revela às 9h20).
+Para o ensaio completo, use um desafio **que ninguém do time leu antes** (o C escolhe e só revela às 9h20).
 
 ## O ensaio completo (quinta, das 10h às 14h)
 
@@ -63,7 +63,7 @@ seguir a tabela. Regras:
 
 ## O que anotar durante o ensaio
 
-Uma pessoa (o papel 3, entre as tarefas) anota, com o horário:
+O C (entre as tarefas, no celular) anota, com o horário:
 
 | O quê | Exemplo |
 |---|---|
@@ -73,7 +73,9 @@ Uma pessoa (o papel 3, entre as tarefas) anota, com o horário:
 | Onde o Claude travou, enrolou ou errou | Etapa 7 da MONTAGEM: `vercel link` pediu confirmação interativa |
 | Onde um comando **não parou** quando devia | `/desafio` já recomendou uma ideia |
 | Etapas da receita que falharam, e a saída que funcionou | `npm i` falhou por versão do Node |
-| Conflitos de git e de pasta entre papéis | Papel 2 mexeu em `package.json` |
+| Conflitos de git entre os dois notebooks | O B mexeu em `package.json` e o merge do A conflitou |
+| O B clonou e rodou `npm ci` em quanto tempo? O convite do repositório chegou? | Convite aceito às 10h40; `npm ci` em 6 min |
+| Tarefas do C que acabaram dependendo de computador | Commitar o pitch pelo site do GitHub não funcionou no celular |
 | Gatilhos de plano B que dispararam, e se a saída prevista serviu | 12h: IA fora, modo demo salvou |
 | Cotas de IA: quantas leituras e quando acabou | OpenRouter 429 às 12h10 |
 | O que o jurado cético disse, e se ele estava certo | "Por que não uma planilha" pegou de verdade |
@@ -89,8 +91,8 @@ Uma pessoa (o papel 3, entre as tarefas) anota, com o horário:
    - divisão do tempo e gatilhos → `.claude/commands/plano.md` e o `CLAUDE.md`;
    - pitch → `.claude/commands/pitch.md` e `docs/modelos/roteiro-pitch.md`;
    - logística → `docs/CHECKLIST-DIA.md`.
-3. Commit no `kit-final` com o nome de quem fez a mudança (`fix: ajuste do simulado: ...`), push, e `git pull` no
-   notebook de sábado.
+3. Commit no `kit-final` com o nome de quem fez a mudança (`fix: ajuste do simulado: ...`), push, e `git pull` nos
+   dois notebooks de sábado.
 4. Registre abaixo.
 
 ## Registro dos ensaios

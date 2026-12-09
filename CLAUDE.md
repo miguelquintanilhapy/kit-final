@@ -95,7 +95,8 @@ bloqueado para edições até a final).
 
 ## O ambiente do dia
 
-- **O notebook é Windows.** Todo comando que o time digita está em **PowerShell 7** (`pwsh`), não no Windows
+- **Dois notebooks, ambos Windows** (o 1 com o A, o 2 com o B), cada um com o Claude, o `kit-final` e o `teto`
+  clonados lado a lado. Todo comando que o time digita está em **PowerShell 7** (`pwsh`), não no Windows
   PowerShell 5.1 nem no bash. As diferenças que importam estão em `docs/MONTAGEM.md`, "Windows e PowerShell".
   Ao sugerir um comando para o time, escreva em PowerShell. Nos critérios de pronto, prefira comandos que funcionam
   igual em qualquer shell (`git grep`, `npm`, `npx`, `node`, `gh`).
@@ -122,24 +123,26 @@ bloqueado para edições até a final).
 
 ## Commits
 
-- Cada pessoa commita com **o próprio nome e e-mail** (`git config user.name` / `user.email`; no notebook único,
-  `git config --worktree`, ver `/plano`). O histórico tem que mostrar o trabalho de **todos os integrantes**.
+- Cada pessoa commita com **o próprio nome e e-mail** (`git config user.name` / `user.email` em cada notebook; o C,
+  sem notebook, commita o pitch pelo site do GitHub no celular, ver `/plano`). O histórico tem que mostrar o
+  trabalho de **todos os integrantes**.
 - Mensagens `feat:`, `fix:`, `docs:`, `test:`, `chore:`, em português, dizendo o porquê.
 - **Nada de co-autoria falsa** nem commit no nome de outra pessoa.
 - Commits pequenos e frequentes; `npm run check` verde antes de juntar na `main`. Um histórico limpo também é
   execução técnica visível.
 
-## Papéis fixos (3 pessoas)
+## Papéis fixos (3 pessoas, 2 notebooks)
 
-Equipe: Miguel, Guilherme e Mateus. Preencham quem fica com cada papel na véspera. Todos ajudam no `/desafio`.
+Equipe: Miguel, Guilherme e Mateus. Preencham quem é A, B e C na véspera. Todos ajudam no `/desafio`.
 
-| Papel | Quem | Faz |
+| Quem | Com | Faz |
 |---|---|---|
-| 1. Código e deploy | _(nome)_ | Núcleo com testes, fluxo principal (servidor, rotas), cadeia de IA e modo demo, deploy na Vercel, merges na `main`, a seção "Execução técnica" do README, decide o que congela |
-| 2. Interface e demo | _(nome)_ | Telas, tokens de cor, dados fictícios realistas, o **momento de impacto** da demo |
-| 3. Pitch e triagem | _(nome)_ | README de triagem (o topo), `/checar-demo`, pitch e ensaios, vídeo de reserva, pesquisa dos jurados, contato com mentores |
+| **A** _(nome)_ | Notebook 1 | Roda `/desafio`, `/montar` e `/plano` (uma vez só, para não haver duas versões). Núcleo com testes, fluxo principal (servidor, rotas), cadeia de IA e modo demo, deploy na Vercel, **merges na `main`**, `/triagem` (inclusive o README do projeto), decide o que congela |
+| **B** _(nome)_ | Notebook 2 | Clona o repositório do projeto e trabalha numa **branch própria**. Telas, tokens de cor, dados fictícios realistas, o **momento de impacto** da demo, com os subagentes `interface` e `dados-ia`; roda o `/checar-demo` |
+| **C** _(nome)_ | Só o celular | Pesquisa de jurados e patrocinador, conversa com mentores, roteiro do pitch desde as 10h, testa o app no celular, grava o vídeo de reserva, **apresenta o pitch**. Tarefas que não dependem de computador (o `/plano` gera a lista) |
 
-Quem apresenta o pitch: _(nome)_. Quem fica com o notebook: _(nome)_.
+Um comando que pede decisão (`/desafio`, `/plano`) roda **só no notebook 1**. O notebook 2 lê o resultado no
+repositório (`docs/DECISAO.md`, `docs/PLANO.md`).
 
 ## Onde ficam os pesos (recalibrar se a régua for publicada)
 
@@ -156,14 +159,14 @@ tem cai para 5% ou sai. Faça isso no kit **e** no projeto do dia (o `/montar` c
 
 ## Comandos e subagentes
 
-| Comando | Quando | O que faz |
+| Comando | Quando e onde | O que faz |
 |---|---|---|
-| `/desafio` | 9h20 | Decodifica o desafio (único ou por trilha), gera 40 ideias, filtra, dá nota, chama o jurado cético e entrega 3 finalistas. **Para.** |
-| `/montar` | 10h | Cria o repositório do dia ao lado do kit e sobe a base na Vercel (~15 min) |
-| `/plano` | ~10h15 | Tarefas pelos 3 papéis, worktrees, ordem de merge, fluxo mínimo e gatilhos de plano B |
-| `/triagem` | ~13h | Execução técnica visível, README de triagem e técnico, app abrindo no momento de impacto, roteiro do vídeo |
-| `/checar-demo` | ~13h | Percorre a demo em 375/1440 px, claro/escuro e com a IA fora do ar |
-| `/pitch` | 13h30 | Roteiro de 5 min (com e sem slides), respostas para o júri e plano se a demo falhar; ensaios às 14h |
+| `/desafio` | 9h20, notebook 1 | Decodifica o desafio (único ou por trilha), gera 40 ideias, filtra, dá nota, chama o jurado cético e entrega 3 finalistas. **Para.** |
+| `/montar` | 10h, notebook 1 | Cria o repositório do dia ao lado do kit e sobe a base na Vercel (~15 min) |
+| `/plano` | ~10h15, notebook 1 | Tarefas de A, B e C (a do C sem computador), branches, ordem de merge, fluxo mínimo e gatilhos de plano B |
+| `/triagem` | ~13h, notebook 1 | Execução técnica visível, README de triagem e técnico, app abrindo no momento de impacto, roteiro do vídeo |
+| `/checar-demo` | ~13h, notebook 2 | Percorre a demo em 375/1440 px, claro/escuro e com a IA fora do ar |
+| `/pitch` | 13h30, notebook 1, com o C | Roteiro de 5 min (com e sem slides), respostas para o júri e plano se a demo falhar; ensaios às 14h |
 
 Subagentes em `.claude/agents/`: `jurado-cetico` (avaliador independente), `interface` (telas no padrão do Teto) e
 `dados-ia` (cadeia de IA, extração com schema, modo demo, dados fictícios).

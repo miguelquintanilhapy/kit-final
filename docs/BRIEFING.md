@@ -138,7 +138,7 @@ São ~65 projetos olhados em poucos minutos cada. Em 30 segundos quem abrir prec
 | Cota de IA acaba no meio do dia | Cadeia com fallback, chave paga de reserva, modo demo sem IA |
 | Papéis indefinidos | Papéis fixos: código, visual, pitch e vídeo, contato com mentores |
 | Sem plano B | Gatilhos de horário: se X não funcionar até tal hora, corta Y |
-| Conflito de git com 3 pessoas | Worktrees e pastas por pessoa |
+| Conflito de git com 3 pessoas | Pastas por pessoa; o B numa branch própria no notebook 2; só o A junta na `main` (atualizado em 09/12) |
 | Perguntas do júri | `/pitch` prepara: modelo de negócio, concorrentes, "e se a IA errar?", mercado |
 | Jurados e patrocinador | Pesquisa às 9h20, dentro do `/desafio` |
 | Dados fictícios fracos | A receita gera dados realistas |
@@ -190,6 +190,12 @@ São ~65 projetos olhados em poucos minutos cada. Em 30 segundos quem abrir prec
 - Jurados e patrocinadores ainda não foram divulgados. Não conhecemos enunciados de finais anteriores.
 - A fase 1 incentivava o uso de IA. O projeto da fase 1 continua bloqueado para edições até a final.
 - **Notebook do dia: Windows.** Os comandos do kit estão em PowerShell 7.
+- **Atualização de 09/12: 2 notebooks**, ambos Windows, com o Claude e o `kit-final` clonado. O **A** (notebook 1)
+  roda `/desafio`, `/montar` e `/plano` uma vez só, faz o fluxo principal, a regra de negócio, os testes, o deploy,
+  os merges e o `/triagem`. O **B** (notebook 2) clona o repositório do projeto e trabalha numa branch própria
+  (interface, dados fictícios, momento de impacto, `/checar-demo`). O **C** (só celular) pesquisa jurados e
+  patrocinador, conversa com mentores, escreve o pitch desde as 10h, testa o app no celular, grava o vídeo de reserva
+  e apresenta. Branches no lugar de worktrees.
 - **Contas:** Vercel no plano Hobby (o rollback rápido volta só para o deploy anterior), Supabase, IA Gemini →
   OpenRouter com modelos `:free` (a cota acaba no meio do dia; o Gemini às vezes responde 503). Chave paga de reserva
   ainda em decisão: a receita está pronta para recebê-la, com limite de gasto. Chaves nunca passam por chat.

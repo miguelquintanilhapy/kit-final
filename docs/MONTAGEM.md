@@ -4,7 +4,10 @@ Executada pelo `/montar` (parte A) e pelas tarefas do `/plano` (parte B). Cada e
 verificável: só passe para a próxima quando ele passar. Todos os caminhos são relativos: o kit fica em
 `kit-final\` e o projeto do dia em `..\<nome>`, lado a lado (com o `..\teto` ao lado também).
 
-**O notebook do dia é Windows.** Os comandos estão em **PowerShell 7** (`pwsh`). O Windows PowerShell 5.1, que vem
+**Só o notebook 1 (A) executa a parte A**, uma vez. O notebook 2 (B) não roda o `/montar`: ele clona o repositório
+criado na etapa 6 e trabalha numa branch própria (ver `/plano`, seção 4).
+
+**Os dois notebooks do dia são Windows.** Os comandos estão em **PowerShell 7** (`pwsh`). O Windows PowerShell 5.1, que vem
 no Windows, se comporta diferente (codificação de arquivo, `&&`, `curl`): use o 7. O que muda em relação ao bash está
 na seção "Windows e PowerShell", no fim. Os critérios de pronto usam comandos que funcionam igual em qualquer shell
 (`git grep`, `npm`, `npx`, `node`, `gh`).
@@ -219,6 +222,16 @@ gh repo create <nome> --private --source=. --remote=origin --push
   `git config user.name "Nome da Pessoa"` e `git config user.email "email-da-conta@exemplo.com"` (só neste
   repositório).
 - O primeiro commit sai agora, **no dia da final**: `git log -1 --format=%cd` mostra a data.
+- **Acesso do B e do C:** convide os dois como colaboradores (o B faz push da branch dele; o C commita o pitch pelo
+  site do GitHub no celular). Um comando por pessoa, com o usuário do GitHub dela:
+
+  ```powershell
+  gh api -X PUT repos/<conta>/<nome>/collaborators/<usuario-do-github> -f permission=push
+  ```
+
+  Cada um aceita o convite (e-mail ou github.com/notifications, no celular serve). Se o repositório for de uma
+  organização, use `gh api -X PUT orgs/<org>/memberships/<usuario>` ou convide pelo painel (Settings →
+  Collaborators).
 - Se o `gh` não estiver logado: crie o repositório vazio em github.com/new e rode
   `git remote add origin https://github.com/<conta>/<nome>.git`, depois `git push -u origin main`.
 - **Repositório privado por padrão.** Se a entrega exigir repositório público, torne público **depois** de conferir
@@ -260,7 +273,9 @@ Commite (`ci: checagem e varredura de segredos`) e faça push. Acrescente o **se
 (`![CI](https://github.com/<conta>/<nome>/actions/workflows/ci.yml/badge.svg)`): é execução técnica visível.
 
 **Pronto quando:** `gh run list --limit 1` mostra o run da CI concluído com sucesso (ou a aba Actions no GitHub, em
-verde). Se o gitleaks reclamar de licença em repositório de organização, remova o job `secrets` e anote; não gaste
+verde), e `gh api repos/<conta>/<nome>/collaborators --jq '.[].login'` lista as três contas (depois de o B e o C
+aceitarem o convite; enquanto isso, `gh api repos/<conta>/<nome>/invitations --jq '.[].invitee.login'` mostra os
+pendentes). Se o gitleaks reclamar de licença em repositório de organização, remova o job `secrets` e anote; não gaste
 mais de 2 min nisso. Se o `npm ci` falhar na CI por falta de pacote, rode `npm install` local e commite o
 `package-lock.json`.
 
@@ -293,7 +308,7 @@ link abre numa **janela anônima** do navegador mostrando os dados fictícios. A
 
 ## Parte B: sob demanda (tarefas do `/plano`)
 
-As etapas abaixo entram como tarefas do papel 1 (IA, banco) e do papel 2 (dados fictícios). Use os subagentes
+As etapas abaixo entram como tarefas do A (IA, banco; notebook 1) e do B (dados fictícios; notebook 2). Use os subagentes
 `dados-ia` e `interface`.
 
 ### Etapa 8. Cadeia de IA com fallback (só se a ideia usa IA)
@@ -426,10 +441,11 @@ Outros pontos do Windows:
   desabilitada"), rode uma vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 - **Fim de linha:** o Git for Windows vem com `core.autocrlf=true`. O `.gitattributes` com `* text=auto eol=lf`
   (etapa 2) deixa o repositório em LF, igual ao Linux da CI e da Vercel. O `..\teto` tem fim de linha misto: só leia.
-- **Caminhos longos:** `node_modules` em worktrees passa de 260 caracteres. Uma vez, na véspera:
-  `git config --global core.longpaths true`.
-- **Worktrees:** funcionam igual (`git worktree add ..\<nome>-p2 -b ...`), mas cada um precisa do próprio `npm ci`,
-  que no Windows é mais lento (antivírus). Rode-o assim que criar o worktree.
+- **Caminhos longos:** caminhos dentro do `node_modules` passam de 260 caracteres. Uma vez, na véspera, **nos dois
+  notebooks**: `git config --global core.longpaths true`.
+- **Notebook 2 (B):** clona o repositório (`git clone`), cria a branch própria (`git switch -c feat/<b>-interface`)
+  e roda `npm ci`, que no Windows leva alguns minutos (antivírus). Rode-o assim que clonar. Branches, não worktrees:
+  cada notebook tem a sua cópia, e o B nunca mexe na `main`.
 - **Porta ocupada** (`EADDRINUSE: 3000`): um servidor ficou aberto em outro terminal. Feche-o com Ctrl+C, ou use
   outra porta: `npm run dev -- -p 3001`.
 - **O Claude Code no Windows** precisa do Git for Windows e pode executar os próprios comandos pelo Git Bash em vez

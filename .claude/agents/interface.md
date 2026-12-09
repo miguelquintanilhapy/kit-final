@@ -43,7 +43,8 @@ leitura dinâmica dentro de `<Suspense>`, `params` e `searchParams` são Promise
   `src/lib/x.ts` com `src/lib/x.test.ts`. Regra de negócio vem do `src/core` pronta; o componente só mostra.
 - **Formulários:** o Next guarda a tela anterior escondida com o estado; um fluxo de envio deve reiniciar ao sair
   (padrão `SendFlow` do Teto).
-- Ícones: uma biblioteca só (o Teto usa `@phosphor-icons/react`); pergunte ao papel 1 antes de instalar algo.
+- Ícones: uma biblioteca só (o Teto usa `@phosphor-icons/react`); peça ao A, que é quem instala pacotes (o `package-lock.json` é o que mais dá
+  conflito entre os dois notebooks).
 
 ## Pronto quando
 

@@ -80,7 +80,7 @@ usa a que o regulamento (ou o organizador no palco) permitir.
 - **Uma pessoa:** quem apresenta fala e clica. Ensaie os cliques: nada de procurar botão no palco.
 - **Duas pessoas:** uma fala, a outra clica a demo (e assume o vídeo de reserva se a demo falhar). Marque no roteiro
   a frase exata em que a palavra passa e combine um sinal (um aceno) para "pode clicar". As respostas ao júri ficam
-  com quem melhor conhece cada assunto: produto e negócio com quem apresenta; técnica com o papel 1.
+  com quem melhor conhece cada assunto: produto e negócio com quem apresenta; técnica com o A.
 - **Se houver perguntas:** as respostas curtas da seção 2. **Se não houver:** a resposta mais forte ("E se a IA
   errar?" ou "Por que não uma planilha?") vira uma frase dentro do "Como funciona".
 - **O app no telão:** zoom do navegador em 125–150%, tema que contrasta melhor na sala (confirmar na sala, se puder),
@@ -90,7 +90,7 @@ usa a que o regulamento (ou o organizador no palco) permitir.
 
 - **Gatilho:** a tela não responde em 10 s, ou aparece erro. Não depure no palco.
 - **Frase de transição** pronta (ex.: "A rede daqui não colaborou; aqui está a mesma demo gravada às 13h30").
-- O **vídeo de reserva** (`docs/VIDEO.md`) aberto numa aba, pronto para dar play, no notebook do pitch e num link.
+- O **vídeo de reserva** (`docs/VIDEO.md`) aberto numa aba, pronto para dar play, no notebook que vai ao palco, no celular do C e num link.
 - Plano C: prints do fluxo na ordem, em `public/prints/`.
 
 ## 5. Ensaios e jurado

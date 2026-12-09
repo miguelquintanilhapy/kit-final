@@ -50,7 +50,7 @@ determinística; o usuário confere; a decisão (número, classificação, risco
 - Valores quebrados e plausíveis para o contexto (R$ 1.847,30, não R$ 1.000,00), datas espalhadas nos últimos meses
   com sazonalidade, algumas exceções (um valor fora da curva, uma duplicidade) se a demo usa isso.
 - **A história da demo vive nos dados:** o estado inicial deixa o momento de impacto a um toque de distância (ex.:
-  89% do limite, para a próxima ação cruzar a faixa). Combine com o papel 2.
+  89% do limite, para a próxima ação cruzar a faixa). Combine com o B (interface, notebook 2).
 - Arquivos de exemplo (fotos, PDFs, CSVs) fictícios, gerados por código ou montados à mão, em `public/demo/` (se o
   usuário escolhe na demo) ou `fixtures/` (se só os testes usam).
 - Os planos gratuitos de IA podem usar o que enviamos para treinar: **só dado fictício** em tudo o que vai para a IA.

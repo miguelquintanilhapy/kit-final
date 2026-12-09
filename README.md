@@ -18,7 +18,7 @@ CLAUDE.md                 o cérebro: cenário, princípios, regras, proibiçõe
   commands/
     desafio.md            /desafio      9h20: do enunciado às 3 finalistas (para e espera o time)
     montar.md             /montar       10h: repositório novo e base no ar na Vercel em ~15 min
-    plano.md              /plano        tarefas pelos 3 papéis, worktrees, ordem de merge, gatilhos de plano B
+    plano.md              /plano        tarefas de A, B e C, branches, ordem de merge, gatilhos de plano B
     triagem.md            /triagem      ~13h: execução técnica visível, README, app abrindo no impacto, vídeo
     checar-demo.md        /checar-demo  ~13h: a demo em 375/1440 px, claro/escuro e com a IA fora do ar
     pitch.md              /pitch        13h30: roteiro de 5 min (com e sem slides), perguntas, plano se a demo falhar
@@ -39,10 +39,16 @@ docs/
 O `../teto` (projeto da fase 1) fica ao lado, **só para leitura**: é a referência de arquitetura e de interface.
 Não altere nada nele.
 
-## Instalação num notebook novo (Windows)
+**No dia: 3 pessoas, 2 notebooks.** O **A** (notebook 1) roda `/desafio`, `/montar` e `/plano`, faz o fluxo
+principal, os testes, o deploy, os merges e o `/triagem`. O **B** (notebook 2) clona o repositório do projeto e faz a
+interface, os dados fictícios e o momento de impacto numa branch própria. O **C** (só celular) pesquisa, conversa com
+mentores, escreve o pitch, testa o app no celular, grava o vídeo de reserva e apresenta. Detalhes no `CLAUDE.md`.
 
-O notebook do dia é **Windows**. Os comandos abaixo são do **PowerShell 7**. Tudo com caminhos relativos: nada
-depende de um computador específico. Faça na véspera, com calma.
+## Instalação nos dois notebooks (Windows)
+
+Os dois notebooks do dia são **Windows**. Faça os passos 1 a 11 **nos dois** (o 1, do A, e o 2, do B), cada um com
+as contas de quem vai usá-lo. Os comandos são do **PowerShell 7**. Tudo com caminhos relativos: nada depende de um
+computador específico. Faça na véspera, com calma.
 
 1. **PowerShell 7** (o Windows vem com o 5.1, que se comporta diferente). No PowerShell que já existe:
 
@@ -90,7 +96,7 @@ depende de um computador específico. Faça na véspera, com calma.
    ```
 
 5. **Claude Code** (terminal) ou o **app desktop do Claude** (que inclui o Claude Code): siga a instalação para
-   Windows em <https://claude.ai/download>. Entre com a conta de quem vai ficar com o notebook. Confira abrindo uma
+   Windows em <https://claude.ai/download>. Entre com a conta de quem vai ficar com aquele notebook (A ou B). Confira abrindo uma
    sessão na pasta do kit e digitando `/`: os comandos `/desafio`, `/montar` etc. aparecem na lista.
 
 6. **GitHub CLI** (acelera o `/montar`):
@@ -103,7 +109,10 @@ depende de um computador específico. Faça na véspera, com calma.
    gh auth login
    ```
 
-7. **Vercel:** a linha de comando roda por `npx vercel` (sem instalar). Faça o login uma vez:
+   Cada notebook com a conta do GitHub de quem o usa: o `gh` do notebook 1 com a do A, o do notebook 2 com a do B.
+
+7. **Vercel** (só no notebook 1: quem faz o deploy é o A): a linha de comando roda por `npx vercel` (sem
+   instalar). Faça o login uma vez:
 
    ```powershell
    npx vercel login
@@ -129,14 +138,25 @@ depende de um computador específico. Faça na véspera, com calma.
 
    Resultado: `hackbrasil\kit-final`, `hackbrasil\teto` e, no sábado, `hackbrasil\<projeto-do-dia>`.
 
-9. **Navegador para o `/checar-demo`** (baixa ~150 MB; faça em casa):
+9. **Navegador para o `/checar-demo`** (baixa ~150 MB; faça em casa; obrigatório no notebook 2, que roda o
+   `/checar-demo`):
 
    ```powershell
    npx playwright install chromium
    ```
 
-10. **Logins no navegador:** GitHub, Vercel, Supabase (se for usar banco), Google AI Studio (chave do Gemini, com um
-    Gmail pessoal) e OpenRouter. Ative a verificação em duas etapas no GitHub, na Vercel e no Supabase.
+10. **Logins no navegador:** GitHub nos dois. No notebook 1, também Vercel, Supabase (se for usar banco), Google AI
+    Studio (chave do Gemini, com um Gmail pessoal) e OpenRouter: as chaves ficam só no notebook 1. Ative a
+    verificação em duas etapas no GitHub, na Vercel e no Supabase.
+
+11. **Acesso aos repositórios:** as contas do A e do B precisam clonar o `kit-final` e o `teto` (se forem
+    privados, o dono convida as duas contas em Settings → Collaborators). No sábado, o A convida o B e o C para o
+    repositório do projeto (etapa 6 da MONTAGEM). Confira, no notebook 2, na pasta `hackbrasil`:
+    `git -C kit-final pull` e `git -C teto pull` funcionam sem pedir senha.
+
+**O celular do C** (ele não tem notebook): bateria cheia e carregador portátil; o GitHub logado no navegador, com a
+verificação em duas etapas; Google Docs e Google Slides instalados; gravação de tela testada (com o som do
+microfone, se o vídeo for narrado); dados móveis para testar o app fora do Wi-Fi do evento.
 
 O que muda entre bash e PowerShell (cópia de arquivos, variáveis de ambiente, fim de linha, `&&`, `curl`): tabela no
 fim de [docs/MONTAGEM.md](docs/MONTAGEM.md).
@@ -156,19 +176,20 @@ fim de [docs/MONTAGEM.md](docs/MONTAGEM.md).
 
 ## Como usar no dia
 
-Abra o Claude Code **na pasta `kit-final`** (ele lê o `CLAUDE.md` sozinho).
+No notebook 1, abra o Claude Code **na pasta `kit-final`** (ele lê o `CLAUDE.md` sozinho). O notebook 2 só entra
+depois do `/plano`, já na pasta do projeto clonado.
 
 | Horário | Onde | O quê |
 |---|---|---|
 | 8h (chegar antes das 8h30) | FMUSP | Atividades começam. Tomada, internet, 4G testado. `git pull` no kit e no teto |
-| 9h20 | `kit-final` | Colar o enunciado em `notas\enunciado.md` e rodar **`/desafio`** |
+| 9h20 | notebook 1, `kit-final` | Colar o enunciado em `notas\enunciado.md` (o C fotografa o slide e manda) e rodar **`/desafio`** |
 | ~9h50 | — | **O time escolhe** uma das 3 finalistas (o comando para e espera) |
-| 10h | `kit-final` | **`/montar <nome-do-projeto>`**: cria `..\<nome>` e sobe a base na Vercel (~15 min) |
-| ~10h15 | `..\<nome>` (sessão nova do Claude Code) | **`/plano`**: tarefas por papel, worktrees, gatilhos de plano B |
-| 10h30–12h | cada um no seu worktree | Fluxo principal com testes, tela do momento de impacto, README em rascunho |
-| **12h** | `..\<nome>` | **Checagem do plano B** (tabela do `docs\PLANO.md`) |
-| ~13h | `..\<nome>` | **`/triagem`** (execução técnica visível, README) e **`/checar-demo`** |
-| **13h30** | `..\<nome>` | **Código congelado.** Gravar o vídeo de reserva. **`/pitch`** (roteiro) |
+| 10h | notebook 1, `kit-final` | **`/montar <nome-do-projeto>`**: cria `..\<nome>` e sobe a base na Vercel (~15 min); o C pesquisa jurados e começa o pitch |
+| ~10h15 | notebook 1, `..\<nome>` (sessão nova do Claude Code) | **`/plano`**: tarefas de A, B e C, branches, gatilhos de plano B. Depois, o B clona o repositório no notebook 2 |
+| 10h30–12h | notebook 1 na `main`; notebook 2 na branch do B; C no celular | Fluxo principal com testes (A), tela do momento de impacto (B), pitch, mentor e teste no celular (C) |
+| **12h** | notebook 1 e celular | **Checagem do plano B** (tabela do `docs\PLANO.md`) |
+| ~13h | notebook 1 e notebook 2 | **`/triagem`** no 1 (execução técnica visível, README) e **`/checar-demo`** no 2 |
+| **13h30** | notebook 1 e celular | **Código congelado.** O C grava o vídeo de reserva. **`/pitch`** no notebook 1, com o C |
 | 14h | — | Fim da competição: entrega conferida (link, repositório, vídeo) |
 | 14h–15h | — | Dois ensaios cronometrados do pitch (sem mexer no código) |
 | 14h40 | — | Anúncio do Top 10 |
@@ -183,9 +204,10 @@ Detalhe de cada horário e de quem faz o quê: [docs/CHECKLIST-DIA.md](docs/CHEC
 2. Registrar as respostas da organização (IA, material preparado, desafio único ou por trilha, formato da entrega,
    critérios) na seção 11 do [briefing](docs/BRIEFING.md) e no [checklist](docs/CHECKLIST-DIA.md). Se a régua de
    avaliação vier, recalibrar os pesos (o `CLAUDE.md` diz onde ficam e como mudar).
-3. Preencher quem fica com cada papel no `CLAUDE.md`.
-4. Fazer o [simulado de quinta](docs/SIMULADO.md), **no notebook Windows do dia**, e ajustar o kit com o que ele
-   mostrar.
+3. Preencher quem é A, B e C no `CLAUDE.md`.
+4. Preparar os dois notebooks (passos 1 a 11 acima) e o celular do C.
+5. Fazer o [simulado de quinta](docs/SIMULADO.md), **com os dois notebooks e o celular do dia**, e ajustar o kit com
+   o que ele mostrar.
 
 ## Regras do repositório
 

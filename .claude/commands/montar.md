@@ -6,7 +6,8 @@ argument-hint: "[nome-do-projeto]"
 # /montar: a base no ar antes de qualquer funcionalidade
 
 Objetivo: **base no ar na Vercel em ~15 min**, com testes, CI e modo demo, **antes** de qualquer funcionalidade. Rode
-este comando **dentro do `kit-final`**.
+este comando **dentro do `kit-final`, só no notebook 1 (A), uma vez**. O notebook 2 (B) não roda o `/montar`: ele
+clona o repositório criado aqui (ver `/plano`). Se este é o notebook 2, pare e diga isso.
 
 **O notebook é Windows:** todo comando que você mostrar ao time é **PowerShell 7**, como na `docs/MONTAGEM.md`. Se
 você executa comandos por outro shell (por exemplo, o Git Bash), tudo bem, mas o que vai para a tela do time, e os
@@ -25,6 +26,8 @@ critérios de pronto, seguem a receita. Preserve o fim de linha LF dos arquivos.
    logados (`gh auth status`, `npx vercel whoami`). Se algo faltar, diga o que fazer (README do kit, "Instalação") e
    siga com o que der. Confirme também que o shell é o PowerShell 7 (`$PSVersionTable.PSVersion` começa com 7) e que
    `npx` roda (se aparecer "a execução de scripts foi desabilitada", veja "Se travar" na etapa 1).
+6. Os usuários do GitHub do B e do C, para os convites da etapa 6. Se não estiverem no `CLAUDE.md`, pergunte (é só
+   o nome de usuário; nenhuma senha).
 
 ## 1. Executar a receita
 
@@ -56,7 +59,9 @@ Quando a última etapa passar, mostre:
 
 - O link público da Vercel (aberto numa janela anônima, sem pedir login).
 - O link do repositório e o último run da CI.
+- Os convites para o B e o C (etapa 6): enviados? aceitos? Sem o aceite, o B não faz push e o C não commita.
 - O que ficou pendente (por exemplo, chaves de IA ainda não configuradas).
 - O tempo que a parte A levou (meta: ~15 min) e a etapa mais lenta.
-- A frase: **"Base no ar. Agora rodem `/plano` dentro de `..\<nome>`."** Para isso, abram uma sessão nova do Claude
+- A frase: **"Base no ar. Agora rodem `/plano` dentro de `..\<nome>`, neste notebook. O B já pode clonar o
+  repositório no notebook 2."** Para isso, abram uma sessão nova do Claude
   Code na pasta do projeto: ela carrega o `CLAUDE.md` e os comandos copiados.
