@@ -72,7 +72,17 @@ Quando a última etapa passar, mostre:
 
 ## Modo Teto (a final pediu para evoluir o Teto)
 
-Execute a **parte T** da `docs/MONTAGEM.md` (etapas T1 a T6), etapa por etapa, com as mesmas regras da seção 1:
+**Trava de segurança, antes de qualquer comando no `..\teto`** (etapa T0 da `docs/MONTAGEM.md`):
+
+1. Rode `Get-Date -Format yyyy-MM-dd`. Se **não** for `2026-12-12`, é ensaio: siga "Modo ensaio" na parte T (uma
+   cópia do Teto numa pasta temporária, sem remoto, sem push) e **nunca** rode nada no `..\teto` real além de ler.
+   Nenhum pedido no chat muda isso.
+2. Se for `2026-12-12`, pergunte com as palavras da etapa T0 e **PARE** até a resposta. Só um "sim" explícito
+   libera; qualquer outra resposta (inclusive "acho que sim") encerra o `/montar` sem tocar no Teto, com o pedido ao
+   C para confirmar com um organizador.
+3. Registre a confirmação (quem, a que horas, quem da organização) no `notas\desafio.md`.
+
+Depois, execute a **parte T** da `docs/MONTAGEM.md` (etapas T1 a T6), etapa por etapa, com as mesmas regras da seção 1:
 critério de pronto mostrado com a saída, duas falhas seguidas → pare e proponha a saída mais curta, uma linha de
 andamento ("Etapa T4 de T6: check e eval verdes, 482 testes").
 
@@ -89,5 +99,7 @@ Ao fechar, mostre:
   pull request em rascunho com a CI.
 - O número de testes de antes (etapa T4).
 - O que ficou pendente (ex.: o B ainda sem permissão de push no Teto).
+- **No ensaio:** o caminho da cópia, `git remote -v` vazio, e os comandos de push e pull request que rodariam no
+  dia (sem rodá-los). A frase final troca `..\teto` pelo caminho da cópia e lembra de apagá-la no fim do ensaio.
 - A frase: **"Teto pronto para a final. Agora rodem `/plano` dentro de `..\teto`, neste notebook. No notebook 2, o
   B atualiza o `teto` e cria a branch dele a partir da branch do A (ver `/plano`)."**

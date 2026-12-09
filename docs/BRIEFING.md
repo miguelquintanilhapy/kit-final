@@ -194,7 +194,9 @@ São ~65 projetos olhados em poucos minutos cada. Em 30 segundos quem abrir prec
   dois casos: o `/desafio` pergunta primeiro; no modo Teto, as ideias são funcionalidades para o Teto (com a porta
   "não quebra o que já funciona"), o `/montar` cria uma branch no `../teto` (parte T da MONTAGEM) e a regra
   principal passa a ser o `../teto/AGENTS.md`. Em 09/12, o repositório do Teto não estava arquivado e aceitava push:
-  o bloqueio é regra do evento, e nada deve ser escrito nele antes da final.
+  o bloqueio é regra do evento, e nada deve ser escrito nele antes da final. **Trava (09/12):** a parte T só toca
+  no repositório real em 12/12 e depois de o time responder "sim" à pergunta da liberação (etapa T0); no simulado e
+  em qualquer ensaio, ela roda numa cópia local em pasta temporária, sem remoto e sem push ("Modo ensaio").
 - **Atualização de 09/12: modo especificação.** O desafio pode ser um enunciado técnico fechado (especificação, API
   a implementar, integração com a API do patrocinador, avaliação por testes automáticos). Aí gerar 40 ideias é
   desperdício e risco: o `/desafio` pergunta o tipo do enunciado e, se for especificação, entrega requisitos

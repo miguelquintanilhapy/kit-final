@@ -421,7 +421,35 @@ acima deste kit:
 - Fim de linha: os arquivos do Teto têm fim de linha misto. **Não** crie `.gitattributes` (a etapa 2 da parte A não
   vale aqui); ao editar por script, preserve o que o arquivo já usa.
 
-### Etapa T1. O Teto está liberado? (~1 min)
+### Etapa T0. Trava de segurança: dia da final e liberação confirmada (~1 min)
+
+**Nenhum comando roda no `..\teto` antes desta etapa passar**: nem `git switch`, nem `git pull`, nem `npm ci`. A
+tag `final-antes`, a branch e o pull request mexem no repositório real do Teto, que o regulamento deixa bloqueado
+até a final. Por isso a parte T só roda no repositório real quando **as duas** condições valem:
+
+1. **Hoje é o dia da final.** No notebook 1:
+
+   ```powershell
+   Get-Date -Format yyyy-MM-dd
+   ```
+
+   Tem que responder `2026-12-12`. Qualquer outra data é **ensaio**: siga a seção "Modo ensaio" (abaixo), na
+   cópia local. Não há exceção pedida pelo chat ("é só um teste", "pode ir"): fora de 12/12, é sempre cópia.
+
+2. **O time confirma que a organização liberou o Teto.** O `/montar` pergunta, com estas palavras, e espera:
+
+   > "A organização liberou o Teto para edição na final (regulamento ou um organizador disse isso hoje)? Vou criar
+   > a tag `final-antes`, uma branch e um pull request em rascunho no repositório real do Teto. Responda **sim**
+   > para continuar."
+
+   Só um **"sim"** explícito libera. "Acho que sim", "provavelmente", "deve estar", silêncio ou outra resposta
+   qualquer **não** liberam: o `/montar` para, pede ao C para confirmar com um organizador e não toca no `..\teto`.
+
+**Pronto quando:** a data é `2026-12-12` **e** o time respondeu "sim". Registre no fim do `notas\desafio.md`
+(ele vira `docs\final\DECISAO.md`): `Liberação do Teto: sim, confirmada por <quem do time> às <HH:MM>; quem da
+organização disse: <nome ou "regulamento, item X">.`
+
+### Etapa T1. O Teto está liberado tecnicamente? (~1 min)
 
 ```powershell
 gh api repos/miguelquintanilhapy/teto --jq '.archived, .permissions.push'
@@ -430,9 +458,8 @@ gh api repos/miguelquintanilhapy/teto --jq '.archived, .permissions.push'
 O bloqueio da fase 1 é uma **regra do evento**, não necessariamente técnica: em 09/12 o repositório não estava
 arquivado e aceitava push (conferido com este comando). Por isso o critério é duplo.
 
-**Pronto quando:** (1) o regulamento ou a organização disse, no dia, que o Teto pode ser editado na final, **e**
-(2) o comando responde `false` e `true` (não arquivado, e a conta do A pode fazer push). Se faltar o (1), **pare** e
-peça ao C para perguntar a um organizador. Se responder `true` na primeira linha, ou `false` na segunda, **pare**: o
+**Pronto quando:** a etapa T0 passou (dia da final e "sim" do time) **e** o comando responde `false` e `true` (não
+arquivado, e a conta do A pode fazer push). Se responder `true` na primeira linha, ou `false` na segunda, **pare**: o
 repositório continua bloqueado. Avise o time e a
 organização; quem desbloqueia é o dono do repositório. Não contorne (nada de fork ou repositório novo com o código
 do Teto sem a organização dizer que pode).
@@ -533,6 +560,42 @@ gh pr create --draft --base main --title "Final: <assunto>" --body "Funcionalida
 `final-antes`.
 
 **Parte T concluída.** Daqui em diante, o `/plano` (dentro do `..\teto`) quebra a funcionalidade em tarefas.
+
+### Modo ensaio: a parte T numa cópia local (simulado e qualquer dia que não seja 12/12)
+
+No simulado e em qualquer ensaio, a parte T roda numa **cópia descartável** do Teto, numa pasta temporária, **sem
+remoto** (não há para onde fazer push). O repositório real `..\teto` só é lido (é a origem da cópia).
+
+```powershell
+$ensaio = Join-Path $env:TEMP "teto-ensaio-$(Get-Date -Format MMdd-HHmm)"
+git clone --no-hardlinks ..\teto $ensaio
+Copy-Item ..\teto\.env.local $ensaio
+Set-Location $ensaio
+git remote remove origin
+git remote -v
+```
+
+**Pronto quando:** `git remote -v` não mostra nada (sem remoto, nenhum push sai daqui) e `(Get-Location).Path`
+mostra a pasta temporária, não o `..\teto`. Um push por engano responde `fatal: 'origin' does not appear to be a git
+repository`: é a trava funcionando (conferido em 09/12 no Linux: a cópia leva menos de 1 s, sem contar o `npm ci`).
+
+Depois, as etapas T1 a T6, com estas diferenças:
+
+| Etapa | No ensaio |
+|---|---|
+| T0 | Não pergunta a liberação: a data já decidiu que é ensaio. Anote `Liberação do Teto: ensaio (cópia em <pasta>)` |
+| T1 | O `gh api` só lê: pode rodar, para ensaiar a leitura |
+| T2 | Sem `git pull` (a cópia já é a `main` local). A tag `final-antes` é só local: **sem** `git push origin final-antes` |
+| T3 | Igual, dentro da cópia |
+| T4 e T5 | Iguais. O banco do `.env.local` é o **Supabase da produção**: no ensaio, só olhar; nada de confirmar lançamento, enviar nota, `seed`, migração, `check:ai` ou `eval:record` |
+| T6 | Só o `git commit` (local). **Sem** `git push`, **sem** `gh pr create`, sem Vercel. Mostre os comandos que rodariam no dia, sem rodar |
+
+O `/plano`, o `/triagem` e o resto do ensaio rodam **dentro da cópia**. Os comandos do modo Teto conferem o remoto
+antes de qualquer push: sem `origin`, é ensaio, e o push, o pull request e o merge viram só o comando escrito.
+
+No fim do ensaio, com o time de acordo, apague a cópia (`Remove-Item -Recurse -Force $ensaio`, ou a pasta pelo
+caminho anotado) e confira que o `..\teto` ficou intocado: `git -C ..\teto status --short` vazio e
+`git -C ..\teto tag -l 'final*'` vazio.
 
 ## Armadilhas do Next.js 16 (conferidas na documentação do 16.5)
 

@@ -185,7 +185,14 @@ com estas mudanças:
 ## Modo Teto (a final pediu para evoluir o Teto)
 
 Vale se o `/montar` preparou a branch do dia no `..\teto` (existe `docs\final\DECISAO.md` lá). Rode o `/plano`
-**dentro do `..\teto`**, no notebook 1. Tudo acima vale, com estas mudanças:
+**dentro do `..\teto`** (no ensaio, dentro da cópia que o `/montar` criou), no notebook 1. Tudo acima vale, com
+estas mudanças:
+
+**Ensaio ou dia da final?** Antes de qualquer `git push`, `gh pr` ou tag enviada, rode `git remote -v`. Se não
+mostrar nada, esta pasta é a **cópia de ensaio** do `/montar` (parte T, "Modo ensaio"): faça tudo localmente e, no
+lugar de push, pull request e merge, só escreva os comandos que rodariam no dia. Se mostrar o `origin` do Teto e
+hoje não for 12/12/2026, ou se o `docs\final\DECISAO.md` não tiver a linha `Liberação do Teto: sim`, **pare**: o
+repositório real só é usado no dia da final, depois da liberação confirmada.
 
 - **A regra principal é o `AGENTS.md` do Teto** (check verde, eval na CI, `PROMPT_VERSION`, migração nova só com o
   dono do banco, pull request para a `main` com merge sem squash, nada de push direto na `main`). Os papéis e os

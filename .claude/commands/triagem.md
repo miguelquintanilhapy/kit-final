@@ -117,6 +117,12 @@ Rode no notebook 1, dentro do `..\teto`, na branch do dia. O que se avalia é **
 que nada do que já funcionava quebrou. A regra principal é o `AGENTS.md` do Teto. A tag `final-antes` (do `/montar`)
 marca o ponto de partida.
 
+**Ensaio ou dia da final?** Antes de qualquer `git push`, `gh pr` ou tag enviada, rode `git remote -v`. Se não
+mostrar nada, esta pasta é a **cópia de ensaio** do `/montar` (parte T, "Modo ensaio"): faça tudo localmente e, no
+lugar de push, pull request e merge, só escreva os comandos que rodariam no dia. Se mostrar o `origin` do Teto e
+hoje não for 12/12/2026, ou se o `docs\final\DECISAO.md` não tiver a linha `Liberação do Teto: sim`, **pare**: o
+repositório real só é usado no dia da final, depois da liberação confirmada.
+
 **1. Execução técnica: o que conferir, no lugar da lista da seção 1** (mostre a saída de cada um):
 
 - [ ] `npm run check` verde, e o **número de testes** comparado com o de antes (anotado no `/montar`, etapa T4): a

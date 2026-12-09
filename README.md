@@ -45,7 +45,9 @@ Não altere nada nele.
 a final e pode ser liberado lá), o `/desafio` pergunta isso primeiro e o kit muda de modo: funcionalidades para o
 Teto, uma branch no `../teto` a partir da `main`, e o `../teto/AGENTS.md` como regra principal. Os dois notebooks
 ficam com o Teto rodando desde a véspera (ver [CHECKLIST-DIA](docs/CHECKLIST-DIA.md)), **sem nenhum código escrito
-nele antes da final**.
+nele antes da final**. Uma trava protege o Teto: o `/montar` só cria tag, branch e pull request no repositório
+real em 12/12 e depois de um "sim" explícito do time sobre a liberação; em qualquer ensaio, trabalha numa cópia
+local sem remoto.
 
 **Enunciado fechado (modo especificação):** se o desafio já diz o que construir (especificação, API, integração com
 a API do patrocinador, testes automáticos), o `/desafio` não gera ideias: transforma o enunciado em requisitos com

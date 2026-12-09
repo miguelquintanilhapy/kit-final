@@ -82,7 +82,10 @@ O `../teto` é a referência de qualidade: leia `../teto/AGENTS.md`, `../teto/do
 arquivos do Teto para o projeto do dia (o projeto nasce do zero na final) e **nunca altere o `../teto`** (ele está
 bloqueado para edições até a final). **A única exceção é o modo Teto, no dia:** depois que a organização liberar e o
 `/montar` preparar a branch, o Teto é o projeto do dia, e as regras dele (`../teto/AGENTS.md`) valem acima destas.
-Antes da final, nenhum código, branch, commit ou push no Teto.
+Antes da final, nenhum código, branch, commit ou push no Teto. **Trava:** a parte T do `/montar` (tag
+`final-antes`, branch, pull request em rascunho) só roda no repositório real em 12/12/2026 **e** depois de o time
+responder "sim" à pergunta "a organização liberou o Teto?"; nada antes disso toca no `../teto`. No simulado e em
+qualquer ensaio, o modo Teto roda numa **cópia local** em pasta temporária, sem remoto e sem push.
 
 - **Núcleo puro em `src/core`:** regra de negócio sem I/O, sem relógio, sem rede. Todo efeito (banco, IA, relógio,
   e-mail) entra por **portas** (interfaces) com implementações trocáveis. Regra de negócio nunca vai em rota nem em

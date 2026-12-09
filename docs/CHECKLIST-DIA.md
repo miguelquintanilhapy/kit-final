@@ -84,7 +84,9 @@ De novo **nos dois notebooks**:
 
 **Modo Teto** (prepare mesmo sem saber se vai ser usado; a final pode pedir para evoluir o Teto). **Não escreva
 nenhum código no Teto antes da final:** nada de branch, commit, tag, push, nem comando que mude arquivo versionado.
-Ao terminar, `git -C teto status` tem que dizer que não há nada a commitar. Nos **dois notebooks**, na pasta
+Ao terminar, `git -C teto status` tem que dizer que não há nada a commitar. Ensaio do modo Teto (simulado incluso)
+só numa **cópia** em pasta temporária, sem remoto (`docs/MONTAGEM.md`, parte T, "Modo ensaio"); no repositório real,
+a parte T só roda em 12/12, depois de o time responder "sim" à pergunta da liberação. Nos **dois notebooks**, na pasta
 `hackbrasil`:
 
 - [ ] Dentro do `teto`: `npm ci` (e não `npm install`, que pode mudar o `package-lock.json`).
