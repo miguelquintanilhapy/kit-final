@@ -28,20 +28,9 @@ cedo, **testes por requisito escritos antes do código** e, só depois de os obr
 **diferencial** que não arrisca requisito. O README entregue tem a tabela requisito → como foi atendido → teste.
 Vale nos dois modos (projeto novo ou Teto).
 
-| Horário | O quê | Comando |
-|---|---|---|
-| 8h | Começam as atividades na FMUSP (**chegar antes das 8h30**) | |
-| 9h20 | Desafio novo revelado | `/desafio` (no `kit-final`) |
-| ~9h50 | **O time escolhe** entre as 3 finalistas | (ninguém além do time decide) |
-| 10h | Começa a competição | `/montar`, depois `/plano` (no projeto) |
-| 12h | Checagem do plano B (gatilhos do `/plano`) | |
-| ~13h | Pronto para a avaliação técnica e conferência da demo | `/triagem`, `/checar-demo` |
-| 13h30 | **Código congelado.** Gravar o vídeo de reserva. Rascunho do pitch | `/pitch` |
-| 14h | Fim da competição: o que foi construído é avaliado | |
-| 14h–15h | Dois ensaios cronometrados do pitch (sem mexer no código) | |
-| 14h40 | Anúncio do Top 10 (quem vai ao palco) | |
-| 15h–16h30 | Pitches de 5 min (se convidados) | |
-| 17h30 | Premiação | |
+**O dia, hora a hora:** `docs/SABADO.md` (no projeto do dia, `../kit-final/docs/SABADO.md`), conduzido pelo
+`/iniciar`. Marcos: desafio revelado às 9h20, competição das 10h às 14h, código congelado às 13h30, Top 10 às 14h40,
+pitches das 15h às 16h30.
 
 **Duas peneiras.**
 
@@ -85,7 +74,7 @@ bloqueado para edições até a final). **A única exceção é o modo Teto, no 
 Antes da final, nenhum código, branch, commit ou push no Teto. **Trava:** a parte T do `/montar` (tag
 `final-antes`, branch, pull request em rascunho) só roda no repositório real em 12/12/2026 **e** depois de o time
 responder "sim" à pergunta "a organização liberou o Teto?"; nada antes disso toca no `../teto`. No simulado e em
-qualquer ensaio, o modo Teto roda numa **cópia local** em pasta temporária, sem remoto e sem push.
+qualquer ensaio, o modo Teto roda numa **cópia local** em pasta descartável, sem remoto e sem push.
 
 - **Núcleo puro em `src/core`:** regra de negócio sem I/O, sem relógio, sem rede. Todo efeito (banco, IA, relógio,
   e-mail) entra por **portas** (interfaces) com implementações trocáveis. Regra de negócio nunca vai em rota nem em
@@ -140,11 +129,10 @@ qualquer ensaio, o modo Teto roda numa **cópia local** em pasta temporária, se
 
 ## Commits
 
-- Cada pessoa commita com **o próprio nome e e-mail** (`git config user.name` / `user.email` em cada notebook; o C,
+- Cada pessoa commita com **o próprio nome e e-mail** (o noreply do GitHub; `git config user.name` / `user.email` em cada notebook; o C,
   sem notebook, usa o notebook 1 por 2 minutos e commita com a própria identidade só naquele commit,
-  `git -c user.name="<nome do C>" -c user.email="<e-mail do GitHub do C>" commit -m "docs: ..."`; o site do GitHub no
-  celular fica como alternativa, ver `/plano`). O histórico tem que mostrar o
-  trabalho de **todos os integrantes**.
+  `git -c user.name="<nome do C>" -c user.email="<e-mail noreply do GitHub do C>" commit -m "docs: ..."`; o site
+  do GitHub no celular fica como alternativa, ver `/plano`). O histórico tem que mostrar o trabalho de **todos os integrantes**.
 - Mensagens `feat:`, `fix:`, `docs:`, `test:`, `chore:`, em português, dizendo o porquê.
 - **Nada de co-autoria falsa** nem commit no nome de outra pessoa.
 - Commits pequenos e frequentes; `npm run check` verde antes de juntar na `main`. Um histórico limpo também é
@@ -156,7 +144,7 @@ Equipe: Miguel, Guilherme e Mateus. Preencham quem é A, B e C na véspera. Todo
 
 | Quem | Com | Faz |
 |---|---|---|
-| **A** _(nome)_ | Notebook 1 | Roda `/desafio`, `/montar` e `/plano` (uma vez só, para não haver duas versões). Núcleo com testes, fluxo principal (servidor, rotas), cadeia de IA e modo demo, deploy na Vercel, **merges na `main`**, `/triagem` (inclusive o README do projeto), decide o que congela |
+| **A** _(nome)_ | Notebook 1 | Roda `/desafio`, `/montar` e `/plano` pelo `/iniciar` (uma vez só, para não haver duas versões). Núcleo com testes, fluxo principal (servidor, rotas), cadeia de IA e modo demo, deploy na Vercel, **merges na `main`**, `/triagem` (inclusive o README do projeto), decide o que congela |
 | **B** _(nome)_ | Notebook 2 | Clona o repositório do projeto e trabalha numa **branch própria**. Telas, tokens de cor, dados fictícios realistas, o **momento de impacto** da demo, com os subagentes `interface` e `dados-ia`; roda o `/checar-demo` |
 | **C** _(nome)_ | Só o celular | Pesquisa de jurados e patrocinador, conversa com mentores, roteiro do pitch desde as 10h, testa o app no celular, grava o vídeo de reserva, **apresenta o pitch**. Tarefas que não dependem de computador (o `/plano` gera a lista) |
 
@@ -172,9 +160,8 @@ repositório (`docs/DECISAO.md`, `docs/PLANO.md`).
 - **Nota do jurado:** dois blocos em `.claude/agents/jurado-cetico.md`: `RÉGUA-TRIAGEM` (o que foi construído,
   execução técnica 35%) e `RÉGUA-IDEIAS-E-PITCH` (ideias no `/desafio` e o pitch).
 
-Como recalibrar: troque os pesos pelos critérios oficiais (mesmos nomes e proporções da régua), mantendo a soma em
-100%. Um critério oficial que não existe aqui (ex.: "impacto social") entra como linha nova; um daqui que a régua não
-tem cai para 5% ou sai. Faça isso no kit **e** no projeto do dia (o `/montar` copia a pasta `.claude/`).
+Para recalibrar: os critérios oficiais, com os mesmos nomes e pesos, somando 100%, no kit **e** no projeto do dia (o
+`/montar` copia a pasta `.claude/`).
 
 ## Comandos e subagentes
 

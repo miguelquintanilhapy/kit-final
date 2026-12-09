@@ -79,11 +79,12 @@ o do A):
 
 ```powershell
 git add docs/PITCH.md
-git -c user.name="<nome do C>" -c user.email="<e-mail do GitHub do C>" commit -m "docs: rascunho do pitch" -- docs/PITCH.md
+git -c user.name="<nome do C>" -c user.email="<e-mail noreply do GitHub do C>" commit -m "docs: rascunho do pitch" -- docs/PITCH.md
 ```
 
 O `-- docs/PITCH.md` faz o commit levar só o arquivo do C, mesmo que o A tenha outra coisa em `git add`. O A envia
-esse commit junto com o próximo push dele. Pelo menos um commit do C: o rascunho do pitch até as 12h. Assim o commit
+esse commit no próximo push dele, **com um commit do A por cima** (com o repositório privado, a Vercel Hobby pode
+bloquear o deploy quando o último commit enviado é de outra pessoa). Pelo menos um commit do C: o rascunho do pitch até as 12h. Assim o commit
 nasce na história do A e não diverge do remoto (no teste de uso, um commit pelo site enquanto o A tinha commit local
 fez o `git pull --ff-only` falhar).
 
@@ -102,7 +103,7 @@ No notebook 2 (B), uma vez, na pasta que contém o `kit-final` (gere os comandos
 git clone https://github.com/<conta>/<nome>.git
 Set-Location <nome>
 git config user.name "Nome do B"
-git config user.email "email-da-conta-do-github-do-b@exemplo.com"
+git config user.email "<id>+<usuario-do-b>@users.noreply.github.com"
 git switch -c feat/<b>-interface
 npm ci
 ```
@@ -224,7 +225,8 @@ repositório real só é usado no dia da final, depois da liberação confirmada
   (no banco) é do time inteiro. Teste com dados fictícios, reenvie notas já enviadas (o cache por hash não gasta
   IA) e combine quem roda `npm run seed:demo` (só o A, com o time de acordo, porque mexe na produção).
 - **Branches:** a branch do A (`feat/<a>-final-<assunto>`, com o pull request em rascunho para a `main`) é a de
-  integração. No notebook 2, o B parte dela:
+  integração. No notebook 2, o B parte dela (no ensaio, a cópia sem remoto, o B **não** roda este bloco: ele mexeria
+  no `..\teto` real):
 
   ```powershell
   Set-Location ..\teto

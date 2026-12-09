@@ -7,7 +7,8 @@ argument-hint: "[nome-do-projeto]"
 
 Objetivo: **base no ar na Vercel em ~15 min**, com testes, CI e modo demo, **antes** de qualquer funcionalidade. Rode
 este comando **dentro do `kit-final`, só no notebook 1 (A), uma vez**. O notebook 2 (B) não roda o `/montar`: ele
-clona o repositório criado aqui (ver `/plano`). Se este é o notebook 2, pare e diga isso.
+clona o repositório criado aqui (ver `/plano`). Se este é o notebook 2, pare e diga isso, a não ser que o time diga
+que o notebook 1 caiu (SOCORRO do `docs/CHECKLIST-DIA.md`).
 
 **O notebook é Windows:** todo comando que você mostrar ao time é **PowerShell 7**, como na `docs/MONTAGEM.md`. Se
 você executa comandos por outro shell (por exemplo, o Git Bash), tudo bem, mas o que vai para a tela do time, e os
@@ -75,7 +76,7 @@ Quando a última etapa passar, mostre:
 **Trava de segurança, antes de qualquer comando no `..\teto`** (etapa T0 da `docs/MONTAGEM.md`):
 
 1. Rode `Get-Date -Format yyyy-MM-dd`. Se **não** for `2026-12-12`, é ensaio: siga "Modo ensaio" na parte T (uma
-   cópia do Teto numa pasta temporária, sem remoto, sem push) e **nunca** rode nada no `..\teto` real além de ler.
+   cópia do Teto numa pasta descartável, sem remoto, sem push) e **nunca** rode nada no `..\teto` real além de ler.
    Nenhum pedido no chat muda isso.
 2. Se for `2026-12-12`, pergunte com as palavras da etapa T0 e **PARE** até a resposta. Só um "sim" explícito
    libera; qualquer outra resposta (inclusive "acho que sim") encerra o `/montar` sem tocar no Teto, com o pedido ao

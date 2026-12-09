@@ -38,7 +38,9 @@ fictícios, momento de impacto); C _(nome)_, só celular (pesquisa, mentores, pi
 - [ ] Instalação do README (passos 1 a 11) conferida, no **PowerShell 7**:
   - [ ] `$PSVersionTable.PSVersion` começa com 7.
   - [ ] `node -v` (24+), `git --version`, `gh auth status` (com a conta do dono daquele notebook).
-  - [ ] `git config --global user.name` e `user.email` mostram o dono daquele notebook (A no 1, B no 2).
+  - [ ] `git config --global user.name` e `user.email` mostram o dono daquele notebook (A no 1, B no 2). O e-mail é o
+    **noreply** do GitHub da pessoa (github.com → Settings → Emails, `<id>+<usuario>@users.noreply.github.com`): o
+    histórico pode ficar público, e o e-mail pessoal não aparece.
   - [ ] `Get-ExecutionPolicy -Scope CurrentUser` responde `RemoteSigned` (senão o `npx` não roda).
   - [ ] `git config --global core.longpaths` responde `true`.
   - [ ] Claude Code abrindo e logado (a conta de cada um); na pasta do kit, `/` lista `/desafio`, `/montar` etc.
@@ -75,11 +77,13 @@ De novo **nos dois notebooks**:
 **Celular do C** (_(nome)_):
 
 - [ ] Carregador portátil cheio e cabo.
-- [ ] O nome e o **e-mail da conta do GitHub do C** anotados no notebook 1 (o commit dele sai lá, com
+- [ ] O nome e o **e-mail noreply do GitHub do C** (Settings → Emails) anotados no notebook 1 (o commit dele sai lá, com
   `git -c user.name=... -c user.email=...`; ver `/plano`, "Commits do C").
 - [ ] Alternativa: GitHub logado no navegador do celular, com a verificação em duas etapas; testado editar um arquivo
   e commitar pelo site (num repositório de teste).
 - [ ] Google Docs e Google Slides instalados e logados.
+- [ ] Caminho da foto do enunciado até o notebook 1 combinado e testado (ex.: e-mail para si mesmo ou Google Drive).
+  No Claude Code, a foto entra arrastando o arquivo para o terminal.
 - [ ] Gravação de tela testada, com o microfone, se o vídeo for narrado; espaço livre para o vídeo.
 - [ ] Dados móveis ativos (para testar o app fora do Wi-Fi do evento).
 - [ ] O modelo `docs/modelos/roteiro-pitch.md` do kit salvo no celular (abre sem internet).
@@ -89,7 +93,7 @@ De novo **nos dois notebooks**:
 **Modo Teto** (prepare mesmo sem saber se vai ser usado; a final pode pedir para evoluir o Teto). **Não escreva
 nenhum código no Teto antes da final:** nada de branch, commit, tag, push, nem comando que mude arquivo versionado.
 Ao terminar, `git -C teto status` tem que dizer que não há nada a commitar. Ensaio do modo Teto (simulado incluso)
-só numa **cópia** em pasta temporária, sem remoto (`docs/MONTAGEM.md`, parte T, "Modo ensaio"); no repositório real,
+só numa **cópia** em pasta descartável, sem remoto (`docs/MONTAGEM.md`, parte T, "Modo ensaio"); no repositório real,
 a parte T só roda em 12/12, depois de o time responder "sim" à pergunta da liberação. Nos **dois notebooks**, na pasta
 `hackbrasil`:
 
@@ -173,11 +177,11 @@ Pessoas:
 
 | Problema | Saída |
 |---|---|
-| **Deploy quebrado** (o link dá erro) | Na Vercel, **Instant Rollback** para o deploy anterior (volta só um) ou promova o da última tag `demo-ok-*`. Depois ache o commit ruim e faça `git revert <commit>` e push |
+| **Deploy quebrado** (o link dá erro) | Na Vercel, **Instant Rollback** para o deploy anterior (no Hobby, volta só um). Se não alcançar, ache o commit ruim e faça `git revert <commit>` e push |
 | **Cota de IA esgotada** (429 ou 503 em tudo) | O app segue no modo demo (respostas gravadas): confira que a demo não depende da IA ao vivo. A chave paga de reserva entra só se o time decidir, com o limite de gasto já posto |
 | **`main` quebrada** (`npm run check` vermelho) | `git revert <commit-ruim>` e push (nunca `--force` nem `reset --hard`). O B para de juntar até a `main` voltar a ficar verde |
-| **Notebook travado** | O outro notebook assume: `git clone` (ou `git pull`) do projeto, `npm ci`, e `/iniciar` numa conversa nova. O estado está em `docs/ESTADO.md`, no GitHub |
-| **Claude no limite** (lento, repetindo, ou sem cota) | Conversa nova e `/iniciar` (o estado está nos arquivos). Sem cota: troque para o modelo mais rápido (`/model`) ou siga o PLANO MANUAL |
+| **Notebook travado** | O outro notebook assume: `git clone` (ou `git pull`) do projeto, `npm ci`, e `/iniciar` numa conversa nova, dizendo ao Claude que o notebook 2 virou o 1. O estado está em `docs/ESTADO.md`, no GitHub; antes do projeto existir, cole o enunciado de novo. Depois do `/montar`, a Vercel publica pelo push na `main`, sem precisar do login nela |
+| **Claude no limite** (lento, repetindo, ou sem cota) | Conversa nova e `/iniciar` (o estado está nos arquivos). Sem cota: troque para o modelo mais rápido (`/model`); sem cota nenhuma, `/login` com a conta de outro integrante no mesmo notebook (o notebook 2 já tem a conta do B) |
 
 ## PLANO MANUAL (se o `/iniciar` se comportar mal)
 

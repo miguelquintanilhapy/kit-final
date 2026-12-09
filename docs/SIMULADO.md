@@ -64,9 +64,9 @@ de novo a cada fase. Regras:
   alguém de fora do time se possível (familiar, colega), que depois diz a manchete com as próprias palavras. Ensaiem
   as duas versões (com e sem slides).
 - **Modo Teto, numa cópia:** no notebook 1, ensaie a parte T inteira da `docs/MONTAGEM.md` no **modo ensaio**: o
-  `/montar` vê que não é 12/12 e clona o Teto numa pasta temporária, sem remoto; T1 a T6 rodam lá (tag e commit só
+  `/montar` vê que não é 12/12 e clona o Teto numa pasta descartável, sem remoto; T1 a T6 rodam lá (tag e commit só
   locais, sem push nem pull request). Meça o tempo. Confira também a trava: o `/montar` **não** pergunta a
-  liberação nem toca no `..\teto` real. No fim, apague a cópia e confira `git -C ..\teto status --short` e
+  liberação nem toca no `..\teto` real. No fim, o time apaga a cópia à mão e confere `git -C ..\teto status --short` e
   `git -C ..\teto tag -l 'final*'`, os dois vazios.
 - **Avaliação técnica às 14h:** alguém de fora (ou o subagente `jurado-cetico` em modo triagem) olha o repositório
   como a primeira peneira: funciona ponta a ponta? código organizado? testes? README técnico?

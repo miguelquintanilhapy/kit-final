@@ -11,7 +11,7 @@ só atualiza a cópia local do remoto.
    - **No notebook 2, dentro do repositório do projeto:** `git fetch origin` e depois
      `git show origin/main:docs/ESTADO.md` (e `git show origin/main:docs/DECISOES.md`, para as últimas decisões).
    - **No modo Teto** (a pasta é o `teto`): o estado fica na branch do A. Ache a branch com
-     `git branch -r --list "origin/feat/*-final-*"` e leia com `git show <essa-branch>:docs/final/ESTADO.md`.
+     `git branch -r --list "origin/feat/*-final-*"` (a do A, não a `*-final-interface` do B) e leia com `git show <essa-branch>:docs/final/ESTADO.md`.
    - **No notebook 1:** leia `docs/final/ESTADO.md`, `docs/ESTADO.md` ou `notas/ESTADO.md` (o que existir).
    - **Nenhum encontrado:** o projeto ainda não existe e o estado está só no notebook 1 (`notas/`, fora do git).
      Diga isso e "pergunte ao A em que fase ele está".
