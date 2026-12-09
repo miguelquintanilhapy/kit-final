@@ -103,10 +103,15 @@ circular. O que é robusto: gerar muitas, filtrar com rigor e evitar o óbvio.
    - teste da avó: a dor se entende em uma frase;
    - demo de 30 s com algo mudando na tela;
    - fluxo principal cabe em 2 h;
-   - não depende de dado real, parceria ou API que não controlamos;
+   - demonstrável em 4 h: parceria, regulação, API ou tecnologia que não controlamos **não elimina** se dá para
+     simular na demo com honestidade; só sai o que não dá para demonstrar (ajuste de 09/12, depois do teste do
+     `/desafio`);
    - responde ao enunciado, não a um problema vizinho.
-5. **Nota de 1 a 5:** dor 25%, encaixe no desafio e no patrocinador 20%, familiar + criativo 20%,
-   originalidade 15%, viabilidade em 4 h 10%, negócio depois do evento 10%.
+5. **Nota de 1 a 5:** dor 25%, encaixe com a dor do usuário 10%, encaixe com o objetivo estratégico do
+   patrocinador 10%, familiar + criativo 20%, originalidade 15%, viabilidade em 4 h 10%, negócio depois do evento
+   10%. Pelo menos uma das 3 finalistas ataca diretamente o objetivo do patrocinador (ajuste de 09/12: no teste com
+   o desafio do Tesouro, o 1º lugar real atacou o objetivo do patrocinador, e o nosso processo tinha eliminado esse
+   tipo de ideia).
 6. **Jurado cético** (subagente independente, sem saber a preferência) ataca as 5 melhores: "por que não uma
    planilha?", "quem paga?", "quantas equipes vão fazer igual?".
 7. **Teste da manchete:** primeira frase do pitch e roteiro da demo de 30 s para cada finalista.

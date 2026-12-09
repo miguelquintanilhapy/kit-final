@@ -231,3 +231,20 @@ foi a 36 já ter sobrevivido ao ataque.
    patrocinador entram como "conferir" no `notas/desafio.md` (o papel 3 confere antes do pitch).
 4. **Tempo:** este teste não foi cronometrado de forma comparável (incluiu buscar o edital). A meta de ≤ 25 min
    precisa ser medida no simulado.
+
+## Ajuste do time (09/12)
+
+O 1º lugar real ("TPFchain - Tesouro Direto para o mundo") atacava o **objetivo estratégico do patrocinador**
+(atrair investidores, inclusive estrangeiros), e a porta "Independência" eliminou esse tipo de ideia (9 e 35). O
+`/desafio` mudou assim:
+
+1. A decodificação escreve explicitamente **o objetivo estratégico do patrocinador** (o que ele ganha como
+   instituição), e pelo menos 8 das 40 ideias atacam esse objetivo.
+2. O encaixe virou dois critérios de 10%: **dor do usuário do enunciado** e **objetivo do patrocinador**. Pelo menos
+   uma das 3 finalistas ataca o objetivo do patrocinador diretamente.
+3. A porta "Independência" virou **"Demonstrável em 4 h"**: parceria, regulação, câmbio ou tecnologia que não
+   controlamos não eliminam se dá para simular na demo com honestidade (a ideia ganha a marca `(simulado: o quê)`).
+
+Com essas regras, a 9 (estrangeiro compra fração com stablecoin, câmbio simulado) teria passado pelas portas, e
+nenhuma das 3 finalistas acima ataca o objetivo de atrair investidores: a 3ª daria lugar a uma ideia `(objetivo)`. O
+teste não foi refeito: refaçam no simulado com outro desafio e vejam se a mudança puxa para o lado certo.

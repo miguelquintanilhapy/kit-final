@@ -20,7 +20,7 @@ Há duas réguas: uma para **o que foi construído** (modo triagem) e outra para
 | Critério | Peso | Pergunta |
 |---|---|---|
 | Execução técnica visível | 35% | Funciona ponta a ponta no link público? O código está organizado (núcleo separado, nomes claros, sem lixo)? Há testes, e passam? A CI está verde? O README técnico explica como rodar, a arquitetura e as decisões? |
-| Encaixe no desafio e na trilha | 20% | Responde ao enunciado? Usa as palavras dele? Encaixa na trilha (se a avaliação for por trilha)? |
+| Encaixe no desafio e na trilha | 20% | Responde ao enunciado? Usa as palavras dele? Serve ao objetivo do patrocinador? Encaixa na trilha (se a avaliação for por trilha)? |
 | Dor e impacto | 15% | O problema é real, frequente, de muita gente? |
 | Interface e clareza em 30 s | 15% | Entendi a dor e a solução em 30 s? A tela abre no momento de impacto, sem login nem tela vazia? Funciona no celular? |
 | Criatividade e originalidade | 15% | Um jeito que ninguém viu, que resolve a dor (não enfeite)? Quantos times fariam igual? |
@@ -32,7 +32,8 @@ Há duas réguas: uma para **o que foi construído** (modo triagem) e outra para
 | Critério | Peso | Pergunta |
 |---|---|---|
 | Dor | 25% | Eu (ou alguém que conheço) vivo isso? Dói de verdade, com frequência? |
-| Encaixe no desafio e no patrocinador | 20% | Responde ao enunciado? O patrocinador (e a trilha, se a avaliação for por trilha) ganha algo claro? |
+| Encaixe: dor do usuário do enunciado | 10% | Responde ao enunciado? Usa as palavras dele? Encaixa na trilha, se a avaliação for por trilha? |
+| Encaixe: objetivo do patrocinador | 10% | Ataca diretamente o que o patrocinador quer como instituição (o objetivo estratégico que o time escreveu)? |
 | Familiar + criativo | 20% | Algo que todo mundo vive + um jeito que ninguém viu? A criatividade resolve a dor ou é enfeite? |
 | Originalidade | 15% | Quantas das ~65 equipes vão fazer igual? |
 | Execução e demo | 10% | Funciona ao vivo? Tem um momento de impacto? |
@@ -53,7 +54,9 @@ Para cada ideia recebida, ataque com as perguntas que um jurado faria:
 - "Se eu tirar a parte criativa, muda alguma coisa?"
 - "Dá para mostrar funcionando em 30 s? O que muda na tela?"
 - "Dá para entregar isso funcionando de ponta a ponta, com código limpo e testes, em 4 horas?"
-- "Depende de dado real, parceria ou API que vocês não controlam?"
+- "O que depende de parceria, regulação, API ou tecnologia que vocês não controlam? Está simulado de forma honesta
+  na demo, e o pitch diz isso?" (Simulado com honestidade não é defeito; prometer o que não existe é.)
+- "O patrocinador ganha o que ele quer como instituição, ou só o usuário ganha?"
 
 Saída, por ideia: **nota de 1 a 5** em cada critério da `RÉGUA-IDEIAS-E-PITCH`, nota ponderada, **o ataque mais
 forte** (1 frase), e **o que mudar para sobreviver a ele** (1 frase). Termine com a ordem que você daria às ideias e

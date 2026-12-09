@@ -28,19 +28,24 @@ Responda em tópicos curtos:
   - *Desafio por trilha* (ou um enunciado por trilha): use o de Pagamentos & finanças e **priorize ideias de
     pagamentos e finanças** em todas as etapas.
   - *Desafio único, mas avaliação ou vagas por trilha*: competimos dentro da trilha. Ideias com um ângulo de
-    pagamentos e finanças ganham no encaixe (etapa 5), **sem forçar**: a porta "responde ao enunciado" vence.
+    pagamentos e finanças ganham no encaixe com a dor do usuário (etapa 5), **sem forçar**: a porta "responde ao enunciado" vence.
   - *Desafio único e avaliação geral*: siga o enunciado; finanças é só um bloco que o time domina.
   - Não está claro no enunciado? Diga isso e peça ao papel 3 para perguntar a um organizador; enquanto isso, trate
     como "único, com vagas por trilha".
 - **Quem sofre:** a pessoa concreta (idade, situação, o momento em que a dor aparece).
-- **O que o patrocinador ganha** se o problema for resolvido (dinheiro, dado, reputação, clientes, cumprir uma lei).
+- **Qual é o objetivo estratégico do patrocinador?** Escreva explicitamente, numa frase: o que ele ganha **como
+  instituição** (mais clientes ou investidores, um mercado novo, custo menor, cumprir uma lei, mostrar uma
+  tecnologia), e não só o que o usuário final ganha. Procure no enunciado, no nome do desafio e no que o
+  patrocinador anda lançando. Ex.: no desafio do Tesouro de 2023, o usuário era o investidor, mas o objetivo era
+  **atrair investidores, inclusive estrangeiros**, para o Tesouro Direto; o 1º lugar real atacou exatamente isso.
+  Se o usuário do objetivo for outro (o estrangeiro, o gestor, a empresa), anote quem é.
 - **Palavras-chave do enunciado:** as que o júri vai procurar no pitch. Copie as palavras exatas.
 - **O que não vale:** o que o enunciado exclui, explícita ou implicitamente.
 - **Tipo de desafio:** app comum, modelo de negócio, integração com API do patrocinador ou política pública. Se
   **não** for um app comum, adapte e diga como:
   - *Modelo de negócio:* o produto vira um protótipo clicável do serviço + um simulador com os números do negócio
     (quem paga, quanto, em quanto tempo volta). A demo mostra o simulador mudando o resultado.
-  - *Integração com API do patrocinador:* a porta "não depende de API que não controlamos" passa a exigir **testar
+  - *Integração com API do patrocinador:* a porta "Demonstrável em 4 h" passa a exigir **testar
     o acesso (chave, sandbox, limite) às 10h**, antes de qualquer tela; o modo demo grava respostas reais da API logo
     no primeiro acesso.
   - *Política pública:* o usuário pode ser o gestor ou o cidadão; a demo mostra uma decisão mudando com o dado
@@ -69,6 +74,8 @@ pesquisar pelo papel 3" e siga. **Use só informação pública e profissional.*
   (a casa enchendo até o teto), alerta na hora certa, voz, jogo, comparação com pares, linha do tempo, "modo
   emergência".
 - **Cruze as listas e gere 40 ideias**, numeradas, uma linha cada: `n. [momento] × [mecânica]: ideia em uma frase`.
+  **Pelo menos 8 delas atacam diretamente o objetivo estratégico do patrocinador** (mesmo que o usuário seja outro);
+  marque essas com `(objetivo)`.
   Evite a ideia óbvia (a primeira que qualquer equipe teria): marque com `(óbvia)` as que provavelmente outras
   equipes vão fazer.
 - **Se o caso for por trilha (ou com vagas por trilha):** pelo menos metade dos momentos vem do dinheiro do dia a dia
@@ -86,10 +93,18 @@ passaram.
 | Teste da avó | A dor se entende em uma frase, sem jargão? |
 | Demo de 30 s | Em 30 s algo muda na tela por causa de uma ação do usuário? |
 | Cabe em 2 h | O fluxo principal cabe em 2 h de código, **com a regra testada**, e funciona ponta a ponta (o resto do dia é visual, demo e execução visível)? |
-| Independência | Não depende de dado real de pessoas, parceria, nem de API que não controlamos? |
+| Demonstrável em 4 h | Dá para mostrar funcionando em 4 h, de forma honesta? |
 | Responde ao enunciado | Resolve o problema pedido, e não um vizinho dele? |
 
-Se sobrarem menos de 8, volte à etapa 3 e gere mais 15 no espaço que mais passou nas portas.
+**A porta "Demonstrável em 4 h" não elimina o que dá para simular.** Parceria, regulação, câmbio, API de terceiros,
+dado de pessoas ou tecnologia obrigatória que não controlamos: se a demo pode simular isso de forma honesta (regra no
+núcleo com testes, dados fictícios, resposta gravada, sandbox do patrocinador), a ideia **passa** e ganha a marca
+`(simulado: o quê)`, que vai para os riscos e para o pitch ("simulamos X; na vida real, entra Y"). Só sai a ideia que
+não dá para demonstrar em 4 h nem simulada (ex.: o valor só aparece com meses de uso real, ou exige hardware que não
+temos).
+
+Se sobrarem menos de 8, volte à etapa 3 e gere mais 15 no espaço que mais passou nas portas. Se nenhuma `(objetivo)`
+passou, gere mais 8 delas antes de seguir.
 
 ## 5. Nota de 1 a 5 com pesos
 
@@ -98,7 +113,8 @@ Se sobrarem menos de 8, volte à etapa 3 e gere mais 15 no espaço que mais pass
 | Critério | Peso | O que vale 5 |
 |---|---|---|
 | Dor | 25% | Dor frequente, cara e sentida por muita gente; o júri já viveu |
-| Encaixe no desafio e no patrocinador | 20% | Usa as palavras-chave; o patrocinador ganha algo claro; se a avaliação for por trilha, é de pagamentos e finanças |
+| Encaixe: dor do usuário do enunciado | 10% | Resolve o problema do usuário que o enunciado descreve, com as palavras-chave dele; se a avaliação for por trilha, é de pagamentos e finanças |
+| Encaixe: objetivo do patrocinador | 10% | Ataca **diretamente** o objetivo estratégico escrito na decodificação; o patrocinador sai com algo que ele quer como instituição |
 | Familiar + criativo | 20% | Algo que todo mundo vive + um jeito que ninguém viu, e o jeito **resolve** a dor |
 | Originalidade | 15% | Poucas das ~65 equipes vão fazer igual |
 | Viabilidade em 4 h | 10% | Fluxo ponta a ponta com regra testável e blocos que dominamos; risco técnico baixo (a primeira peneira olha o que foi construído) |
@@ -106,20 +122,24 @@ Se sobrarem menos de 8, volte à etapa 3 e gere mais 15 no espaço que mais pass
 
 <!-- fim dos PESOS -->
 
-Mostre a tabela das que passaram nas portas: ideia, as 6 notas, a **nota ponderada** (com uma casa decimal) e uma
+Mostre a tabela das que passaram nas portas: ideia, as 7 notas, a **nota ponderada** (com uma casa decimal) e uma
 justificativa de 8 palavras no máximo. Ordene pela nota. Teste da criatividade em cada uma: "se eu tirar a mecânica
 criativa, a dor continua resolvida igual?". Se sim, a criatividade é enfeite: nota máxima 2 em familiar + criativo.
 
 ## 6. Jurado cético
 
 Chame o subagente **`jurado-cetico`** em **modo ideias** com as **5 melhores**, em ordem **aleatória**, sem as notas
-e **sem dizer qual é a preferida**. Passe só: o enunciado, o que se sabe do patrocinador e dos jurados, e cada ideia
-em 2 frases. Traga a resposta dele resumida (nota, ataque principal, o que mudar) e ajuste as notas se ele achar um
+e **sem dizer qual é a preferida**. Passe só: o enunciado, o objetivo estratégico do patrocinador, o que se sabe
+dos jurados, e cada ideia em 2 frases (com a marca `(simulado: o quê)`, se houver). Traga a resposta dele resumida (nota, ataque principal, o que mudar) e ajuste as notas se ele achar um
 problema real. Diga o que mudou e por quê. Junte as duplicatas que ele apontar (a ideia que sai pode emprestar a
 melhor parte para a que fica).
 
 **Se, depois do ajuste, uma ideia que ele não viu entrar entre as 3 primeiras**, mande só essas numa segunda rodada
 curta, do mesmo jeito (sem notas, sem preferida). Nenhuma finalista chega ao time sem ter passado pelo jurado.
+
+**Pelo menos uma das 3 finalistas ataca diretamente o objetivo do patrocinador** (nota 4 ou 5 em "Encaixe: objetivo
+do patrocinador"). Se nenhuma das 3 primeiras ataca, a 3ª dá lugar à `(objetivo)` mais bem avaliada; se ela ainda
+não passou pelo jurado, vai na segunda rodada. Diga qual entrou e qual saiu.
 
 ## 7. Teste da manchete (para as 3 melhores depois do jurado)
 
@@ -138,7 +158,8 @@ Para cada finalista:
 
 Termine com:
 
-1. Uma tabela das 3 finalistas: manchete, nota ponderada, maior força, maior risco.
+1. Uma tabela das 3 finalistas: manchete, nota ponderada, **ataca o objetivo do patrocinador?** (sim ou não, e
+   como), o que é simulado, maior força, maior risco.
 2. Um **critério de desempate** pronto, por exemplo: "em qual delas quem vai apresentar acredita mais?" ou "qual
    demo de 30 s o time consegue contar sem olhar a tela?".
 3. A frase: **"Escolham a ideia. Depois, rodem `/montar` no kit."**

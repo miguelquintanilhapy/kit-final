@@ -143,8 +143,9 @@ Quem apresenta o pitch: _(nome)_. Quem fica com o notebook: _(nome)_.
 
 ## Onde ficam os pesos (recalibrar se a régua for publicada)
 
-- **Nota das ideias:** bloco `PESOS` em `.claude/commands/desafio.md` (dor 25%, encaixe 20%, familiar + criativo
-  20%, originalidade 15%, viabilidade 10%, negócio 10%).
+- **Nota das ideias:** bloco `PESOS` em `.claude/commands/desafio.md` (dor 25%, encaixe com a dor do usuário 10%,
+  encaixe com o objetivo do patrocinador 10%, familiar + criativo 20%, originalidade 15%, viabilidade 10%, negócio
+  10%). Pelo menos uma das 3 finalistas ataca o objetivo do patrocinador.
 - **Tempo do pitch e ênfase:** bloco `PESOS` em `.claude/commands/pitch.md`.
 - **Nota do jurado:** dois blocos em `.claude/agents/jurado-cetico.md`: `RÉGUA-TRIAGEM` (o que foi construído,
   execução técnica 35%) e `RÉGUA-IDEIAS-E-PITCH` (ideias no `/desafio` e o pitch).
