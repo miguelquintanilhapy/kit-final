@@ -32,6 +32,7 @@ CLAUDE.md                 o cérebro: cenário, princípios, regras, proibiçõe
 docs/
   BRIEFING.md             pesquisa, simulações e decisões (a fonte da verdade)
   MONTAGEM.md             receita em PowerShell: Next.js + Tailwind v4 + (Supabase) + Vercel, pronto por etapa
+  SABADO.md               o dia em uma página: comece por aqui
   CHECKLIST-DIA.md        antes de sábado, véspera e o dia
   SIMULADO.md             o ensaio de quinta e como ajustar o kit depois
   TETO-CRESCIMENTO.md     modo Teto: onde o Teto pode crescer (só ideias, sem código)
