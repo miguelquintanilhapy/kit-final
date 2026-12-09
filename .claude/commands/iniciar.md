@@ -16,8 +16,10 @@ arquivos de estado.
 
 ## Regras
 
-- **A primeira linha de toda resposta é `HH:MM | fase`.** A hora vem de `Get-Date -Format HH:mm` (`date +%H:%M` no
-  Git Bash), corrigida pela diferença do relógio que está no estado (só no ensaio).
+- **A primeira linha de toda resposta é `HH:MM | fase`, na hora do dia.** Toda hora que você escreve (cabeçalho,
+  `DECISOES.md`, `ESTADO.md`) é a hora do dia, nunca a do relógio, e sai de um comando a cada chamada:
+  `(Get-Date).AddMinutes(-N).ToString('HH:mm')` (Git Bash: `date -d "-N min" +%H:%M`), com N = a diferença do
+  relógio em minutos, que está no estado (0 no modo real).
 - **Leia e siga o comando da fase** (`.claude/commands/<nome>.md`), sem invocá-lo. O que o estado já respondeu
   (modo, cenário, enunciado) não se pergunta de novo.
 - **"Sim" humano:** nas fases marcadas, pergunte com AskUserQuestion (1 a 4 perguntas, 2 a 4 opções, a recomendada
@@ -55,7 +57,7 @@ São três arquivos, e só o A escreve neles:
   - Fase: <número e nome da próxima fase>
   - Cenário: <projeto novo | evoluir o Teto | especificação | outro: ...>; <único | por trilha>; tecnologia obrigatória: <qual | nenhuma>
   - Modo: <real | ensaio>
-  - Diferença do relógio: <0 | 9h20 do dia = HH:MM real>
+  - Diferença do relógio: <N> minutos (0 no modo real; no ensaio, 9h20 do dia = HH:MM real)
   - Repositório: <link | ainda não>
   - Deploy: <link | ainda não>
   - Preview: <link da prévia da branch | não se aplica>
@@ -76,11 +78,11 @@ São três arquivos, e só o A escreve neles:
 
 | # | Fase | O que fazer | Terminou quando | "Sim"? |
 |---|---|---|---|---|
-| 1 | Abertura | Pergunte o **modo**: Real (recomendado se hoje é 12/12/2026) ou Ensaio. No ensaio, pergunte que hora real corresponde às 9h20 do dia e guarde a diferença. Crie os três arquivos e peça o enunciado **na próxima mensagem**. Quando ele chegar, salve no `DESAFIO.md` e pergunte, numa só AskUserQuestion: o **cenário** (projeto novo, evoluir o Teto, especificação, outro); se o desafio é **único ou por trilha**; se há **tecnologia obrigatória** | `DESAFIO.md` com o enunciado e as três respostas no `ESTADO.md` | não |
+| 1 | Abertura | Pergunte o **modo**: Real (recomendado se hoje é 12/12/2026) ou Ensaio. No ensaio, pergunte que hora real corresponde às 9h20 do dia e guarde a diferença em minutos. Crie os três arquivos e peça o enunciado **na próxima mensagem**. Quando ele chegar, salve no `DESAFIO.md` e pergunte, numa só AskUserQuestion: o **cenário** (projeto novo, evoluir o Teto, especificação, outro); se o desafio é **único ou por trilha**; se há **tecnologia obrigatória** | `DESAFIO.md` com o enunciado e as três respostas no `ESTADO.md` | não |
 | 2 | Lista do C | Na mesma resposta do fim da abertura: até 8 linhas curtas, para ler no celular (confirmar com um organizador o cenário e as dúvidas do enunciado; pesquisar o patrocinador; alarmes às 10h30, 12h, 12h30, 13h e 13h30; começar o pitch às 10h). Copie para "Tarefas: C" | lista entregue | não |
 | 3 | `/desafio` | Leia e siga `.claude/commands/desafio.md`. Modo e tipo vêm do cenário ("especificação" → `Tipo: especificação`; "outro" → `Tipo: aberto`, anotado). Teto: 9h45 | `notas/analise.md` com as 3 finalistas (ou os requisitos e diferenciais) | não |
 | 4 | Escolha | AskUserQuestion com as finalistas (a recomendada primeiro, com o porquê) ou, na especificação, a leitura dos requisitos e o diferencial. Registre no fim do `notas/analise.md` e no `DECISOES.md` | o time respondeu | **sim** |
-| 5 | `/montar` | Leia e siga `.claude/commands/montar.md`. Peça "sim" **antes de criar o repositório** e **antes do 1º deploy**, conferindo antes se já existem. No modo Teto, a trava T0 do `/montar` é o "sim" (no ensaio, a cópia local). No fim, copie os três arquivos para `docs/` (no Teto, `docs/final/`), escreva no `notas/ESTADO.md` "Estado mudou para <pasta>" e commite | link público respondendo 200 (no Teto, o PR em rascunho com a CI) | **sim** (2 vezes) |
+| 5 | `/montar` | Leia e siga `.claude/commands/montar.md`. Peça "sim" **antes de criar o repositório** e **antes do 1º deploy**, conferindo antes se já existem. No modo Teto, a trava T0 do `/montar` é o "sim" (no ensaio, a cópia local). No fim, copie os três arquivos para `docs/` (no Teto, `docs/final/`), escreva no `notas/ESTADO.md` "Estado mudou para <pasta>" e commite. Próximo passo: conversa nova na pasta do projeto (no Teto, `..\teto`) e `/iniciar`, não `/plano` direto | link público respondendo 200 (no Teto, o PR em rascunho com a CI) | **sim** (2 vezes) |
 | 6 | `/plano` | Leia e siga `.claude/commands/plano.md`, **numa conversa nova aberta na pasta do projeto**. Copie as tarefas de A, B e C para o `ESTADO.md` | `PLANO.md` commitado e enviado, B avisado | não |
 | 7 | Construção | A cada chamada: `git pull --ff-only` (se falhar, **pare e pergunte**; nada de merge ou reset automático); `npm run check`; o deploy (link responde 200 e mostra a versão da `main`); compare com o `PLANO.md` e diga o que está feito, o que está atrasado e o que cortar (corte recomendado primeiro). Pontos de checagem: 10h30, 12h (gatilhos do `/plano`), 12h30 | 13h, ou o fluxo mínimo pronto no link público e o time quer ir à triagem | só para cortes |
 | 8 | `/triagem` | Leia e siga `.claude/commands/triagem.md` | checklist conferido, README e roteiro do vídeo commitados | não |
